@@ -10,6 +10,7 @@ import FolderFloat, { type FolderFloatTrigger } from '@/components/reactbits/Fol
 import CircularCarousel, { type CircularCarouselItem } from '@/components/reactbits/CircularCarousel';
 import LogoLoop, { type LogoItem } from '@/components/reactbits/LogoLoop';
 import PeekRating from '@/components/reactbits/PeekRating';
+import Reveal from '@/components/ui/Reveal';
 
 interface LandingClientProps {
   destinations: Destination[];
@@ -247,7 +248,8 @@ export default function LandingClient({ destinations, businesses }: LandingClien
       </section>
 
       {/* 3. POPULAR DESTINATIONS (CircularCarousel) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <Reveal>
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">
@@ -279,6 +281,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
           />
         </div>
       </section>
+      </Reveal>
 
       {/* 4. HIDDEN GEMS STRIP */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -356,7 +359,8 @@ export default function LandingClient({ destinations, businesses }: LandingClien
       </section>
 
       {/* 6. TOP RATED BUSINESSES */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <Reveal>
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Community Picks</p>
@@ -414,6 +418,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* 7. HOW IT WORKS */}
       <section className="mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 lg:px-8">

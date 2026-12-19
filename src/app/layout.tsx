@@ -30,8 +30,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${fraunces.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-[#07090d] text-[#f5f7fa]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[#ffb627] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07090d]"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

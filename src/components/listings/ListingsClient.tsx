@@ -45,6 +45,15 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
     if (mp && !Number.isNaN(Number(mp))) setMaxPrice(Number(mp));
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!compareOpen) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') setCompareOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [compareOpen]);
+
   const filtered = useMemo(() => {
     let list = [...businesses];
     if (typeFilter !== 'all') {
