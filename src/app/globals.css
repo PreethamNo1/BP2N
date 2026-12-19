@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ink: #07090d;
+  --bg-surface: #0d1118;
+  --bg-elevated: #141923;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f5f7fa;
+  --text-secondary: #a1aab8;
+  --accent-amber: #ffb627;
+  --accent-coral: #ff7b54;
+  --accent-coastal: #2f6bff;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ink);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-ink);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 3px;
+  }
+}
+
+/* Graceful fallback border for SpecularButton when WebGL2 is unavailable */
+.specular-fallback {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.specular-fallback:hover {
+  border-color: rgba(255, 182, 39, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Graceful CSS gradient fallback behind LineSpiral */
+.linespiral-fallback {
+  background:
+    radial-gradient(circle at 22% 25%, rgba(255, 182, 39, 0.14), transparent 52%),
+    radial-gradient(circle at 78% 35%, rgba(47, 107, 255, 0.18), transparent 55%),
+    linear-gradient(180deg, #07090d 0%, #0b1019 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
