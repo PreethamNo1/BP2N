@@ -2,10 +2,11 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
-import type { Business, Enquiry, Review, TravelPackage } from '@/types';
-import { getReviews, submitEnquiry, submitReview } from '@/lib/api';
+import type { Business, Enquiry, Review, TravelPackage, UserSession } from '@/types';
+import { getCurrentProfile, getReviews, submitEnquiry, submitReview } from '@/lib/api';
 import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
+import Reveal from '@/components/ui/Reveal';
 
 interface BusinessDetailClientProps {
   business: Business;
@@ -13,6 +14,8 @@ interface BusinessDetailClientProps {
 }
 
 export default function BusinessDetailClient({ business, packages }: BusinessDetailClientProps) {
+  const [user, setUser] = useState<UserSession | null>(null);
+
   // Enquiry form state
   const [touristName, setTouristName] = useState('');
   const [contact, setContact] = useState('');
@@ -21,6 +24,7 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
   const [message, setMessage] = useState('');
   const [submittingEnquiry, setSubmittingEnquiry] = useState(false);
   const [submittedEnquiry, setSubmittedEnquiry] = useState<Enquiry | null>(null);
+  const [enquiryError, setEnquiryError] = useState('');
 
   // Review form state
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -28,15 +32,27 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewError, setReviewError] = useState('');
 
   useEffect(() => {
-    getReviews(business.id).then(setReviews);
+    getReviews(business.id).then(setReviews).catch(() => {});
+    getCurrentProfile()
+      .then(profile => {
+        setUser(profile);
+        if (profile) {
+          setTouristName(prev => prev || profile.name);
+          setContact(prev => prev || profile.phone || profile.email);
+          setAuthor(prev => prev || profile.name);
+        }
+      })
+      .catch(() => {});
   }, [business.id]);
 
   const handleEnquiry = async (e: FormEvent) => {
     e.preventDefault();
     if (!touristName.trim() || !contact.trim() || !date) return;
     setSubmittingEnquiry(true);
+    setEnquiryError('');
     try {
       const created = await submitEnquiry({
         businessId: business.id,
@@ -47,11 +63,11 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
         message: message.trim()
       });
       setSubmittedEnquiry(created);
-      setTouristName('');
-      setContact('');
       setDate('');
       setGuests(2);
       setMessage('');
+    } catch (err) {
+      setEnquiryError(err instanceof Error ? err.message : 'Unable to send enquiry.');
     } finally {
       setSubmittingEnquiry(false);
     }
@@ -61,6 +77,7 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
     e.preventDefault();
     if (!author.trim() || !comment.trim() || rating < 1) return;
     setSubmittingReview(true);
+    setReviewError('');
     try {
       const created = await submitReview({
         businessId: business.id,
@@ -68,10 +85,14 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
         rating,
         comment: comment.trim()
       });
-      setReviews(prev => [created, ...prev]);
-      setAuthor('');
+      setReviews(prev => {
+        const withoutMine = prev.filter(r => r.id !== created.id && r.userId !== created.userId);
+        return [created, ...withoutMine];
+      });
       setComment('');
       setRating(5);
+    } catch (err) {
+      setReviewError(err instanceof Error ? err.message : 'Unable to submit review.');
     } finally {
       setSubmittingReview(false);
     }
@@ -84,9 +105,12 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
       </Link>
 
       {/* Photo Header */}
-      <div className="mt-4 overflow-hidden rounded-3xl border border-white/10 bg-[#0d1118]">
-        <div className="relative h-64 w-full sm:h-80">
-          <img src={business.image} alt={business.name} className="h-full w-full object-cover" />
+      <Reveal>
+        <div className="glass-surface mt-4 overflow-hidden rounded-3xl">
+        <div className="relative h-64 w-full bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d] sm:h-80">
+          {business.image && (
+            <img src={business.image} alt={business.name} className="h-full w-full object-cover" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-[#07090d]/40 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -101,30 +125,47 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
                 )}
               </div>
               <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">{business.name}</h1>
-              <p className="mt-1 text-sm text-[#cbd5e1]">{business.location}</p>
+              <p className="mt-1 text-sm text-[#cbd5e1]">
+                {business.location} · {business.district}, {business.state}
+              </p>
             </div>
             <div className="rounded-2xl border border-white/15 bg-[#07090d]/85 px-4 py-3 backdrop-blur-md">
-              <p className="text-xs text-[#a1aab8]">Starting from</p>
+              <p className="text-xs text-[#a1aab8]">Published tariff</p>
               <p className="text-2xl font-semibold text-[#ffb627]">
-                ₹{business.priceFrom.toLocaleString('en-IN')}
+                {business.priceFrom !== null
+                  ? `From ₹${business.priceFrom.toLocaleString('en-IN')}`
+                  : 'Ask for quote'}
               </p>
             </div>
           </div>
         </div>
       </div>
+      </Reveal>
 
       {/* Main Content + Enquiry Sidebar */}
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
           {/* Overview */}
-          <section className="rounded-2xl border border-white/10 bg-[#0d1118] p-6">
+          <section className="glass-surface rounded-2xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2 className="text-2xl font-semibold text-white">About</h2>
               <div className="flex items-center gap-2">
-                <PeekRating value={Math.round(business.rating)} readOnly showTip={false} size={20} />
-                <span className="text-sm text-[#a1aab8]">
-                  {business.rating.toFixed(1)} ({business.reviewCount} reviews)
-                </span>
+                {reviews.length > 0 ? (
+                  <>
+                    <PeekRating
+                      value={Math.round(reviews.reduce((s, r) => s + r.rating, 0) / reviews.length)}
+                      readOnly
+                      showTip={false}
+                      size={20}
+                    />
+                    <span className="text-sm text-[#a1aab8]">
+                      {(reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)} ({reviews.length}{' '}
+                      reviews)
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-sm text-[#a1aab8]">No reviews yet — rate below</span>
+                )}
               </div>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#cbd5e1]">{business.description}</p>
@@ -138,34 +179,52 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
                 </span>
               ))}
             </div>
-            <div className="mt-6 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-3">
               <div>
-                <span className="text-xs text-[#a1aab8]">Demo Phone</span>
-                <p className="font-medium text-white">{business.phone}</p>
+                <span className="text-xs text-[#a1aab8]">Official Phone</span>
+                <p className="font-medium text-white">{business.phone ?? 'Contact via enquiry'}</p>
               </div>
               <div>
-                <span className="text-xs text-[#a1aab8]">Demo Email</span>
-                <p className="font-medium text-white">{business.email}</p>
+                <span className="text-xs text-[#a1aab8]">Official Email</span>
+                <p className="font-medium text-white">{business.email ?? 'Contact via enquiry'}</p>
+              </div>
+              <div>
+                <span className="text-xs text-[#a1aab8]">Verified Sources</span>
+                <div className="mt-0.5 flex flex-wrap gap-2">
+                  {business.sources.map(src => (
+                    <a
+                      key={src}
+                      href={src}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-xs font-medium text-[#ffb627] hover:underline"
+                    >
+                      Source ↗
+                    </a>
+                  ))}
+                  <span className="text-[11px] text-white/50">({business.lastVerified})</span>
+                </div>
               </div>
             </div>
           </section>
 
           {/* Packages */}
           {packages.length > 0 && (
-            <section className="rounded-2xl border border-white/10 bg-[#0d1118] p-6">
-              <h2 className="text-2xl font-semibold text-white">Available Packages</h2>
+            <section className="glass-surface rounded-2xl p-6">
+              <h2 className="text-2xl font-semibold text-white">Published Packages</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {packages.map(pkg => (
                   <div key={pkg.id} className="rounded-xl border border-white/10 bg-[#07090d] p-4">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-base font-semibold text-white">{pkg.title}</h3>
                       <span className="shrink-0 text-sm font-semibold text-[#ffb627]">
-                        ₹{pkg.price.toLocaleString('en-IN')}
+                        {pkg.price !== null ? `₹${pkg.price.toLocaleString('en-IN')}` : 'Ask for quote'}
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-[#a1aab8]">
                       {pkg.days} {pkg.days === 1 ? 'Day' : 'Days'}
                     </p>
+                    {pkg.priceNote && <p className="mt-1 text-[11px] text-white/60">{pkg.priceNote}</p>}
                     <ul className="mt-3 space-y-1 text-xs text-[#cbd5e1]">
                       {pkg.includes.map(inc => (
                         <li key={inc}>• {inc}</li>
@@ -178,7 +237,7 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
           )}
 
           {/* Map Placeholder */}
-          <section className="rounded-2xl border border-dashed border-white/20 bg-[#0d1118]/70 p-6">
+          <section className="glass-surface rounded-2xl border-dashed p-6">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-xl font-semibold text-white">Location &amp; Directions</h2>
@@ -197,7 +256,7 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
           </section>
 
           {/* Reviews + Add Review Form */}
-          <section className="rounded-2xl border border-white/10 bg-[#0d1118] p-6">
+          <section className="glass-surface rounded-2xl p-6">
             <h2 className="text-2xl font-semibold text-white">Traveller Reviews ({reviews.length})</h2>
 
             <div className="mt-4 space-y-4">
@@ -221,6 +280,18 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
 
             <form onSubmit={handleReview} className="mt-8 border-t border-white/10 pt-6">
               <h3 className="text-lg font-semibold text-white">Leave a Review</h3>
+              {!user && (
+                <p className="mt-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#cbd5e1]">
+                  Please{' '}
+                  <Link href="/login" className="font-semibold text-[#ffb627] underline">
+                    sign in
+                  </Link>{' '}
+                  to post a review (one review per account per business).
+                </p>
+              )}
+              {reviewError && (
+                <p className="mt-2 rounded-lg bg-red-500/15 px-3 py-2 text-xs text-red-300">{reviewError}</p>
+              )}
               <div className="mt-2">
                 <PeekRating
                   value={rating}
@@ -267,11 +338,26 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
 
         {/* Enquiry / Booking Form */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl border border-white/15 bg-[#0d1118] p-6">
+          <div className="glass-surface rounded-2xl p-6">
             <h2 className="text-2xl font-semibold text-white">Send Booking Enquiry</h2>
             <p className="mt-1 text-xs text-[#a1aab8]">
-              Direct enquiry stored locally for the prototype — track status in the Provider Dashboard.
+              Enquiries are saved to Supabase so the provider sees them live and you can track confirmation status.
             </p>
+            {!user && !submittedEnquiry && (
+              <p className="mt-3 rounded-lg border border-[#ffb627]/30 bg-[#ffb627]/10 px-3 py-2 text-xs text-[#ffb627]">
+                <Link href="/login" className="font-semibold underline">
+                  Sign in
+                </Link>{' '}
+                or{' '}
+                <Link href="/register" className="font-semibold underline">
+                  register
+                </Link>{' '}
+                before sending an enquiry.
+              </p>
+            )}
+            {enquiryError && (
+              <p className="mt-3 rounded-lg bg-red-500/15 px-3 py-2 text-xs text-red-300">{enquiryError}</p>
+            )}
 
             {submittedEnquiry ? (
               <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm">
@@ -313,7 +399,7 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
                     required
                     value={touristName}
                     onChange={e => setTouristName(e.target.value)}
-                    placeholder="e.g. Karthik Rao"
+                    placeholder="Your full name"
                     className="mt-1 w-full rounded-xl border border-white/10 bg-[#07090d] px-3.5 py-2.5 text-sm text-white focus:border-[#ffb627] focus:outline-none"
                   />
                 </div>

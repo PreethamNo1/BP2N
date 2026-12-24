@@ -5,11 +5,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com'
+        hostname: 'commons.wikimedia.org'
       },
       {
         protocol: 'https',
-        hostname: 'picsum.photos'
+        hostname: 'upload.wikimedia.org'
       }
     ]
   }

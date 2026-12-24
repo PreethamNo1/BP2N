@@ -1,15 +1,26 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react';
 
-interface RevealProps {
+export interface RevealProps {
   children: ReactNode;
+  delay?: number;
+  y?: number;
+  once?: boolean;
+  as?: ElementType;
   className?: string;
 }
 
-export default function Reveal({ children, className = '' }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+export default function Reveal({
+  children,
+  delay = 0,
+  y = 24,
+  once = true,
+  as: Component = 'div',
+  className = ''
+}: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -17,32 +28,37 @@ export default function Reveal({ children, className = '' }: RevealProps) {
 
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     if (mq?.matches || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
+      setRevealed(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       entries => {
         if (entries.some(entry => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
+          setRevealed(true);
+          if (once) observer.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.15 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [once]);
+
+  const style = {
+    '--reveal-delay': `${delay}ms`,
+    '--reveal-y': `${y}px`
+  } as CSSProperties;
 
   return (
-    <div
+    <Component
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-      } ${className}`.trim()}
+      data-revealed={revealed ? 'true' : undefined}
+      style={style}
+      className={`reveal-item ${className}`.trim()}
     >
       {children}
-    </div>
+    </Component>
   );
 }

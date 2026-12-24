@@ -8,27 +8,48 @@ export interface Destination {
   category: DestinationCategory;
   tagline: string;
   description: string;
-  image: string;
+  district: string;
+  region: string;
+  state: string;
   lat: number;
   lng: number;
   bestTime: string;
+  howToReach: {
+    rail: string;
+    airport: string;
+  };
+  entryAndTimings: string | null;
   isHiddenGem: boolean;
+  image: string | null;
+  imageCredit: string | null;
+  imageLicense: string | null;
+  sources: string[];
+  lastVerified: string;
 }
 
 export interface Business {
   id: string;
+  ownerId?: string | null;
   type: BusinessType;
   name: string;
   location: string;
-  priceFrom: number;
-  rating: number;
+  district: string;
+  region: string;
+  state: string;
+  priceFrom: number | null;
+  rating: number | null;
   reviewCount: number;
   verified: boolean;
-  image: string;
+  image: string | null;
+  imageCredit: string | null;
+  imageLicense: string | null;
   description: string;
-  phone: string;
-  email: string;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
   tags: string[];
+  sources: string[];
+  lastVerified: string;
 }
 
 export interface TravelPackage {
@@ -36,23 +57,35 @@ export interface TravelPackage {
   businessId: string;
   title: string;
   days: number;
-  price: number;
+  price: number | null;
+  priceNote: string | null;
   includes: string[];
   destinations: string[];
+  sources: string[];
+  lastVerified: string;
 }
 
 export interface EventItem {
   id: string;
   title: string;
-  date: string;
+  recurrence: string;
+  dateNote: string;
   place: string;
-  image: string;
+  district: string;
+  region: string;
+  state: string;
+  image: string | null;
+  imageCredit: string | null;
+  imageLicense: string | null;
   blurb: string;
+  sources: string[];
+  lastVerified: string;
 }
 
 export interface Enquiry {
   id: string;
   businessId: string;
+  touristId?: string;
   touristName: string;
   contact: string;
   date: string;
@@ -65,6 +98,7 @@ export interface Enquiry {
 export interface Review {
   id: string;
   businessId: string;
+  userId?: string;
   author: string;
   rating: number;
   comment: string;
@@ -72,6 +106,7 @@ export interface Review {
 }
 
 export interface UserSession {
+  id?: string;
   name: string;
   email: string;
   phone: string;

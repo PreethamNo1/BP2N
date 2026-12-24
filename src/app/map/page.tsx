@@ -1,39 +1,53 @@
 import Link from 'next/link';
 import { getBusinesses, getDestinations } from '@/lib/api';
+import Reveal from '@/components/ui/Reveal';
+import SupabaseNotice from '@/components/ui/SupabaseNotice';
+
+export const dynamic = 'force-dynamic';
 
 export default async function MapPage() {
-  const [destinations, businesses] = await Promise.all([getDestinations(), getBusinesses()]);
+  let destinations;
+  let businesses;
+  try {
+    [destinations, businesses] = await Promise.all([getDestinations(), getBusinesses()]);
+  } catch (err) {
+    return <SupabaseNotice error={err instanceof Error ? err.message : 'Unable to load map directory.'} />;
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">
-          Coastal Navigation
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
-          Udupi Region Map (Preview)
-        </h1>
-        <p className="mt-2 text-sm text-[#a1aab8]">
-          Interactive Leaflet + OpenStreetMap pins for attractions, bus stand hubs, and verified stays will be wired
-          here in the next round.
-        </p>
-      </div>
+      <Reveal>
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">
+            Coastal Navigation
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
+            Udupi Region Map (Preview)
+          </h1>
+          <p className="mt-2 text-sm text-[#a1aab8]">
+            Interactive Leaflet + OpenStreetMap pins for attractions, bus stand hubs, and verified stays will be wired
+            here in the next round.
+          </p>
+        </div>
+      </Reveal>
 
       {/* Reserved Map Canvas Placeholder */}
-      <div className="mt-8 flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed border-[#ffb627]/35 bg-gradient-to-br from-[#0d1118] via-[#0b1322] to-[#07090d] p-8 text-center">
-        <span className="rounded-full bg-[#ffb627]/15 px-3.5 py-1 text-xs font-semibold text-[#ffb627]">
-          Interactive Map Slot · Leaflet + OpenStreetMap (Next Round)
-        </span>
-        <h2 className="mt-4 text-2xl font-semibold text-white">Udupi Coastal &amp; Ghat Corridor</h2>
-        <p className="mt-2 max-w-lg text-sm text-[#a1aab8]">
-          Centered around 13.3409° N, 74.7421° E — spanning Maravanthe &amp; Kollur in the north to Kaup &amp;
-          Padukere in the south, and Someshwara in the east.
-        </p>
-      </div>
+      <Reveal delay={80}>
+        <div className="glass-surface mt-8 flex min-h-[320px] flex-col items-center justify-center rounded-3xl border-dashed border-[#ffb627]/35 p-8 text-center">
+          <span className="rounded-full bg-[#ffb627]/15 px-3.5 py-1 text-xs font-semibold text-[#ffb627]">
+            Interactive Map Slot · Leaflet + OpenStreetMap (Next Round)
+          </span>
+          <h2 className="mt-4 text-2xl font-semibold text-white">Udupi Coastal &amp; Ghat Corridor</h2>
+          <p className="mt-2 max-w-lg text-sm text-[#a1aab8]">
+            Centered around 13.3409° N, 74.7421° E — spanning Maravanthe &amp; Kollur in the north to Kaup &amp;
+            Padukere in the south, and Someshwara in the east.
+          </p>
+        </div>
+      </Reveal>
 
       {/* Directory Lists */}
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <section className="rounded-2xl border border-white/10 bg-[#0d1118] p-6">
+        <section className="glass-surface rounded-2xl p-6">
           <h2 className="text-xl font-semibold text-white">
             Attractions &amp; Hidden Gems ({destinations.length})
           </h2>
@@ -56,7 +70,7 @@ export default async function MapPage() {
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-[#0d1118] p-6">
+        <section className="glass-surface rounded-2xl p-6">
           <h2 className="text-xl font-semibold text-white">
             Local Providers ({businesses.length})
           </h2>

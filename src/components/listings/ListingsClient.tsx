@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import type { Business, BusinessType, TravelPackage } from '@/types';
 import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
+import Reveal from '@/components/ui/Reveal';
+import RevealGroup from '@/components/ui/RevealGroup';
 
 interface ListingsClientProps {
   businesses: Business[];
@@ -26,7 +28,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
 
   const [typeFilter, setTypeFilter] = useState<BusinessType | 'all'>('all');
   const [search, setSearch] = useState('');
-  const [maxPrice, setMaxPrice] = useState<number>(4000);
+  const [maxPrice, setMaxPrice] = useState<number>(6000);
   const [minRating, setMinRating] = useState<number>(0);
   const [sort, setSort] = useState<'rating' | 'price-asc' | 'price-desc'>('rating');
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -69,16 +71,16 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
           b.tags.some(tag => tag.toLowerCase().includes(q))
       );
     }
-    list = list.filter(b => b.priceFrom <= maxPrice);
+    list = list.filter(b => b.priceFrom === null || b.priceFrom <= maxPrice);
     if (minRating > 0) {
-      list = list.filter(b => b.rating >= minRating);
+      list = list.filter(b => b.rating !== null && b.rating >= minRating);
     }
     if (sort === 'price-asc') {
-      list.sort((a, b) => a.priceFrom - b.priceFrom);
+      list.sort((a, b) => (a.priceFrom ?? Infinity) - (b.priceFrom ?? Infinity));
     } else if (sort === 'price-desc') {
-      list.sort((a, b) => b.priceFrom - a.priceFrom);
+      list.sort((a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1));
     } else {
-      list.sort((a, b) => b.rating - a.rating);
+      list.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
     }
     return list;
   }, [businesses, typeFilter, search, maxPrice, minRating, sort]);
@@ -99,14 +101,15 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
   const resetFilters = () => {
     setTypeFilter('all');
     setSearch('');
-    setMaxPrice(4000);
+    setMaxPrice(6000);
     setMinRating(0);
     setSort('rating');
   };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 pb-28 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <Reveal>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">
             Verified Local Directory
@@ -125,10 +128,12 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
         >
           Reset filters
         </button>
-      </div>
+        </div>
+      </Reveal>
 
       {/* Filter Bar */}
-      <div className="mt-8 grid gap-4 rounded-2xl border border-white/10 bg-[#0d1118] p-5 sm:grid-cols-2 lg:grid-cols-5">
+      <Reveal delay={60}>
+        <div className="glass-surface mt-8 grid gap-4 rounded-2xl p-5 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <label htmlFor="filter-type" className="block text-xs font-medium text-[#a1aab8]">
             Service type
@@ -170,7 +175,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
             id="filter-price"
             type="range"
             min={500}
-            max={4000}
+            max={6000}
             step={100}
             value={maxPrice}
             onChange={e => setMaxPrice(Number(e.target.value))}
@@ -209,40 +214,69 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
           </select>
         </div>
       </div>
+      </Reveal>
 
-      {/* Results Count */}
-      <p className="mt-6 text-xs text-[#a1aab8]">
-        Showing <span className="font-semibold text-white">{filtered.length}</span> of {businesses.length} local
-        services
-      </p>
+      {/* Results Count + Onboarding Banner */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[#a1aab8]">
+          Showing <span className="font-semibold text-white">{filtered.length}</span> of {businesses.length} verified
+          public listings
+        </p>
+        <Link
+          href="/register"
+          className="text-xs font-medium text-[#ffb627] hover:underline"
+        >
+          Local Udupi provider? Be the first to list your business →
+        </Link>
+      </div>
 
       {/* Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-[#0d1118] p-10 text-center">
-          <p className="text-lg font-medium text-white">No listings match your current filters.</p>
-          <p className="mt-1 text-sm text-[#a1aab8]">Try raising the max price or clearing the search box.</p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="mt-4 rounded-xl bg-[#ffb627] px-4 py-2 text-sm font-semibold text-[#07090d]"
-          >
-            Show all listings
-          </button>
+        <div className="glass-surface mt-8 rounded-2xl p-10 text-center">
+          <p className="text-lg font-medium text-white">No published listings match these filters yet.</p>
+          <p className="mt-1 text-sm text-[#a1aab8]">
+            Local guides, homestays, and agencies can register to appear here, or reset filters to view verified state
+            listings.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="rounded-xl bg-[#ffb627] px-4 py-2 text-sm font-semibold text-[#07090d]"
+            >
+              Show all listings
+            </button>
+            <Link
+              href="/register"
+              className="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white hover:bg-white/5"
+            >
+              Register your business
+            </Link>
+          </div>
         </div>
       ) : (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup stagger={70} className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map(biz => {
             const isSelected = compareIds.includes(biz.id);
             const compareDisabled = !isSelected && compareIds.length >= 3;
             return (
               <article
                 key={biz.id}
-                className={`flex flex-col overflow-hidden rounded-2xl border bg-[#0d1118] transition-colors ${
-                  isSelected ? 'border-[#ffb627]' : 'border-white/10 hover:border-white/25'
+                className={`glass-surface flex flex-1 flex-col overflow-hidden rounded-2xl transition-colors ${
+                  isSelected ? 'border-[#ffb627]' : 'hover:border-white/25'
                 }`}
               >
-                <div className="relative h-48 w-full overflow-hidden">
-                  <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
+                <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d]">
+                  {biz.image ? (
+                    <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
+                  ) : (
+                    <div className="flex h-full w-full flex-col justify-end p-5">
+                      <span className="text-[11px] uppercase tracking-wider text-[#ffb627]/80">
+                        {biz.district} · {biz.state}
+                      </span>
+                      <span className="mt-1 text-xs text-white/60">Official Listing · Photo pending upload</span>
+                    </div>
+                  )}
                   <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-[11px] font-medium capitalize text-white">
                     {biz.type}
                   </span>
@@ -255,14 +289,22 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
 
                 <div className="flex flex-1 flex-col p-5">
                   <h2 className="text-xl font-semibold text-white">{biz.name}</h2>
-                  <p className="mt-1 text-xs text-[#a1aab8]">{biz.location}</p>
+                  <p className="mt-1 text-xs text-[#a1aab8]">
+                    {biz.location} · {biz.district}
+                  </p>
                   <p className="mt-2 line-clamp-2 text-sm text-[#cbd5e1]">{biz.description}</p>
 
                   <div className="mt-3 flex items-center gap-2">
-                    <PeekRating value={Math.round(biz.rating)} readOnly showTip={false} size={18} />
-                    <span className="text-xs text-[#a1aab8]">
-                      {biz.rating.toFixed(1)} ({biz.reviewCount} reviews)
-                    </span>
+                    {biz.rating !== null ? (
+                      <>
+                        <PeekRating value={Math.round(biz.rating)} readOnly showTip={false} size={18} />
+                        <span className="text-xs text-[#a1aab8]">
+                          {biz.rating.toFixed(1)} ({biz.reviewCount} reviews)
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-xs text-[#a1aab8]">No reviews yet</span>
+                    )}
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -278,10 +320,16 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
 
                   <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
                     <div>
-                      <span className="text-xs text-[#a1aab8]">From </span>
-                      <span className="text-base font-semibold text-white">
-                        ₹{biz.priceFrom.toLocaleString('en-IN')}
-                      </span>
+                      {biz.priceFrom !== null ? (
+                        <>
+                          <span className="text-xs text-[#a1aab8]">From </span>
+                          <span className="text-base font-semibold text-white">
+                            ₹{biz.priceFrom.toLocaleString('en-IN')}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-sm font-medium text-white/80">Ask for quote</span>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -314,7 +362,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
               </article>
             );
           })}
-        </div>
+        </RevealGroup>
       )}
 
       {/* Sticky Compare Tray */}
@@ -411,7 +459,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
                     <td className="py-3 pr-4 text-xs text-[#a1aab8]">Price from</td>
                     {comparedBusinesses.map(b => (
                       <td key={b.id} className="py-3 px-4 font-semibold text-[#ffb627]">
-                        ₹{b.priceFrom.toLocaleString('en-IN')}
+                        {b.priceFrom !== null ? `₹${b.priceFrom.toLocaleString('en-IN')}` : 'Ask for quote'}
                       </td>
                     ))}
                   </tr>
@@ -419,7 +467,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
                     <td className="py-3 pr-4 text-xs text-[#a1aab8]">Rating</td>
                     {comparedBusinesses.map(b => (
                       <td key={b.id} className="py-3 px-4">
-                        {b.rating.toFixed(1)} ★ ({b.reviewCount})
+                        {b.rating !== null ? `${b.rating.toFixed(1)} ★ (${b.reviewCount})` : 'No reviews yet'}
                       </td>
                     ))}
                   </tr>

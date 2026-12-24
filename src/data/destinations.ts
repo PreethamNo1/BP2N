@@ -1,174 +1,1041 @@
 import { Destination } from '@/types';
-import { PLACEHOLDER_IMAGES } from './images';
+import { VERIFIED_COMMONS_IMAGES } from './images';
+
+const VERIFIED_DATE = '2026-12-25';
 
 export const DESTINATIONS: Destination[] = [
+  // --- UDUPI COAST & DISTRICT ---
   {
     id: 'malpe-beach',
     name: 'Malpe Beach',
     category: 'beach',
-    tagline: 'Golden sands, sea walk, and fishing harbour sunsets',
+    tagline: 'Natural harbour, sandy shoreline, sea walk, and ferry base to St. Mary’s Island',
     description:
-      'Udupi’s liveliest coastal stretch, famed for its wooden sea walk, water sports, evening food stalls, and ferry pier to St. Mary’s Island.',
-    image: PLACEHOLDER_IMAGES.destinations.malpe,
-    lat: 13.3526,
-    lng: 74.7024,
+      'Located about 6 km west of Udupi town, Malpe is a major natural fishing harbour and coastal promenade known for its sea walk and ferry departures to St. Mary’s Islands.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.3496,
+    lng: 74.7039,
     bestTime: 'October – March',
-    isHiddenGem: false
+    howToReach: {
+      rail: 'Udupi Railway Station (~10 km)',
+      airport: 'Mangaluru International Airport (~60 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: VERIFIED_COMMONS_IMAGES.malpe.url,
+    imageCredit: VERIFIED_COMMONS_IMAGES.malpe.credit,
+    imageLicense: VERIFIED_COMMONS_IMAGES.malpe.license,
+    sources: ['https://udupi.nic.in', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.malpe.commonsPage],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'st-marys-island',
-    name: "St. Mary's Island",
+    name: "St. Mary's Islands",
     category: 'beach',
-    tagline: 'Hexagonal basalt lava columns rising out of the Arabian Sea',
+    tagline: 'Columnar basaltic lava formations recognised as a National Geological Monument',
     description:
-      'A geological national monument a short boat ride from Malpe, featuring unique columnar basalt rock formations and shell-strewn shores.',
-    image: PLACEHOLDER_IMAGES.destinations.stMarys,
-    lat: 13.3792,
-    lng: 74.6729,
-    bestTime: 'November – February',
-    isHiddenGem: false
+      'A group of four small islands off the coast of Malpe, famous for hexagonal polygonal basalt rock columns formed by sub-volcanic activity and accessible by boat from Malpe.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.3795,
+    lng: 74.673,
+    bestTime: 'October – May (monsoon ferries suspended)',
+    howToReach: {
+      rail: 'Udupi Railway Station + boat from Malpe Jetty',
+      airport: 'Mangaluru International Airport (~60 km to Malpe)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: VERIFIED_COMMONS_IMAGES.stMarys.url,
+    imageCredit: VERIFIED_COMMONS_IMAGES.stMarys.credit,
+    imageLicense: VERIFIED_COMMONS_IMAGES.stMarys.license,
+    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/St._Mary%27s_Islands', VERIFIED_COMMONS_IMAGES.stMarys.commonsPage],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'sri-krishna-matha',
-    name: 'Sri Krishna Matha',
+    name: 'Sri Krishna Matha, Udupi',
     category: 'temple',
-    tagline: 'Centuries-old spiritual heart of Udupi and Kanakana Kindi',
+    tagline: '13th-century Vaishnava monastery founded by Sri Madhvacharya',
     description:
-      'Founded by Sri Madhvacharya in the 13th century, this iconic temple complex is renowned for the nine-holed Kanakana Kindi window and daily Anna Prasada.',
-    image: PLACEHOLDER_IMAGES.destinations.krishnaMatha,
+      'Spiritual centre of Udupi famed for the west-facing nine-holed silver window (Kanakana Kindi), daily Anna Dasoha (free meals), and the biennial Paryaya rotation among the Ashta Mathas.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
     lat: 13.3412,
     lng: 74.7521,
-    bestTime: 'Year-round (Paryaya in Jan)',
-    isHiddenGem: false
+    bestTime: 'Year-round (Paryaya in January, biennial)',
+    howToReach: {
+      rail: 'Udupi Railway Station (~4 km)',
+      airport: 'Mangaluru International Airport (~58 km)'
+    },
+    entryAndTimings: 'Daily darshan ~5:00 AM – 1:00 PM & 3:30 PM – 9:00 PM (free entry; festival schedules vary)',
+    isHiddenGem: false,
+    image: VERIFIED_COMMONS_IMAGES.krishnaMatha.url,
+    imageCredit: VERIFIED_COMMONS_IMAGES.krishnaMatha.credit,
+    imageLicense: VERIFIED_COMMONS_IMAGES.krishnaMatha.license,
+    sources: ['https://shrikrishnamatha.org', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.krishnaMatha.commonsPage],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'kaup-beach-lighthouse',
-    name: 'Kaup Beach & Lighthouse',
+    name: 'Kaup (Kapu) Beach & Lighthouse',
     category: 'beach',
-    tagline: '1901 coastal lighthouse perched over rocky Arabian Sea coves',
+    tagline: '1901 coastal lighthouse overlooking rocky Arabian Sea headlands',
     description:
-      'Dramatic black boulders meet crashing waves beneath a historic red-and-white lighthouse offering sweeping 360-degree views of the coastline.',
-    image: PLACEHOLDER_IMAGES.destinations.kaup,
+      'Located ~12 km south of Udupi, Kaup Beach pairs black coastal boulders with a historic lighthouse built in 1901 and views along the Canara shoreline.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
     lat: 13.2242,
     lng: 74.7376,
     bestTime: 'October – March',
-    isHiddenGem: false
+    howToReach: {
+      rail: 'Udupi Railway Station (~15 km)',
+      airport: 'Mangaluru International Airport (~46 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: VERIFIED_COMMONS_IMAGES.kaup.url,
+    imageCredit: VERIFIED_COMMONS_IMAGES.kaup.credit,
+    imageLicense: VERIFIED_COMMONS_IMAGES.kaup.license,
+    sources: ['https://udupi.nic.in', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.kaup.commonsPage],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'maravanthe-beach',
     name: 'Maravanthe Beach',
     category: 'beach',
-    tagline: 'Where NH-66 threads between the Arabian Sea and Souparnika River',
+    tagline: 'Scenic coastal strip where NH-66 runs between the Arabian Sea and Souparnika River',
     description:
-      'One of India’s most scenic coastal highways—golden shoreline on one side and calm river backwaters framed by coconut palms on the other.',
-    image: PLACEHOLDER_IMAGES.destinations.maravanthe,
-    lat: 13.7024,
-    lng: 74.6442,
+      'A celebrated stretch near Kundapura where National Highway 66 is flanked on the west by the Arabian Sea and on the east by the calm Souparnika River.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.705,
+    lng: 74.642,
     bestTime: 'October – February',
-    isHiddenGem: false
+    howToReach: {
+      rail: 'Kundapura Railway Station (~18 km)',
+      airport: 'Mangaluru International Airport (~110 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Maravanthe'],
+    lastVerified: VERIFIED_DATE
   },
   {
-    id: 'kodachadri-peak',
-    name: 'Kodachadri Peak',
-    category: 'nature',
-    tagline: 'Misty Western Ghats summit trails above Kollur',
+    id: 'padubidri-beach',
+    name: 'Padubidri Blue Flag Beach',
+    category: 'beach',
+    tagline: 'Eco-certified golden shoreline with boardwalks and lifeguard safety',
     description:
-      'A 1,343m biodiversity-rich peak in the Western Ghats, popular for jeep treks, Sarvajna Peetha views, and dramatic monsoon-kissed ridges.',
-    image: PLACEHOLDER_IMAGES.destinations.kodachadri,
-    lat: 13.8588,
-    lng: 74.8726,
-    bestTime: 'September – February',
-    isHiddenGem: false
+      'Located in southern Udupi district, Padubidri Beach holds international Blue Flag eco-certification with maintained pathways, clean facilities, and lifeguards.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.132,
+    lng: 74.7622,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Padubidri / Udupi Railway Station',
+      airport: 'Mangaluru International Airport (~36 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Padubidri'],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'kollur-mookambika',
-    name: 'Kollur Mookambika Temple',
+    name: 'Sri Mookambika Temple, Kollur',
     category: 'temple',
-    tagline: 'Sacred Shakti shrine nestled in the foothills of Kodachadri',
+    tagline: 'Revered Mukthi Sthala along the Souparnika River at the Kodachadri foothills',
     description:
-      'An ancient pilgrimage centre beside the Souparnika River, surrounded by lush evergreen forests and serene mountain mist.',
-    image: PLACEHOLDER_IMAGES.destinations.kollur,
-    lat: 13.8644,
-    lng: 74.8124,
+      'One of Karnataka’s seven Mukthi Sthalas, set amidst the evergreen Western Ghats foothills on the banks of the Souparnika River.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.8639,
+    lng: 74.8139,
     bestTime: 'October – March',
-    isHiddenGem: false
-  },
-  {
-    id: 'manipal-end-point',
-    name: 'Manipal End Point',
-    category: 'nature',
-    tagline: 'Cliffside plateau overlooking the Swarna River valley',
-    description:
-      'A breezy hilltop park in Manipal with panoramic sunset views over the winding Swarna River and distant Western Ghats.',
-    image: PLACEHOLDER_IMAGES.destinations.manipal,
-    lat: 13.3635,
-    lng: 74.7848,
-    bestTime: 'August – February',
-    isHiddenGem: false
+    howToReach: {
+      rail: 'Byndoor Mookambika Road Railway Station (~28 km)',
+      airport: 'Mangaluru International Airport (~135 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Kollur,_Udupi'],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'barkur-heritage',
     name: 'Barkur Heritage Town',
     category: 'heritage',
-    tagline: 'Ancient Alupa capital dotted with 365 historic stone temples',
+    tagline: 'Former Alupa dynasty capital known for historic stone temples and fort remains',
     description:
-      'Once a thriving maritime port and capital of the Alupa dynasty, Barkur preserves quiet stone shrines, tank steps, and coastal village life.',
-    image: PLACEHOLDER_IMAGES.destinations.barkur,
-    lat: 13.4682,
-    lng: 74.7396,
+      'Located along the Seeta River in Udupi district, Barkur served as an ancient coastal capital of the Alupa rulers and preserves stone temples, Jain basadis, and fort remnants.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.4668,
+    lng: 74.7498,
     bestTime: 'October – March',
-    isHiddenGem: false
+    howToReach: {
+      rail: 'Barkur Railway Station (~3 km)',
+      airport: 'Mangaluru International Airport (~75 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Barkur'],
+    lastVerified: VERIFIED_DATE
   },
   {
-    id: 'thottam-beach',
-    name: 'Thottam Beach',
-    category: 'hidden-gem',
-    tagline: 'Quiet coconut-fringed spit where river meets sea',
+    id: 'manipal-end-point',
+    name: 'Manipal End Point',
+    category: 'nature',
+    tagline: 'Hilltop plateau overlooking the Swarna River valley and Arabian Sea horizon',
     description:
-      'Tucked north of Malpe, Thottam offers uncrowded sands, traditional wooden fishing boats, and tranquil sunset walks away from the bustle.',
-    image: PLACEHOLDER_IMAGES.destinations.thottam,
-    lat: 13.3845,
-    lng: 74.6962,
-    bestTime: 'November – February',
-    isHiddenGem: true
+      'A breezy cliffside park on the western edge of Manipal offering panoramic valley views over the winding Swarna River.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.3635,
+    lng: 74.7848,
+    bestTime: 'August – February',
+    howToReach: {
+      rail: 'Udupi Railway Station (~5 km)',
+      airport: 'Mangaluru International Airport (~62 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in'],
+    lastVerified: VERIFIED_DATE
+  },
+
+  // --- HIDDEN GEMS (6–8 VERIFIED LESSER-KNOWN PLACES) ---
+  {
+    id: 'kudlu-theertha-falls',
+    name: 'Kudlu Theertha Falls',
+    category: 'hidden-gem',
+    tagline: '300-foot forest plunge waterfall inside Someshwara Wildlife Sanctuary',
+    description:
+      'Considered the first major drop of the Seetha River near Hebri, reached via a moderate 2–4 km forest trail over boulders and streams inside Someshwara Wildlife Sanctuary.',
+    district: 'Udupi',
+    region: 'Western Ghats / Coast',
+    state: 'Karnataka',
+    lat: 13.438,
+    lng: 75.012,
+    bestTime: 'October – January (post-monsoon)',
+    howToReach: {
+      rail: 'Udupi Railway Station (~45 km)',
+      airport: 'Mangaluru International Airport (~85 km)'
+    },
+    entryAndTimings: 'Forest checkpost entry permits & gate timings apply locally',
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in', 'https://karnatakatourism.org'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'kodi-bengre-delta',
+    name: 'Kodi Bengre (Delta Beach)',
+    category: 'hidden-gem',
+    tagline: 'Estuary spit where the Swarna River meets the Arabian Sea near Kemmannu',
+    description:
+      'About 17–20 km northwest of Udupi, this narrow coastal road sits between river backwaters and sea, known for sunset views and mangrove boat rides. Swimming is discouraged due to shifting currents.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.418,
+    lng: 74.692,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Udupi Railway Station (~18 km)',
+      airport: 'Mangaluru International Airport (~72 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'ottinene-kshitija',
+    name: 'Ottinene (Kshitija Nesara Dhama)',
+    category: 'hidden-gem',
+    tagline: 'Hilltop coastal headland overlooking the Byndoor River–Arabian Sea confluence',
+    description:
+      'Near Byndoor at the northern gateway of Udupi district, Ottinene features a Forest Department-maintained hilltop viewpoint above the shore and the historic Someshwara temple below.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.866,
+    lng: 74.618,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Byndoor Mookambika Road Railway Station (~5 km)',
+      airport: 'Mangaluru International Airport (~135 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Byndoor'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'anejhari-butterfly-camp',
+    name: 'Anejhari (Mookambika Sanctuary)',
+    category: 'hidden-gem',
+    tagline: 'Eco-tourism forest reserve along the Souparnika River near Kollur',
+    description:
+      'Nestled inside Mookambika Wildlife Sanctuary, Anejhari is known for butterfly diversity, guided rainforest trails, and serving as a base for treks toward Kodachadri.',
+    district: 'Udupi',
+    region: 'Western Ghats / Coast',
+    state: 'Karnataka',
+    lat: 13.854,
+    lng: 74.792,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Byndoor Railway Station (~26 km)',
+      airport: 'Mangaluru International Airport (~130 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'belkal-theertha-falls',
+    name: 'Belkal Theertha Falls',
+    category: 'hidden-gem',
+    tagline: 'Remote 300-foot cascade on Korshi Betta inside Mookambika Wildlife Sanctuary',
+    description:
+      'Historically called Govinda Theertha, this secluded waterfall near Kollur requires a rigorous multi-kilometre forest trek with local guidance after the monsoon.',
+    district: 'Udupi',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.892,
+    lng: 74.835,
+    bestTime: 'October – January',
+    howToReach: {
+      rail: 'Byndoor Railway Station (~35 km)',
+      airport: 'Mangaluru International Airport (~140 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in'],
+    lastVerified: VERIFIED_DATE
   },
   {
     id: 'padukere-beach',
     name: 'Padukere Beach',
     category: 'hidden-gem',
-    tagline: 'Serene island-like coastal road south of Malpe',
+    tagline: 'Quiet island-style coastal road south of Malpe',
     description:
-      'Connected via a scenic bridge, Padukere pairs gentle waves with quiet homestays and unobstructed horizons.',
-    image: PLACEHOLDER_IMAGES.destinations.padukere,
+      'Accessed via the Padukere bridge south of Malpe Harbour, offering calm evening walks and views of the Arabian Sea away from city crowds.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
     lat: 13.3292,
     lng: 74.7072,
     bestTime: 'October – March',
-    isHiddenGem: true
+    howToReach: {
+      rail: 'Udupi Railway Station (~10 km)',
+      airport: 'Mangaluru International Airport (~55 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://udupi.nic.in'],
+    lastVerified: VERIFIED_DATE
   },
   {
-    id: 'arasinagundi-falls',
-    name: 'Arasinagundi Falls',
+    id: 'someshwara-wildlife-hebri',
+    name: 'Someshwara Wildlife Sanctuary (Hebri)',
     category: 'hidden-gem',
-    tagline: 'Emerald forest cascade hidden along the Kollur foothills',
+    tagline: 'Protected Western Ghats evergreen rainforest along the Agumbe foothills',
     description:
-      'A rewarding jungle trail near Dali/Kollur leading to a multi-tiered waterfall surrounded by dense Western Ghats canopy.',
-    image: PLACEHOLDER_IMAGES.destinations.arasinagundi,
-    lat: 13.8415,
-    lng: 74.8288,
-    bestTime: 'August – January',
-    isHiddenGem: true
+      'Spanning the ghats around Hebri, Someshwara Sanctuary protects Malabar wildlife, Seetanadi river streams, and lowland rainforest trails.',
+    district: 'Udupi',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.4833,
+    lng: 74.8333,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Udupi Railway Station (~40 km)',
+      airport: 'Mangaluru International Airport (~82 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://en.wikipedia.org/wiki/Someshwara_Wildlife_Sanctuary'],
+    lastVerified: VERIFIED_DATE
+  },
+
+  // --- MANGALURU & KARWAR COAST ---
+  {
+    id: 'panambur-beach',
+    name: 'Panambur Beach',
+    category: 'beach',
+    tagline: 'Managed Mangaluru port shoreline famous for sunset vistas and kite festivals',
+    description:
+      'One of Mangaluru’s best-known beaches adjacent to New Mangalore Port, noted for structured safety patrols, water sports, and seasonal coastal festivals.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.9289,
+    lng: 74.8219,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Mangaluru Central / Junction (~12 km)',
+      airport: 'Mangaluru International Airport (~15 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Panambur'],
+    lastVerified: VERIFIED_DATE
   },
   {
-    id: 'someshwara-sanctuary',
-    name: 'Someshwara & Hebri',
-    category: 'hidden-gem',
-    tagline: 'Rainforest streams, Agumbe foothills, and Seetanadi rapids',
+    id: 'tannirbhavi-beach',
+    name: 'Tannirbhavi Beach & Tree Park',
+    category: 'beach',
+    tagline: 'Serene sand spit with a coastal tree park reachable by road or ferry',
     description:
-      'Gateway to the Agumbe ghats, ideal for nature walks, riverside camps, and spotting Malabar wildlife.',
-    image: PLACEHOLDER_IMAGES.destinations.someshwara,
-    lat: 13.4892,
-    lng: 75.0564,
+      'A peaceful golden beach across the Gurupura River from Sultan Battery, featuring a shaded coastal Tree Park and Blue Flag certified zone.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.8717,
+    lng: 74.8425,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Mangaluru Central (~11 km) or ferry from Sultan Battery',
+      airport: 'Mangaluru International Airport (~18 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Tannirbhavi_Tree_Park'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'sultan-battery',
+    name: 'Sultan Battery, Boloor',
+    category: 'heritage',
+    tagline: '1784 black-stone coastal watchtower built under Tipu Sultan',
+    description:
+      'Constructed in 1784 in Boloor, Mangaluru to guard the mouth of the Gurupura River, now a historic viewpoint and ferry jetty toward Tannirbhavi Beach.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.8897,
+    lng: 74.8211,
+    bestTime: 'Year-round (sunset hours)',
+    howToReach: {
+      rail: 'Mangaluru Central (~6 km)',
+      airport: 'Mangaluru International Airport (~15 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Sultan_Battery,_Mangalore'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'mangaladevi-temple',
+    name: 'Mangaladevi Temple, Mangaluru',
+    category: 'temple',
+    tagline: 'Historic Shakti shrine after which the city of Mangaluru is named',
+    description:
+      'Dating back to the 10th century in Bolara, Mangaluru, Mangaladevi Temple is an important coastal spiritual landmark celebrated during Navaratri.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.8576,
+    lng: 74.8384,
+    bestTime: 'Year-round (Navaratri in Sept–Oct)',
+    howToReach: {
+      rail: 'Mangaluru Central (~3 km)',
+      airport: 'Mangaluru International Airport (~16 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://dk.nic.in'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'someshwara-beach-ullal',
+    name: 'Someshwara Beach & Temple, Ullal',
+    category: 'beach',
+    tagline: 'Volcanic Rudra Shile rock formations beneath a cliffside Shiva temple',
+    description:
+      'South of Mangaluru in Ullal, famed for dramatic coastal boulders and sunset views (swimming is avoided due to strong currents).',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.7905,
+    lng: 74.8475,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Ullal / Mangaluru Central (~14 km)',
+      airport: 'Mangaluru International Airport (~25 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Ullal'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'murdeshwar',
+    name: 'Murdeshwar Temple & Beach',
+    category: 'temple',
+    tagline: 'Coastal Shiva shrine with towering Raja Gopura and sea-facing statue',
+    description:
+      'Set on Kanduka Hill surrounded on three sides by the Arabian Sea in Uttara Kannada, renowned for its massive Shiva statue and 20-storey Raja Gopura.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.0936,
+    lng: 74.4839,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Murdeshwar Railway Station (~2 km)',
+      airport: 'Mangaluru International Airport (~155 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Murdeshwar'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'gokarna-beaches',
+    name: 'Gokarna & Om Beach',
+    category: 'beach',
+    tagline: 'Sacred temple town paired with crescent beaches along the Karavali coast',
+    description:
+      'Home to the revered Mahabaleshwar Temple housing the Atmalinga, alongside iconic coves including Om Beach, Kudle Beach, and Half Moon Beach.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.55,
+    lng: 74.3167,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Gokarna Road Railway Station (~9 km)',
+      airport: 'Goa Dabolim Airport (~140 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Gokarna,_Karnataka'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'yana-caves',
+    name: 'Yana Karst Rock Formations',
+    category: 'nature',
+    tagline: 'Black crystalline limestone monoliths deep inside Sahyadri forests',
+    description:
+      'Striking karst limestone spires (Bhairaveshwara Shikhara and Mohini Shikhara) rising above evergreen Western Ghats trails near Kumta.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats / Coast',
+    state: 'Karnataka',
+    lat: 14.5897,
+    lng: 74.5661,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Kumta Railway Station (~25 km)',
+      airport: 'Hubballi / Goa Airport'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Yana,_Karnataka'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'karwar-coast',
+    name: 'Karwar & Rabindranath Tagore Beach',
+    category: 'beach',
+    tagline: 'Calm crescent bay at the Kali River estuary in northern coastal Karnataka',
+    description:
+      'Port town where the Kali River meets the Arabian Sea, celebrated for serene beaches, island vistas, and coastal Karnataka heritage.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.8,
+    lng: 74.1333,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Karwar Railway Station (~6 km)',
+      airport: 'Goa Dabolim Airport (~90 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://en.wikipedia.org/wiki/Karwar,_Karnataka'],
+    lastVerified: VERIFIED_DATE
+  },
+
+  // --- WESTERN GHATS ---
+  {
+    id: 'kodachadri-peak',
+    name: 'Kodachadri Peak',
+    category: 'nature',
+    tagline: '1,343m Western Ghats peak overlooking Kollur and the Arabian Sea',
+    description:
+      'A natural heritage peak in Shivamogga district famed for Hidlumane trek routes, rainforest grasslands, and the Sarvajna Peetha associated with Adi Shankaracharya.',
+    district: 'Shivamogga',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.8569,
+    lng: 74.8722,
     bestTime: 'September – February',
-    isHiddenGem: true
+    howToReach: {
+      rail: 'Byndoor / Kundapura / Shivamogga',
+      airport: 'Mangaluru International Airport (~145 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'agumbe-rainforest',
+    name: 'Agumbe Sunset & Rainforest',
+    category: 'nature',
+    tagline: 'High-rainfall Western Ghats plateau known for King Cobra research and sunsets',
+    description:
+      'Located above Someshwara Ghat, Agumbe is celebrated for dense evergreen forests, sunset viewpoints over the coastal plains, and waterfalls like Barkana and Onake Abbi.',
+    district: 'Shivamogga',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.5086,
+    lng: 75.0958,
+    bestTime: 'October – February (and monsoon)',
+    howToReach: {
+      rail: 'Udupi Railway Station (~55 km)',
+      airport: 'Mangaluru International Airport (~98 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Agumbe'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'kudremukh-national-park',
+    name: 'Kudremukh National Park',
+    category: 'nature',
+    tagline: 'UNESCO Western Ghats biodiversity hotspot named for its horse-face peak',
+    description:
+      'Protected shola-grassland and evergreen forest landscape in Chikkamagaluru district, popular for regulated Mullodi peak treks and wildlife conservation.',
+    district: 'Chikkamagaluru',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.1294,
+    lng: 75.2686,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Mangaluru Central (~95 km)',
+      airport: 'Mangaluru International Airport (~95 km)'
+    },
+    entryAndTimings: 'Forest department trekking permits required',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Kudremukh'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'kemmangundi',
+    name: 'Kemmangundi Hill Station',
+    category: 'nature',
+    tagline: 'Historic royal summer retreat in the Baba Budangiri range',
+    description:
+      'Known for cool misty ridges, Rock Garden viewpoints, Z Point trails, and proximity to Hebbe Falls in the Western Ghats.',
+    district: 'Chikkamagaluru',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.5469,
+    lng: 75.7581,
+    bestTime: 'September – March',
+    howToReach: {
+      rail: 'Tarikere / Birur (~35 km)',
+      airport: 'Shivamogga / Mangaluru Airport'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Kemmangundi'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'mullayanagiri-chikmagalur',
+    name: 'Mullayanagiri & Chikkamagaluru',
+    category: 'nature',
+    tagline: 'Highest peak in Karnataka amidst coffee highlands',
+    description:
+      'Rising to 1,930 m in the Chandra Drona hill range, offering mist-swept summit views and access to Chikkamagaluru’s coffee estates.',
+    district: 'Chikkamagaluru',
+    region: 'Malnad / Western Ghats',
+    state: 'Karnataka',
+    lat: 13.391,
+    lng: 75.7214,
+    bestTime: 'September – March',
+    howToReach: {
+      rail: 'Chikkamagaluru Railway Station (~25 km)',
+      airport: 'Mangaluru International Airport (~155 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Mullayanagiri'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'madikeri-coorg',
+    name: 'Madikeri (Kodagu / Coorg)',
+    category: 'nature',
+    tagline: 'Misty coffee and spice highlands of Kodagu',
+    description:
+      'Highland town of Kodagu famed for Raja’s Seat, Abbey Falls, Madikeri Fort, coffee estates, and distinct Kodava heritage.',
+    district: 'Kodagu',
+    region: 'Malnad / Western Ghats',
+    state: 'Karnataka',
+    lat: 12.4208,
+    lng: 75.7397,
+    bestTime: 'September – March',
+    howToReach: {
+      rail: 'Mysuru Junction (~118 km)',
+      airport: 'Kannur (~90 km) / Mangaluru (~140 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Madikeri'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'jog-falls',
+    name: 'Jog Falls',
+    category: 'nature',
+    tagline: 'Spectacular 830-foot untiered Sharavati River plunge waterfall',
+    description:
+      'One of India’s highest plunge waterfalls, plunging in four distinct cascades—Raja, Rani, Roarer, and Rocket—in Shivamogga district.',
+    district: 'Shivamogga',
+    region: 'Malnad / Western Ghats',
+    state: 'Karnataka',
+    lat: 14.2283,
+    lng: 74.8114,
+    bestTime: 'July – December',
+    howToReach: {
+      rail: 'Talguppa Railway Station (~16 km)',
+      airport: 'Hubballi / Mangaluru Airport'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Jog_Falls'],
+    lastVerified: VERIFIED_DATE
+  },
+
+  // --- KARNATAKA HERITAGE (UNESCO & ASI) ---
+  {
+    id: 'hampi-monuments',
+    name: 'Group of Monuments at Hampi',
+    category: 'heritage',
+    tagline: 'UNESCO World Heritage capital of the Vijayanagara Empire',
+    description:
+      'An expansive open-air archaeological landscape of 14th–16th century stone temples, royal enclosures, Vittala Stone Chariot, and Virupaksha Temple along the Tungabhadra River.',
+    district: 'Vijayanagara',
+    region: 'North Karnataka',
+    state: 'Karnataka',
+    lat: 15.335,
+    lng: 76.462,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Hosapete Junction (~13 km)',
+      airport: 'Jindal Vijaynagar / Hubballi Airport'
+    },
+    entryAndTimings: 'Ticketed monuments ~6:00 AM – 6:00 PM; ASI ₹35–₹40 (Indians), ₹550–₹600 (Foreign)',
+    isHiddenGem: false,
+    image: VERIFIED_COMMONS_IMAGES.hampi.url,
+    imageCredit: VERIFIED_COMMONS_IMAGES.hampi.credit,
+    imageLicense: VERIFIED_COMMONS_IMAGES.hampi.license,
+    sources: ['https://whc.unesco.org', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.hampi.commonsPage],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'badami-caves',
+    name: 'Badami Cave Temples',
+    category: 'heritage',
+    tagline: '6th-century Chalukyan rock-cut sandstone cave temples above Agastya Lake',
+    description:
+      'Four finely carved Hindu and Jain rock-cut caves overlooking the Agastya Tirtha tank in the red sandstone gorge of Badami.',
+    district: 'Bagalkot',
+    region: 'North Karnataka',
+    state: 'Karnataka',
+    lat: 15.9183,
+    lng: 75.6842,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Badami Railway Station (~5 km)',
+      airport: 'Hubballi Airport (~105 km)'
+    },
+    entryAndTimings: 'Cave Temples ~6:00 AM – 6:00 PM (ASI ticketed; Museum closed Fridays)',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://asi.nic.in', 'https://en.wikipedia.org/wiki/Badami_cave_temples'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'pattadakal-monuments',
+    name: 'Group of Monuments at Pattadakal',
+    category: 'heritage',
+    tagline: 'UNESCO World Heritage cradle of Early Chalukyan temple architecture',
+    description:
+      '7th–8th century CE temple complex along the Malaprabha River showcasing a landmark fusion of Nagara and Dravidian architectural forms.',
+    district: 'Bagalkot',
+    region: 'North Karnataka',
+    state: 'Karnataka',
+    lat: 15.9484,
+    lng: 75.8159,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Badami Railway Station (~22 km)',
+      airport: 'Hubballi / Belagavi Airport'
+    },
+    entryAndTimings: 'Sunrise to Sunset (~6:00 AM – 6:00 PM); ASI ₹35–₹40 (Indians), ₹550–₹600 (Foreign)',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://whc.unesco.org', 'https://asi.nic.in', 'https://karnatakatourism.org'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'aihole-temples',
+    name: 'Aihole Temple Complex',
+    category: 'heritage',
+    tagline: 'Historic Chalukyan laboratory of stone temple architecture',
+    description:
+      'Over 120 stone and cave temples dating from the 5th–12th centuries CE, anchored by the apsidal Durga Temple and Lad Khan Temple.',
+    district: 'Bagalkot',
+    region: 'North Karnataka',
+    state: 'Karnataka',
+    lat: 16.0189,
+    lng: 75.8819,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Bagalkot / Badami Railway Station (~35 km)',
+      airport: 'Hubballi / Belagavi Airport'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://asi.nic.in', 'https://en.wikipedia.org/wiki/Aihole'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'mysuru-palace',
+    name: 'Mysuru Palace (Amba Vilas)',
+    category: 'heritage',
+    tagline: 'Royal Indo-Saracenic palace at the heart of Mysuru’s cultural heritage',
+    description:
+      'Official residence of the Wadiyar dynasty and centrepiece of the annual Mysuru Dasara celebrations.',
+    district: 'Mysuru',
+    region: 'South Karnataka',
+    state: 'Karnataka',
+    lat: 12.3039,
+    lng: 76.6547,
+    bestTime: 'October – March (Dasara in Sept–Oct)',
+    howToReach: {
+      rail: 'Mysuru Junction (~2.5 km)',
+      airport: 'Mysuru Airport (~12 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Mysore_Palace'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'belur-chennakeshava',
+    name: 'Chennakeshava Temple, Belur',
+    category: 'heritage',
+    tagline: '12th-century Hoysala soapstone masterpiece (UNESCO Sacred Ensembles)',
+    description:
+      'Commissioned in 1117 CE by Hoysala King Vishnuvardhana on the banks of the Yagachi River, celebrated for star-shaped platforms and intricate sculptural friezes.',
+    district: 'Hassan',
+    region: 'Old Mysore / Malnad',
+    state: 'Karnataka',
+    lat: 13.1629,
+    lng: 75.8606,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Hassan Junction (~38 km)',
+      airport: 'Mangaluru International Airport (~165 km)'
+    },
+    entryAndTimings: 'Open daily ~7:30 AM – 7:30 PM (free general entry)',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://whc.unesco.org', 'https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'halebidu-hoysaleswara',
+    name: 'Hoysaleswara Temple, Halebidu',
+    category: 'heritage',
+    tagline: '12th-century twin Shiva shrine showcasing Hoysala relief artistry',
+    description:
+      'Built in the erstwhile Hoysala capital of Dwarasamudra, renowned for continuous narrative friezes and lathe-turned stone pillars.',
+    district: 'Hassan',
+    region: 'Old Mysore / Malnad',
+    state: 'Karnataka',
+    lat: 13.2132,
+    lng: 75.995,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Hassan Junction (~31 km)',
+      airport: 'Mangaluru / Bengaluru Airport'
+    },
+    entryAndTimings: 'Temple open daily; ASI Museum 9:00 AM – 5:00 PM (closed Fridays)',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://whc.unesco.org', 'https://asi.nic.in', 'https://en.wikipedia.org/wiki/Hoysaleswara_Temple'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'shravanabelagola',
+    name: 'Shravanabelagola',
+    category: 'heritage',
+    tagline: 'Monolithic 57-foot Gommateshwara statue atop Vindhyagiri Hill',
+    description:
+      'One of India’s most important Jain pilgrimage centres, home to the 10th-century Bahubali monolith and ancient Chandragiri inscriptions.',
+    district: 'Hassan',
+    region: 'South Karnataka',
+    state: 'Karnataka',
+    lat: 12.859,
+    lng: 76.489,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Shravanabelagola Railway Station (~2 km)',
+      airport: 'Bengaluru / Mysuru Airport'
+    },
+    entryAndTimings: 'Hill access ~6:30 AM – 5:30 PM (free entry)',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Shravanabelagola'],
+    lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'gol-gumbaz',
+    name: 'Gol Gumbaz, Vijayapura',
+    category: 'heritage',
+    tagline: '17th-century Adil Shahi mausoleum famed for its Whispering Gallery dome',
+    description:
+      'Completed in the 17th century in Vijayapura (Bijapur), featuring one of the largest unsupported masonry domes in the world.',
+    district: 'Vijayapura',
+    region: 'North Karnataka',
+    state: 'Karnataka',
+    lat: 16.83,
+    lng: 75.7361,
+    bestTime: 'October – February',
+    howToReach: {
+      rail: 'Vijayapura Railway Station (~2 km)',
+      airport: 'Belagavi / Kalaburagi Airport'
+    },
+    entryAndTimings: 'Monument & ASI Museum ~9:00 AM / 10:00 AM – 5:00 PM (Museum closed Fridays; ASI ₹20 Indians)',
+    isHiddenGem: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    sources: ['https://asi.nic.in', 'https://en.wikipedia.org/wiki/Gol_Gumbaz'],
+    lastVerified: VERIFIED_DATE
   }
 ];

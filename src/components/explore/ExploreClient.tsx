@@ -4,9 +4,11 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { Destination, DestinationCategory } from '@/types';
-import { PLACEHOLDER_IMAGES } from '@/data/images';
+import { VERIFIED_COMMONS_IMAGES } from '@/data/images';
 import AccordionGallery, { type AccordionGalleryItem } from '@/components/reactbits/AccordionGallery';
 import SpecularButton from '@/components/reactbits/SpecularButton';
+import Reveal from '@/components/ui/Reveal';
+import RevealGroup from '@/components/ui/RevealGroup';
 
 interface CategoryMeta {
   key: DestinationCategory;
@@ -27,7 +29,7 @@ const CATEGORIES: CategoryMeta[] = [
       'From the lively sea walk at Malpe and volcanic columns of St. Mary’s Island to the scenic NH-66 coastal stretch at Maravanthe and Kaup’s 1901 lighthouse.',
     bestTime: 'October – March',
     tags: ['Malpe', "St. Mary's Island", 'Kaup Lighthouse', 'Maravanthe'],
-    image: PLACEHOLDER_IMAGES.destinations.malpe
+    image: VERIFIED_COMMONS_IMAGES.malpe.url
   },
   {
     key: 'temple',
@@ -36,38 +38,38 @@ const CATEGORIES: CategoryMeta[] = [
     description:
       'Experience the 13th-century Sri Krishna Matha with its famed Kanakana Kindi and Anna Prasada, and the serene forest shrine of Kollur Mookambika.',
     bestTime: 'Year-round (Paryaya in Jan)',
-    tags: ['Sri Krishna Matha', 'Kollur Mookambika', 'Ashta Mathas'],
-    image: PLACEHOLDER_IMAGES.destinations.krishnaMatha
+    tags: ['Sri Krishna Matha', 'Kollur Mookambika', 'Mangaladevi'],
+    image: VERIFIED_COMMONS_IMAGES.krishnaMatha.url
   },
   {
     key: 'nature',
     label: 'Nature',
     tagline: 'Western Ghats peaks, river cliffs, and misty coastal trails',
     description:
-      'Climb Kodachadri’s 1,343m ridges above the clouds or catch golden-hour breezes over the Swarna River valley from Manipal End Point.',
+      'Climb Kodachadri’s 1,343m ridges above the clouds, explore Agumbe rainforests, or catch golden-hour breezes from Manipal End Point.',
     bestTime: 'September – February',
-    tags: ['Kodachadri Peak', 'Manipal End Point', 'Ghat Treks'],
-    image: PLACEHOLDER_IMAGES.destinations.kodachadri
+    tags: ['Kodachadri', 'Agumbe', 'Kudremukh', 'Jog Falls'],
+    image: VERIFIED_COMMONS_IMAGES.kaupAlt.url
   },
   {
     key: 'heritage',
     label: 'Heritage',
-    tagline: 'Ancient Alupa stone architecture and coastal cultural roots',
+    tagline: 'UNESCO World Heritage monuments and ancient coastal capitals',
     description:
-      'Walk through Barkur, the historic capital of the Alupa dynasty, dotted with quiet stone shrines, temple tanks, and timeless coastal lanes.',
+      'Explore Barkur’s Alupa-era ruins alongside Karnataka’s iconic UNESCO and ASI monuments at Hampi, Badami, Pattadakal, Belur, Halebidu, and Mysuru.',
     bestTime: 'October – March',
-    tags: ['Barkur', 'Stone Temples', 'Guided Walks'],
-    image: PLACEHOLDER_IMAGES.destinations.barkur
+    tags: ['Barkur', 'Hampi', 'Badami', 'Pattadakal'],
+    image: VERIFIED_COMMONS_IMAGES.hampi.url
   },
   {
     key: 'hidden-gem',
     label: 'Hidden Gems',
     tagline: 'Quiet beaches, forest cascades, and uncrowded sanctuaries',
     description:
-      'Step off the main tourist trail to discover Thottam’s serene river mouth, Padukere’s island road, Arasinagundi Falls, and Someshwara rainforests.',
+      'Step off the main tourist trail to discover Kudlu Theertha Falls, Kodi Bengre Delta, Ottinene cliff viewpoint, Anejhari, and Padukere.',
     bestTime: 'September – February',
-    tags: ['Thottam', 'Padukere', 'Arasinagundi Falls', 'Someshwara'],
-    image: PLACEHOLDER_IMAGES.destinations.thottam
+    tags: ['Kudlu Falls', 'Kodi Bengre', 'Ottinene', 'Padukere'],
+    image: VERIFIED_COMMONS_IMAGES.stMarys.url
   }
 ];
 
@@ -107,16 +109,18 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Explore Udupi Region</p>
-        <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
-          Choose a coastal mood to begin
-        </h1>
-        <p className="mt-2 text-sm text-[#a1aab8]">
-          {trigger === 'click' ? 'Tap' : 'Hover or click'} any panel below to inspect the category and browse
-          curated places.
-        </p>
-      </div>
+      <Reveal>
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Explore Udupi Region</p>
+          <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
+            Choose a coastal mood to begin
+          </h1>
+          <p className="mt-2 text-sm text-[#a1aab8]">
+            {trigger === 'click' ? 'Tap' : 'Hover or click'} any panel below to inspect the category and browse
+            curated places.
+          </p>
+        </div>
+      </Reveal>
 
       {/* AccordionGallery (no links on items; info panel handles navigation) */}
       <div className="mt-8">
@@ -135,7 +139,7 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
       {/* Live-updating Info Panel */}
       <div
         key={current.key}
-        className="mt-8 rounded-2xl border border-white/10 bg-[#0d1118] p-6 transition-all duration-300 sm:p-8"
+        className="glass-surface mt-8 rounded-2xl p-6 transition-all duration-300 sm:p-8"
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
@@ -192,20 +196,29 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup stagger={75} className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredDestinations.map(dest => (
             <Link
               key={dest.id}
               href={`/destination/${dest.id}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1118] transition-all duration-300 hover:-translate-y-1 hover:border-[#ffb627]/40"
+              className="glass-surface group flex flex-1 flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#ffb627]/40"
             >
-              <div className="relative h-52 w-full overflow-hidden">
-                <img
-                  src={dest.image}
-                  alt={dest.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
+              <div className="relative h-52 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
+                {dest.image ? (
+                  <img
+                    src={dest.image}
+                    alt={dest.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col justify-end p-5">
+                    <span className="text-[11px] uppercase tracking-wider text-[#ffb627]/80">
+                      {dest.district} · {dest.state}
+                    </span>
+                    <span className="mt-1 text-xs text-white/60">{dest.region}</span>
+                  </div>
+                )}
                 {dest.isHiddenGem && (
                   <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
                     Hidden Gem
@@ -224,7 +237,7 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
               </div>
             </Link>
           ))}
-        </div>
+        </RevealGroup>
       </section>
     </div>
   );

@@ -1,128 +1,178 @@
-import {
+import type {
   Business,
   BusinessFilters,
+  BusinessType,
   Destination,
   Enquiry,
   EventItem,
   Review,
+  Role,
   TravelPackage,
   UserSession
 } from '@/types';
-import { DESTINATIONS } from '@/data/destinations';
-import { BUSINESSES } from '@/data/businesses';
-import { PACKAGES } from '@/data/packages';
-import { EVENTS } from '@/data/events';
+import { getSupabaseClient } from '@/lib/supabase';
 
-const STORAGE_KEYS = {
-  enquiries: 'udupi_explorer_enquiries_v1',
-  reviews: 'udupi_explorer_reviews_v1',
-  verified: 'udupi_explorer_verified_v1',
-  session: 'udupi_explorer_session_v1'
-};
-
-const SEED_ENQUIRIES: Enquiry[] = [
-  {
-    id: 'enq-seed-1',
-    businessId: 'coastal-horizon-travels',
-    touristName: 'Ananya Rao (Demo)',
-    contact: '+91 90000 11223',
-    date: '2026-12-28',
-    guests: 4,
-    message: 'Looking for a 1-day Malpe + St. Mary’s Island + Sri Krishna Matha pickup from Udupi Bus Stand.',
-    status: 'pending',
-    createdAt: '2026-12-18T09:30:00Z'
-  },
-  {
-    id: 'enq-seed-2',
-    businessId: 'padukere-palm-homestay',
-    touristName: 'Vikram Menon (Demo)',
-    contact: 'vikram.demo@example.test',
-    date: '2026-12-30',
-    guests: 2,
-    message: 'Need 2 nights beachfront room with coastal breakfast.',
-    status: 'confirmed',
-    createdAt: '2026-12-17T14:15:00Z'
-  }
-];
-
-const SEED_REVIEWS: Review[] = [
-  {
-    id: 'rev-1',
-    businessId: 'coastal-horizon-travels',
-    author: 'Meera K.',
-    rating: 5,
-    comment: 'Prompt pickup right outside Udupi Service Bus Stand and smooth ferry coordination.',
-    createdAt: '2026-12-10'
-  },
-  {
-    id: 'rev-2',
-    businessId: 'padukere-palm-homestay',
-    author: 'Rohan D.',
-    rating: 5,
-    comment: 'Quiet beach just steps away and authentic neer dosa breakfast.',
-    createdAt: '2026-12-12'
-  },
-  {
-    id: 'rev-3',
-    businessId: 'raghavendra-heritage-walks',
-    author: 'Suhas P.',
-    rating: 5,
-    comment: 'Learned so much about Barkur and the Ashta Mathas in two hours.',
-    createdAt: '2026-12-14'
-  }
-];
-
-function isBrowser(): boolean {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function mapDestination(row: any): Destination {
+  return {
+    id: row.id,
+    name: row.name,
+    category: row.category,
+    tagline: row.tagline,
+    description: row.description,
+    district: row.district,
+    region: row.region,
+    state: row.state,
+    lat: row.lat,
+    lng: row.lng,
+    bestTime: row.best_time,
+    howToReach: row.how_to_reach,
+    entryAndTimings: row.entry_and_timings ?? null,
+    isHiddenGem: Boolean(row.is_hidden_gem),
+    image: row.image ?? null,
+    imageCredit: row.image_credit ?? null,
+    imageLicense: row.image_license ?? null,
+    sources: Array.isArray(row.sources) ? row.sources : [],
+    lastVerified: row.last_verified
+  };
 }
 
-function readStorage<T>(key: string, fallback: T): T {
-  if (!isBrowser()) return fallback;
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
+function mapBusiness(row: any, reviews: Review[]): Business {
+  const bizReviews = reviews.filter(r => r.businessId === row.id);
+  const reviewCount = bizReviews.length;
+  const rating =
+    reviewCount > 0
+      ? Number((bizReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1))
+      : null;
+
+  return {
+    id: row.id,
+    ownerId: row.owner_id ?? null,
+    type: row.type,
+    name: row.name,
+    location: row.location,
+    district: row.district,
+    region: row.region,
+    state: row.state,
+    priceFrom: row.price_from ?? null,
+    rating,
+    reviewCount,
+    verified: Boolean(row.verified),
+    image: row.image ?? null,
+    imageCredit: row.image_credit ?? null,
+    imageLicense: row.image_license ?? null,
+    description: row.description,
+    phone: row.phone ?? null,
+    email: row.email ?? null,
+    website: row.website ?? null,
+    tags: Array.isArray(row.tags) ? row.tags : [],
+    sources: Array.isArray(row.sources) ? row.sources : [],
+    lastVerified: row.last_verified
+  };
 }
 
-function writeStorage<T>(key: string, value: T): void {
-  if (!isBrowser()) return;
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Ignore storage quota errors in prototype mode
-  }
+function mapPackage(row: any): TravelPackage {
+  return {
+    id: row.id,
+    businessId: row.business_id,
+    title: row.title,
+    days: row.days,
+    price: row.price ?? null,
+    priceNote: row.price_note ?? null,
+    includes: Array.isArray(row.includes) ? row.includes : [],
+    destinations: Array.isArray(row.destinations) ? row.destinations : [],
+    sources: Array.isArray(row.sources) ? row.sources : [],
+    lastVerified: row.last_verified
+  };
 }
+
+function mapEvent(row: any): EventItem {
+  return {
+    id: row.id,
+    title: row.title,
+    recurrence: row.recurrence,
+    dateNote: row.date_note,
+    place: row.place,
+    district: row.district,
+    region: row.region,
+    state: row.state,
+    image: row.image ?? null,
+    imageCredit: row.image_credit ?? null,
+    imageLicense: row.image_license ?? null,
+    blurb: row.blurb,
+    sources: Array.isArray(row.sources) ? row.sources : [],
+    lastVerified: row.last_verified
+  };
+}
+
+function mapEnquiry(row: any): Enquiry {
+  return {
+    id: row.id,
+    businessId: row.business_id,
+    touristId: row.tourist_id,
+    touristName: row.tourist_name,
+    contact: row.contact,
+    date: row.date,
+    guests: row.guests,
+    message: row.message ?? '',
+    status: row.status,
+    createdAt: row.created_at
+  };
+}
+
+function mapReview(row: any): Review {
+  return {
+    id: row.id,
+    businessId: row.business_id,
+    userId: row.user_id,
+    author: row.author,
+    rating: row.rating,
+    comment: row.comment,
+    createdAt: typeof row.created_at === 'string' ? row.created_at.slice(0, 10) : ''
+  };
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 export async function getDestinations(): Promise<Destination[]> {
-  return [...DESTINATIONS];
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase.from('destinations').select('*').order('name');
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(mapDestination);
 }
 
 export async function getDestination(id: string): Promise<Destination | null> {
-  return DESTINATIONS.find(d => d.id === id) ?? null;
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase.from('destinations').select('*').eq('id', id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? mapDestination(data) : null;
 }
 
 export async function getBusinesses(filters?: BusinessFilters): Promise<Business[]> {
-  const verifiedMap = readStorage<Record<string, boolean>>(STORAGE_KEYS.verified, {});
-  let list = BUSINESSES.map(b => ({
-    ...b,
-    verified: verifiedMap[b.id] !== undefined ? verifiedMap[b.id] : b.verified
-  }));
+  const supabase = getSupabaseClient();
+  const [{ data: bizRows, error: bizErr }, { data: revRows, error: revErr }] = await Promise.all([
+    supabase.from('businesses').select('*'),
+    supabase.from('reviews').select('*')
+  ]);
+  if (bizErr) throw new Error(bizErr.message);
+  if (revErr) throw new Error(revErr.message);
+
+  const reviews = (revRows ?? []).map(mapReview);
+  let list = (bizRows ?? []).map(row => mapBusiness(row, reviews));
 
   if (filters?.type && filters.type !== 'all') {
     list = list.filter(b => b.type === filters.type);
   }
   if (filters?.location) {
     const loc = filters.location.toLowerCase();
-    list = list.filter(b => b.location.toLowerCase().includes(loc));
+    list = list.filter(
+      b => b.location.toLowerCase().includes(loc) || b.district.toLowerCase().includes(loc)
+    );
   }
   if (filters?.maxPrice !== undefined) {
-    list = list.filter(b => b.priceFrom <= filters.maxPrice!);
+    list = list.filter(b => b.priceFrom === null || b.priceFrom <= filters.maxPrice!);
   }
   if (filters?.minRating !== undefined && filters.minRating > 0) {
-    list = list.filter(b => b.rating >= filters.minRating!);
+    list = list.filter(b => b.rating !== null && b.rating >= filters.minRating!);
   }
   if (filters?.search) {
     const q = filters.search.toLowerCase();
@@ -130,103 +180,354 @@ export async function getBusinesses(filters?: BusinessFilters): Promise<Business
       b =>
         b.name.toLowerCase().includes(q) ||
         b.location.toLowerCase().includes(q) ||
+        b.district.toLowerCase().includes(q) ||
         b.description.toLowerCase().includes(q) ||
         b.tags.some(t => t.toLowerCase().includes(q))
     );
   }
 
   if (filters?.sort === 'price-asc') {
-    list.sort((a, b) => a.priceFrom - b.priceFrom);
+    list.sort((a, b) => (a.priceFrom ?? Infinity) - (b.priceFrom ?? Infinity));
   } else if (filters?.sort === 'price-desc') {
-    list.sort((a, b) => b.priceFrom - a.priceFrom);
+    list.sort((a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1));
   } else {
-    list.sort((a, b) => b.rating - a.rating);
+    list.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
   }
 
   return list;
 }
 
 export async function getBusiness(id: string): Promise<Business | null> {
-  const all = await getBusinesses();
-  return all.find(b => b.id === id) ?? null;
+  const supabase = getSupabaseClient();
+  const [{ data: biz, error: bizErr }, { data: revRows, error: revErr }] = await Promise.all([
+    supabase.from('businesses').select('*').eq('id', id).maybeSingle(),
+    supabase.from('reviews').select('*').eq('business_id', id)
+  ]);
+  if (bizErr) throw new Error(bizErr.message);
+  if (revErr) throw new Error(revErr.message);
+  if (!biz) return null;
+  return mapBusiness(biz, (revRows ?? []).map(mapReview));
 }
 
 export async function getPackages(businessId?: string): Promise<TravelPackage[]> {
-  if (!businessId) return [...PACKAGES];
-  return PACKAGES.filter(p => p.businessId === businessId);
+  const supabase = getSupabaseClient();
+  let query = supabase.from('packages').select('*');
+  if (businessId) query = query.eq('business_id', businessId);
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(mapPackage);
 }
 
 export async function getEvents(): Promise<EventItem[]> {
-  return [...EVENTS];
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase.from('events').select('*');
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(mapEvent);
 }
 
 export async function getEnquiries(businessId?: string): Promise<Enquiry[]> {
-  const stored = readStorage<Enquiry[]>(STORAGE_KEYS.enquiries, SEED_ENQUIRIES);
-  if (!businessId) return stored;
-  return stored.filter(e => e.businessId === businessId);
+  const supabase = getSupabaseClient();
+  let query = supabase.from('enquiries').select('*').order('created_at', { ascending: false });
+  if (businessId) query = query.eq('business_id', businessId);
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(mapEnquiry);
 }
 
 export async function submitEnquiry(
-  data: Omit<Enquiry, 'id' | 'status' | 'createdAt'>
+  data: Omit<Enquiry, 'id' | 'status' | 'createdAt' | 'touristId'>
 ): Promise<Enquiry> {
-  const current = readStorage<Enquiry[]>(STORAGE_KEYS.enquiries, SEED_ENQUIRIES);
-  const next: Enquiry = {
-    ...data,
-    id: `enq-${Date.now()}`,
-    status: 'pending',
-    createdAt: new Date().toISOString()
-  };
-  writeStorage(STORAGE_KEYS.enquiries, [next, ...current]);
-  return next;
+  const supabase = getSupabaseClient();
+  const {
+    data: { user },
+    error: authErr
+  } = await supabase.auth.getUser();
+  if (authErr || !user) {
+    throw new Error('Please sign in first to send a booking enquiry.');
+  }
+
+  const { data: inserted, error } = await supabase
+    .from('enquiries')
+    .insert({
+      business_id: data.businessId,
+      tourist_id: user.id,
+      tourist_name: data.touristName,
+      contact: data.contact,
+      date: data.date,
+      guests: data.guests,
+      message: data.message
+    })
+    .select('*')
+    .single();
+
+  if (error) throw new Error(error.message);
+  return mapEnquiry(inserted);
 }
 
 export async function updateEnquiryStatus(
   id: string,
   status: 'pending' | 'confirmed' | 'declined'
 ): Promise<Enquiry | null> {
-  const current = readStorage<Enquiry[]>(STORAGE_KEYS.enquiries, SEED_ENQUIRIES);
-  let updated: Enquiry | null = null;
-  const next = current.map(item => {
-    if (item.id === id) {
-      updated = { ...item, status };
-      return updated;
-    }
-    return item;
-  });
-  writeStorage(STORAGE_KEYS.enquiries, next);
-  return updated;
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('enquiries')
+    .update({ status })
+    .eq('id', id)
+    .select('*')
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? mapEnquiry(data) : null;
 }
 
 export async function getReviews(businessId: string): Promise<Review[]> {
-  const stored = readStorage<Review[]>(STORAGE_KEYS.reviews, SEED_REVIEWS);
-  return stored.filter(r => r.businessId === businessId);
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('reviews')
+    .select('*')
+    .eq('business_id', businessId)
+    .order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(mapReview);
 }
 
-export async function submitReview(data: Omit<Review, 'id' | 'createdAt'>): Promise<Review> {
-  const current = readStorage<Review[]>(STORAGE_KEYS.reviews, SEED_REVIEWS);
-  const next: Review = {
-    ...data,
-    id: `rev-${Date.now()}`,
-    createdAt: new Date().toISOString().slice(0, 10)
-  };
-  writeStorage(STORAGE_KEYS.reviews, [next, ...current]);
-  return next;
+export async function submitReview(
+  data: Omit<Review, 'id' | 'createdAt' | 'userId'>
+): Promise<Review> {
+  const supabase = getSupabaseClient();
+  const {
+    data: { user },
+    error: authErr
+  } = await supabase.auth.getUser();
+  if (authErr || !user) {
+    throw new Error('Please sign in to leave a review.');
+  }
+
+  const { data: inserted, error } = await supabase
+    .from('reviews')
+    .upsert(
+      {
+        business_id: data.businessId,
+        user_id: user.id,
+        author: data.author,
+        rating: data.rating,
+        comment: data.comment
+      },
+      { onConflict: 'business_id,user_id' }
+    )
+    .select('*')
+    .single();
+
+  if (error) throw new Error(error.message);
+  return mapReview(inserted);
 }
 
 export async function updateBusinessVerification(id: string, verified: boolean): Promise<void> {
-  const current = readStorage<Record<string, boolean>>(STORAGE_KEYS.verified, {});
-  writeStorage(STORAGE_KEYS.verified, { ...current, [id]: verified });
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.from('businesses').update({ verified }).eq('id', id);
+  if (error) throw new Error(error.message);
 }
 
-export function getSession(): UserSession | null {
-  return readStorage<UserSession | null>(STORAGE_KEYS.session, null);
+export async function getCurrentProfile(): Promise<UserSession | null> {
+  const supabase = getSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (!profile) {
+    return {
+      id: user.id,
+      name: (user.user_metadata?.name as string) || user.email || 'User',
+      email: user.email || '',
+      phone: (user.user_metadata?.phone as string) || '',
+      location: (user.user_metadata?.location as string) || '',
+      role: ((user.user_metadata?.role as Role) || 'tourist')
+    };
+  }
+
+  return {
+    id: profile.id,
+    name: profile.name,
+    email: profile.email,
+    phone: profile.phone ?? '',
+    location: profile.location ?? '',
+    role: profile.role as Role
+  };
 }
 
-export function saveSession(session: UserSession): void {
-  writeStorage(STORAGE_KEYS.session, session);
+export async function signUpUser(params: {
+  email: string;
+  password: string;
+  name: string;
+  phone: string;
+  location: string;
+  role: Role;
+  businessName?: string;
+  businessAddress?: string;
+  serviceType?: BusinessType;
+}): Promise<{ needsEmailConfirmation: boolean; profile: UserSession | null }> {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase.auth.signUp({
+    email: params.email,
+    password: params.password,
+    options: {
+      data: {
+        name: params.name,
+        phone: params.phone,
+        location: params.location,
+        role: params.role
+      }
+    }
+  });
+  if (error) throw new Error(error.message);
+
+  // If session is active immediately and provider filled business details, create their unverified listing
+  if (
+    data.session &&
+    data.user &&
+    (params.role === 'agency' || params.role === 'homestay' || params.role === 'guide') &&
+    params.businessName
+  ) {
+    const slug =
+      params.businessName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '') +
+      '-' +
+      data.user.id.slice(0, 6);
+
+    await supabase.from('businesses').insert({
+      id: slug,
+      owner_id: data.user.id,
+      type: params.serviceType ?? (params.role === 'guide' ? 'guide' : params.role),
+      name: params.businessName,
+      location: params.businessAddress || params.location,
+      district: params.location || 'Udupi',
+      region: 'Coastal Karnataka',
+      state: 'Karnataka',
+      price_from: null,
+      verified: false,
+      description: `Local ${params.serviceType ?? params.role} registered by ${params.name}.`,
+      phone: params.phone || null,
+      email: params.email || null,
+      website: null,
+      tags: ['Local Provider'],
+      sources: [],
+      last_verified: new Date().toISOString().slice(0, 10)
+    });
+  }
+
+  return {
+    needsEmailConfirmation: !data.session,
+    profile: data.session ? await getCurrentProfile() : null
+  };
 }
 
-export function clearSession(): void {
-  if (!isBrowser()) return;
-  window.localStorage.removeItem(STORAGE_KEYS.session);
+export async function signInUser(email: string, password: string): Promise<UserSession | null> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(error.message);
+  return getCurrentProfile();
+}
+
+export async function signOutUser(): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.auth.signOut();
+  if (error) throw new Error(error.message);
+}
+
+export async function getMyBusinesses(): Promise<Business[]> {
+  const supabase = getSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data, error } = await supabase.from('businesses').select('*').eq('owner_id', user.id);
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(row => mapBusiness(row, []));
+}
+
+export async function saveMyBusiness(input: {
+  id?: string;
+  type: BusinessType;
+  name: string;
+  location: string;
+  district: string;
+  priceFrom: number | null;
+  description: string;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
+  tags: string[];
+}): Promise<Business> {
+  const supabase = getSupabaseClient();
+  const {
+    data: { user },
+    error: authErr
+  } = await supabase.auth.getUser();
+  if (authErr || !user) throw new Error('Please sign in as a provider first.');
+
+  if (input.id) {
+    const { data, error } = await supabase
+      .from('businesses')
+      .update({
+        type: input.type,
+        name: input.name,
+        location: input.location,
+        district: input.district,
+        price_from: input.priceFrom,
+        description: input.description,
+        phone: input.phone,
+        email: input.email,
+        website: input.website,
+        tags: input.tags
+      })
+      .eq('id', input.id)
+      .eq('owner_id', user.id)
+      .select('*')
+      .single();
+    if (error) throw new Error(error.message);
+    return mapBusiness(data, []);
+  }
+
+  const slug =
+    input.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') +
+    '-' +
+    Date.now().toString().slice(-5);
+
+  const { data, error } = await supabase
+    .from('businesses')
+    .insert({
+      id: slug,
+      owner_id: user.id,
+      type: input.type,
+      name: input.name,
+      location: input.location,
+      district: input.district,
+      region: 'Coastal Karnataka',
+      state: 'Karnataka',
+      price_from: input.priceFrom,
+      verified: false,
+      description: input.description,
+      phone: input.phone,
+      email: input.email,
+      website: input.website,
+      tags: input.tags,
+      sources: [],
+      last_verified: new Date().toISOString().slice(0, 10)
+    })
+    .select('*')
+    .single();
+
+  if (error) throw new Error(error.message);
+  return mapBusiness(data, []);
 }

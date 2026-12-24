@@ -1,6 +1,6 @@
 # Udupi Explorer — Smart Local Tourism Business Portal
 
-A centralized web platform prototype connecting travellers with local travel agencies, homestays, tour guides, and cultural businesses across the **Udupi / Coastal Karnataka** region.  
+A centralized web platform connecting travellers with verified travel agencies, homestays, tour guides, and cultural businesses across **Udupi and Karnataka**.  
 Built by **Team BP²N (SMVITM, Bantakal)**.
 
 ---
@@ -8,62 +8,32 @@ Built by **Team BP²N (SMVITM, Bantakal)**.
 ## Tech Stack
 
 - **Framework:** Next.js 15 (App Router) + TypeScript
-- **Styling:** Tailwind CSS v4 + component CSS (dark coastal night theme `#07090d`)
-- **Interactive Components:** React Bits (`LineSpiral`, `FolderFloat`, `SpecularButton`, `CircularCarousel`, `AccordionGallery`, `PeekRating`, `LogoLoop`) powered by WebGL2, GSAP, Matter.js, and Hugeicons.
+- **Styling:** Tailwind CSS v4 + glass surfaces over a single site-wide WebGL2 `LineSpiral` backdrop
+- **Fonts:** `Bricolage Grotesque` (`--font-display`), `Manrope` (`--font-body`), `Noto Sans Kannada` fallback
+- **Backend & Auth:** Supabase (PostgreSQL + Auth + Row Level Security)
+- **Interactive Components:** React Bits (`LineSpiral`, `FolderFloat`, `SpecularButton`, `CircularCarousel`, `AccordionGallery`, `PeekRating`, `LogoLoop`)
 
 ---
 
-## Folder Structure
+## Supabase Setup
 
-```text
-src/
-├── app/
-│   ├── page.tsx                  # Landing page (/)
-│   ├── explore/page.tsx          # Category & destination chooser (/explore)
-│   ├── listings/page.tsx         # Filterable directory + Compare tray (/listings)
-│   ├── business/[id]/page.tsx    # Provider profile, packages, enquiry & reviews
-│   ├── destination/[id]/page.tsx # Destination details & nearby businesses
-│   ├── events/page.tsx           # Cultural calendar (/events)
-│   ├── map/page.tsx              # Interactive map placeholder (/map)
-│   ├── login/page.tsx            # Demo sign-in (/login)
-│   ├── register/page.tsx         # 5-role registration (/register)
-│   ├── dashboard/page.tsx        # Provider enquiry management (/dashboard)
-│   └── admin/page.tsx            # Admin verification skeleton (/admin)
-├── components/
-│   ├── reactbits/                # Provided React Bits components + CSS
-│   ├── layout/                   # Navbar & Footer
-│   ├── home/                     # LandingClient
-│   ├── explore/                  # ExploreClient
-│   ├── listings/                 # ListingsClient
-│   ├── business/                 # BusinessDetailClient
-│   └── ui/                       # Reveal scroll-animation wrapper
-├── data/
-│   ├── images.ts                 # Centralized placeholder image URLs
-│   ├── destinations.ts           # 13 Udupi destinations (including hidden gems)
-│   ├── businesses.ts             # 12 fictional local providers
-│   ├── packages.ts               # 6 travel packages
-│   └── events.ts                 # 5 Udupi cultural events
-├── lib/
-│   └── api.ts                    # Async Promise data layer (mock + localStorage)
-└── types/
-    └── index.ts                  # Shared TypeScript interfaces
-```
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In the Supabase **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql) to create all tables (`profiles`, `destinations`, `businesses`, `packages`, `events`, `enquiries`, `reviews`), triggers, and Row Level Security (RLS) policies.
+3. Run [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor to populate the verified Karnataka destinations, KSTDC public listings/packages, and recurring events (all provenance is documented in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)).
+4. Copy `.env.example` to `.env.local` and fill in your project credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
+   ```
 
 ---
 
 ## Replacing Placeholder Images
 
-All placeholder colour photos are defined in [`src/data/images.ts`](src/data/images.ts) under `PLACEHOLDER_IMAGES`.  
-To use your own local images:
-1. Place images inside `public/images/` (e.g., `public/images/malpe.jpg`).
-2. Update the corresponding URL in `src/data/images.ts` to `/images/malpe.jpg`.
-
----
-
-## Swapping `src/lib/api.ts` for a Real Backend
-
-Every page and component reads data through the async Promise-based functions in [`src/lib/api.ts`](src/lib/api.ts) (`getDestinations`, `getBusinesses`, `getPackages`, `getEvents`, `submitEnquiry`, `getEnquiries`, `updateEnquiryStatus`, `getReviews`, `submitReview`, `updateBusinessVerification`).  
-To connect a real REST/GraphQL or Supabase/PostgreSQL backend, replace the function bodies in `src/lib/api.ts` with `fetch(...)` calls while keeping the same exported function signatures and TypeScript types in `src/types/index.ts`.
+Verified freely licensed Wikimedia Commons photos are referenced in [`src/data/images.ts`](src/data/images.ts) and [`supabase/seed.sql`](supabase/seed.sql).  
+To add your own local photos:
+1. Place images inside `public/images/`.
+2. Update the corresponding `image` column in Supabase (or `supabase/seed.sql`).
 
 ---
 
