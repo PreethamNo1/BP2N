@@ -2,7 +2,7 @@ import { getDestinations } from '@/lib/api';
 import ExploreClient from '@/components/explore/ExploreClient';
 import SupabaseNotice from '@/components/ui/SupabaseNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function ExplorePage() {
   try {

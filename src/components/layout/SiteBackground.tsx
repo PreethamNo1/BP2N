@@ -77,7 +77,7 @@ export default function SiteBackground() {
           brightness={0.65}
           glow={0.5}
           lines={5}
-          layers={3}
+          layers={2}
           opacity={0.9}
           dpr={dpr}
           paused={paused}

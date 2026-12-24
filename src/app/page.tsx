@@ -2,7 +2,7 @@ import { getBusinesses, getDestinations } from '@/lib/api';
 import LandingClient from '@/components/home/LandingClient';
 import SupabaseNotice from '@/components/ui/SupabaseNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function HomePage() {
   try {

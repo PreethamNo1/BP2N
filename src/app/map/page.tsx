@@ -3,7 +3,7 @@ import { getBusinesses, getDestinations } from '@/lib/api';
 import Reveal from '@/components/ui/Reveal';
 import SupabaseNotice from '@/components/ui/SupabaseNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function MapPage() {
   let destinations;
