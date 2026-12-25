@@ -7,10 +7,12 @@ import type { Business, Destination } from '@/types';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import FolderFloat, { type FolderFloatTrigger } from '@/components/reactbits/FolderFloat';
 import CircularCarousel, { type CircularCarouselItem } from '@/components/reactbits/CircularCarousel';
+import CircularText from '@/components/reactbits/CircularText';
 import LogoLoop, { type LogoItem } from '@/components/reactbits/LogoLoop';
 import PeekRating from '@/components/reactbits/PeekRating';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
+import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
 
 interface LandingClientProps {
   destinations: Destination[];
@@ -104,6 +106,7 @@ const OFFICIAL_RESOURCES: LogoItem[] = [
 export default function LandingClient({ destinations, businesses }: LandingClientProps) {
   const router = useRouter();
   const [trigger, setTrigger] = useState<FolderFloatTrigger>('hover');
+  const [isMobile, setIsMobile] = useState(false);
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [budget, setBudget] = useState('');
@@ -111,6 +114,14 @@ export default function LandingClient({ destinations, businesses }: LandingClien
   useEffect(() => {
     const mq = window.matchMedia('(hover: none)');
     const update = () => setTrigger(mq.matches ? 'click' : 'hover');
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobile(mq.matches);
     update();
     mq.addEventListener?.('change', update);
     return () => mq.removeEventListener?.('change', update);
@@ -162,8 +173,19 @@ export default function LandingClient({ destinations, businesses }: LandingClien
   return (
     <div className="overflow-x-clip">
       {/* 1. HERO SECTION */}
-      <section className="relative isolate flex min-h-[84vh] items-center justify-center overflow-hidden px-4 py-20 sm:px-6 lg:px-8">
+      <section className="relative isolate flex min-h-[84vh] flex-col justify-center overflow-hidden px-4 py-16 sm:px-6 lg:px-8">
         <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <div className="mb-5 flex justify-center">
+            <CircularText
+              text="KADALU • KADALU • "
+              size={isMobile ? 100 : 130}
+              fontSize={isMobile ? 13 : 16}
+              spinDuration={20}
+              onHover="slowDown"
+              draggable={false}
+              color="rgba(255, 255, 255, 0.85)"
+            />
+          </div>
           <Reveal delay={0} y={16}>
             <span className="glass-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-[#ffb627]">
               Udupi &amp; Coastal Karnataka · Smart Local Tourism Portal
@@ -185,7 +207,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
           <Reveal delay={250} y={20}>
             <form
               onSubmit={handleSearch}
-              className="glass-surface mx-auto mt-8 grid max-w-3xl gap-2.5 rounded-2xl p-3 sm:grid-cols-4"
+              className="liquid-glass-pill mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-2.5 rounded-2xl p-3 sm:grid-cols-4"
               aria-label="Search local tourism services"
             >
             <input
@@ -194,13 +216,13 @@ export default function LandingClient({ destinations, businesses }: LandingClien
               onChange={e => setQuery(e.target.value)}
               placeholder="Malpe, Kollur, homestay..."
               aria-label="Search destination or service"
-              className="rounded-xl border border-white/10 bg-[#07090d] px-3.5 py-2.5 text-sm text-white placeholder:text-[#64748b] focus:border-[#ffb627] focus:outline-none"
+              className="liquid-glass-control w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-[#94a3b8] transition-colors focus:border-[#ffb627] focus:outline-none"
             />
             <select
               value={typeFilter}
               onChange={e => setTypeFilter(e.target.value)}
               aria-label="Service type"
-              className="rounded-xl border border-white/10 bg-[#07090d] px-3 py-2.5 text-sm text-white focus:border-[#ffb627] focus:outline-none"
+              className="liquid-glass-control w-full rounded-xl px-3 py-2.5 text-sm text-white transition-colors focus:border-[#ffb627] focus:outline-none"
             >
               <option value="all">All services</option>
               <option value="agency">Travel agencies</option>
@@ -212,7 +234,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
               value={budget}
               onChange={e => setBudget(e.target.value)}
               aria-label="Maximum budget"
-              className="rounded-xl border border-white/10 bg-[#07090d] px-3 py-2.5 text-sm text-white focus:border-[#ffb627] focus:outline-none"
+              className="liquid-glass-control w-full rounded-xl px-3 py-2.5 text-sm text-white transition-colors focus:border-[#ffb627] focus:outline-none"
             >
               <option value="">Any budget</option>
               <option value="1500">Up to ₹1,500</option>
@@ -221,7 +243,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
             </select>
             <button
               type="submit"
-              className="rounded-xl bg-[#ffb627] px-4 py-2.5 text-sm font-semibold text-[#07090d] transition-colors hover:bg-[#ffc64d]"
+              className="liquid-glass-control w-full rounded-xl border-[#ffb627]/45 bg-[#ffb627]/20 px-4 py-2.5 text-sm font-semibold text-[#ffb627] transition-all hover:bg-[#ffb627]/30 hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[#ffb627]"
             >
               Search
             </button>
@@ -376,11 +398,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-end p-4">
-                    <span className="text-xs font-medium text-white/60">
-                      {gem.district} · {gem.region}
-                    </span>
-                  </div>
+                  <PhotoPlaceholder label={`${gem.district} · ${gem.region}`} />
                 )}
                 <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
                   Hidden Gem
@@ -392,6 +410,11 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                 </h3>
                 <p className="mt-1 line-clamp-2 text-xs text-[#a1aab8]">{gem.tagline}</p>
                 <p className="mt-3 text-[11px] font-medium text-white/60">Best time: {gem.bestTime}</p>
+                {gem.image && gem.imageCredit && (
+                  <p className="mt-1 truncate text-[10px] text-white/45">
+                    Photo: {gem.imageCredit} ({gem.imageLicense ?? 'CC BY-SA'})
+                  </p>
+                )}
               </div>
             </Link>
           ))}
@@ -426,12 +449,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                 {biz.image ? (
                   <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
                 ) : (
-                  <div className="flex h-full w-full flex-col justify-end p-4">
-                    <span className="text-[11px] uppercase tracking-wider text-[#ffb627]/80">
-                      {biz.district} · {biz.state}
-                    </span>
-                    <span className="mt-1 text-xs text-white/60">Official Listing · Photo pending upload</span>
-                  </div>
+                  <PhotoPlaceholder label={`${biz.district} · ${biz.state}`} />
                 )}
                 <span className="absolute right-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-xs font-medium capitalize text-white">
                   {biz.type}
@@ -469,7 +487,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                         </span>
                       </>
                     ) : (
-                      <span className="text-sm font-medium text-white/80">Ask for quote</span>
+                      <span className="text-sm font-medium text-white/80">Price on request</span>
                     )}
                   </div>
                   <SpecularButton
@@ -494,7 +512,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
           <div className="glass-surface rounded-3xl p-8 sm:p-12">
             <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Simple &amp; Direct</p>
-              <h2 className="mt-2 text-3xl font-semibold text-white">How Udupi Explorer Works</h2>
+              <h2 className="mt-2 text-3xl font-semibold text-white">How Kadalu Works</h2>
               <p className="mt-2 text-sm text-[#a1aab8]">
                 Built to replace scattered phone calls and paper enquiries with one transparent flow.
               </p>

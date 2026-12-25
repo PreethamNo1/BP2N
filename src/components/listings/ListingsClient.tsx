@@ -8,6 +8,7 @@ import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
+import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
 
 interface ListingsClientProps {
   businesses: Business[];
@@ -270,12 +271,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
                   {biz.image ? (
                     <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
                   ) : (
-                    <div className="flex h-full w-full flex-col justify-end p-5">
-                      <span className="text-[11px] uppercase tracking-wider text-[#ffb627]/80">
-                        {biz.district} · {biz.state}
-                      </span>
-                      <span className="mt-1 text-xs text-white/60">Official Listing · Photo pending upload</span>
-                    </div>
+                    <PhotoPlaceholder label={`${biz.district} · ${biz.state}`} />
                   )}
                   <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-[11px] font-medium capitalize text-white">
                     {biz.type}
@@ -328,7 +324,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
                           </span>
                         </>
                       ) : (
-                        <span className="text-sm font-medium text-white/80">Ask for quote</span>
+                        <span className="text-sm font-medium text-white/80">Price on request</span>
                       )}
                     </div>
 

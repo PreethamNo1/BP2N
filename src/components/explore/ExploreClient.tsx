@@ -9,6 +9,7 @@ import AccordionGallery, { type AccordionGalleryItem } from '@/components/reactb
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
+import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
 
 interface CategoryMeta {
   key: DestinationCategory;
@@ -212,12 +213,7 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col justify-end p-5">
-                    <span className="text-[11px] uppercase tracking-wider text-[#ffb627]/80">
-                      {dest.district} · {dest.state}
-                    </span>
-                    <span className="mt-1 text-xs text-white/60">{dest.region}</span>
-                  </div>
+                  <PhotoPlaceholder label={`${dest.district} · ${dest.state}`} />
                 )}
                 {dest.isHiddenGem && (
                   <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
@@ -230,6 +226,11 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
                   {dest.name}
                 </h4>
                 <p className="mt-1.5 text-sm text-[#a1aab8]">{dest.tagline}</p>
+                {dest.image && dest.imageCredit && (
+                  <p className="mt-2 truncate text-[10px] text-white/45">
+                    Photo: {dest.imageCredit} ({dest.imageLicense ?? 'CC BY-SA'})
+                  </p>
+                )}
                 <div className="mt-auto flex items-center justify-between pt-4 text-xs text-white/60">
                   <span>Best time: {dest.bestTime}</span>
                   <span className="font-medium text-[#ffb627]">Details →</span>

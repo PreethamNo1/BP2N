@@ -1,4 +1,4 @@
-# Udupi Explorer — Smart Local Tourism Business Portal
+# Kadalu — Discover Karnataka's coast and beyond.
 
 A centralized web platform connecting travellers with verified travel agencies, homestays, tour guides, and cultural businesses across **Udupi and Karnataka**.  
 Built by **Team BP²N (SMVITM, Bantakal)**.
@@ -11,7 +11,7 @@ Built by **Team BP²N (SMVITM, Bantakal)**.
 - **Styling:** Tailwind CSS v4 + glass surfaces over a single site-wide WebGL2 `LineSpiral` backdrop
 - **Fonts:** `Bricolage Grotesque` (`--font-display`), `Manrope` (`--font-body`), `Noto Sans Kannada` fallback
 - **Backend & Auth:** Supabase (PostgreSQL + Auth + Row Level Security)
-- **Interactive Components:** React Bits (`LineSpiral`, `FolderFloat`, `SpecularButton`, `CircularCarousel`, `AccordionGallery`, `PeekRating`, `LogoLoop`)
+- **Interactive Components:** React Bits (`LineSpiral`, `FolderFloat`, `SpecularButton`, `CircularCarousel`, `AccordionGallery`, `PeekRating`, `LogoLoop`, `TechText`, `CircularText`, `DepthCarousel`)
 
 ---
 

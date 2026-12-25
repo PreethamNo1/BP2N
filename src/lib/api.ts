@@ -14,6 +14,23 @@ import { getSupabaseClient } from '@/lib/supabase';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function mapDestination(row: any): Destination {
+  const rawImages = Array.isArray(row.images) ? row.images : [];
+  const images =
+    rawImages.length > 0
+      ? rawImages
+      : row.image
+        ? [
+            {
+              src: row.image,
+              alt: row.name,
+              credit: row.image_credit ?? 'Wikimedia Commons contributor',
+              license: row.image_license ?? 'CC BY-SA',
+              sourceUrl: Array.isArray(row.sources) && row.sources[0] ? row.sources[0] : '',
+              lastVerified: row.last_verified ?? ''
+            }
+          ]
+        : [];
+
   return {
     id: row.id,
     name: row.name,
@@ -32,6 +49,7 @@ function mapDestination(row: any): Destination {
     image: row.image ?? null,
     imageCredit: row.image_credit ?? null,
     imageLicense: row.image_license ?? null,
+    images,
     sources: Array.isArray(row.sources) ? row.sources : [],
     lastVerified: row.last_verified
   };
@@ -44,6 +62,23 @@ function mapBusiness(row: any, reviews: Review[]): Business {
     reviewCount > 0
       ? Number((bizReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1))
       : null;
+
+  const rawImages = Array.isArray(row.images) ? row.images : [];
+  const images =
+    rawImages.length > 0
+      ? rawImages
+      : row.image
+        ? [
+            {
+              src: row.image,
+              alt: row.name,
+              credit: row.image_credit ?? 'Contributor',
+              license: row.image_license ?? 'Reusable license',
+              sourceUrl: Array.isArray(row.sources) && row.sources[0] ? row.sources[0] : '',
+              lastVerified: row.last_verified ?? ''
+            }
+          ]
+        : [];
 
   return {
     id: row.id,
@@ -61,6 +96,7 @@ function mapBusiness(row: any, reviews: Review[]): Business {
     image: row.image ?? null,
     imageCredit: row.image_credit ?? null,
     imageLicense: row.image_license ?? null,
+    images,
     description: row.description,
     phone: row.phone ?? null,
     email: row.email ?? null,

@@ -33,6 +33,7 @@ create table if not exists public.destinations (
   image text,
   image_credit text,
   image_license text,
+  images jsonb not null default '[]'::jsonb,
   sources text[] not null default '{}',
   last_verified text not null
 );
@@ -52,6 +53,7 @@ create table if not exists public.businesses (
   image text,
   image_credit text,
   image_license text,
+  images jsonb not null default '[]'::jsonb,
   description text not null,
   phone text,
   email text,

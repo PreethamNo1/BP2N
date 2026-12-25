@@ -88,7 +88,7 @@ export default function RegisterPage() {
     <div className="relative isolate flex min-h-[86vh] items-center justify-center overflow-hidden px-4 py-14">
       <Reveal className="relative z-10 w-full max-w-xl">
         <div className="glass-surface w-full rounded-3xl p-7 sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Join Udupi Explorer</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Join Kadalu</p>
           <h1 className="mt-2 text-3xl font-semibold text-white">Create an account</h1>
           <p className="mt-1 text-sm text-[#a1aab8]">
             Choose your role below. Local providers can list their business and receive enquiries across devices.

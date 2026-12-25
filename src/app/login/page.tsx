@@ -118,7 +118,7 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-6 text-center text-xs text-[#a1aab8]">
-            New to Udupi Explorer?{' '}
+            New to Kadalu?{' '}
             <Link href="/register" className="font-medium text-[#ffb627] hover:underline">
               Create an account
             </Link>

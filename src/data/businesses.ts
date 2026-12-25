@@ -150,5 +150,30 @@ export const BUSINESSES: Business[] = [
     tags: ['KSTDC Official', 'Heritage Property', 'Mysuru'],
     sources: ['https://kstdc.co'],
     lastVerified: VERIFIED_DATE
+  },
+  {
+    id: 'diana-homes-udupi',
+    type: 'homestay',
+    name: 'Diana Homes',
+    location: '2nd Floor, Diana Chambers, Court Back Road, Brahmagiri, Udupi, Karnataka 576101',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    priceFrom: null,
+    rating: null,
+    reviewCount: 0,
+    verified: false,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
+    description:
+      'Homestay located at Diana Chambers, Court Back Road, Brahmagiri in central Udupi. Verification and owner photos pending.',
+    phone: null,
+    email: null,
+    website: null,
+    tags: [],
+    sources: ['https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html'],
+    lastVerified: VERIFIED_DATE
   }
 ];

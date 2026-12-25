@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Reveal from '@/components/ui/Reveal';
+import { SITE } from '@/config/site';
 
 export default function Footer() {
   return (
@@ -10,11 +11,11 @@ export default function Footer() {
           <div className="grid gap-8 md:grid-cols-4">
             <div className="md:col-span-2">
               <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">
-                Udupi Explorer
+                {SITE.name}
               </p>
               <p className="mt-2 max-w-md text-sm leading-relaxed">
-                A centralized Smart Local Tourism Business Portal connecting travellers with verified local travel
-                agencies, coastal homestays, guides, and cultural experiences across Udupi and coastal Karnataka.
+                {SITE.tagline} Connect with verified local travel agencies, coastal homestays, guides, and cultural
+                experiences across Udupi and Karnataka.
               </p>
               <p className="mt-4 text-xs text-[#ffb627]/90">
                 Aligned with UN SDGs 8, 9, 11, 12 &amp; 17 — empowering local tourism livelihoods and sustainable

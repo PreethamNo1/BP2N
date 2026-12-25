@@ -5,6 +5,7 @@ import PeekRating from '@/components/reactbits/PeekRating';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
 import SupabaseNotice from '@/components/ui/SupabaseNotice';
+import DestinationGallery from '@/components/destination/DestinationGallery';
 
 export const revalidate = 60;
 
@@ -69,6 +70,11 @@ export default async function DestinationDetailPage({
               </p>
             )}
           </div>
+        </div>
+
+        <div className="p-6 sm:p-8">
+          <h2 className="mb-4 text-xl font-semibold text-white">Place gallery</h2>
+          <DestinationGallery images={destination.images ?? []} placeName={destination.name} />
         </div>
 
         <div className="grid gap-6 p-6 sm:grid-cols-3 sm:p-8">

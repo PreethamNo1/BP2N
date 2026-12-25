@@ -124,10 +124,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Maravanthe'],
+    image: '/images/places/maravanthe-beach/maravanthe-1.jpg',
+    imageCredit: 'Bharath Badakere',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/maravanthe-beach/maravanthe-1.jpg',
+        alt: 'Maravanthe Beach along NH-66 and the Souparnika River',
+        credit: 'Bharath Badakere',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Maravanthe_Beach.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/maravanthe-beach/maravanthe-2.jpg',
+        alt: 'Wide shoreline view of Maravanthe Beach',
+        credit: 'JosephAssisFernandes',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Maravanthe_Beach_7.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Maravanthe',
+      'https://commons.wikimedia.org/wiki/File:Maravanthe_Beach.jpg',
+      'https://commons.wikimedia.org/wiki/File:Maravanthe_Beach_7.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -149,10 +176,27 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Padubidri'],
+    image: '/images/places/padubidri-beach/padubidri-1.jpg',
+    imageCredit: 'Pallaviv123',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/padubidri-beach/padubidri-1.jpg',
+        alt: 'Blue Flag Beach at Padubidri, Udupi',
+        credit: 'Pallaviv123',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:%E0%B2%AC%E0%B3%8D%E0%B2%B2%E0%B3%82_%E0%B2%AB%E0%B3%8D%E0%B2%B2%E0%B3%8D%E0%B2%86%E0%B2%97%E0%B3%8D_%E0%B2%AC%E0%B3%80%E0%B2%9A%E0%B3%8D,%E0%B2%AA%E0%B2%A1%E0%B3%81%E0%B2%AC%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%B0%E0%B2%BF.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Padubidri',
+      'https://commons.wikimedia.org/wiki/File:%E0%B2%AC%E0%B3%8D%E0%B2%B2%E0%B3%82_%E0%B2%AB%E0%B3%8D%E0%B2%B2%E0%B3%8D%E0%B2%86%E0%B2%97%E0%B3%8D_%E0%B2%AC%E0%B3%80%E0%B2%9A%E0%B3%8D,%E0%B2%AA%E0%B2%A1%E0%B3%81%E0%B2%AC%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%B0%E0%B2%BF.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -174,10 +218,38 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Kollur,_Udupi'],
+    image: '/images/places/kollur-mookambika/kollur-1.jpg',
+    imageCredit: 'Ashok Prabhakaran',
+    imageLicense: 'CC BY-SA 2.0',
+    images: [
+      {
+        src: '/images/places/kollur-mookambika/kollur-1.jpg',
+        alt: 'Sri Mookambika Temple exterior in Kollur',
+        credit: 'Ashok Prabhakaran',
+        license: 'CC BY-SA 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kollur_Sri_Mookambika_Temple_(4465798056).jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kollur-mookambika/kollur-2.jpg',
+        alt: 'Kollur village nestled at the foot of the Western Ghats',
+        credit: 'Frozenivy',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Kollur,_a_village_at_the_foot_of_the_Western_Ghats.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Kollur,_Udupi',
+      'https://commons.wikimedia.org/wiki/File:Kollur_Sri_Mookambika_Temple_(4465798056).jpg',
+      'https://commons.wikimedia.org/wiki/File:Kollur,_a_village_at_the_foot_of_the_Western_Ghats.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -199,10 +271,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/Barkur'],
+    image: '/images/places/barkur-heritage/barkur-1.jpg',
+    imageCredit: 'Rudolph.A.furtado',
+    imageLicense: 'CC0',
+    images: [
+      {
+        src: '/images/places/barkur-heritage/barkur-1.jpg',
+        alt: 'Kattale Basadi temple complex in Barkur',
+        credit: 'Rudolph.A.furtado',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kattale_Bassadi_Temple_complex_in_Barkur.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/barkur-heritage/barkur-2.jpg',
+        alt: 'Historic Barkur Fort ruins in Udupi district',
+        credit: 'Rudolph.A.furtado',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Barkur_Fort_ruins.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Barkur',
+      'https://commons.wikimedia.org/wiki/File:Kattale_Bassadi_Temple_complex_in_Barkur.jpg',
+      'https://commons.wikimedia.org/wiki/File:Barkur_Fort_ruins.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -224,10 +323,36 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in'],
+    image: '/images/places/manipal-end-point/manipal-1.jpg',
+    imageCredit: 'SWE-Yaatrik',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/manipal-end-point/manipal-1.jpg',
+        alt: 'Manipal End Point Park overlooking the valley',
+        credit: 'SWE-Yaatrik',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Manipal_End_Point_Park.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/manipal-end-point/manipal-2.jpg',
+        alt: 'Swarna River valley panorama from End Point, Manipal',
+        credit: 'ISD, MAHE Manipal',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:End_point_002.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Manipal_End_Point_Park.jpg',
+      'https://commons.wikimedia.org/wiki/File:End_point_002.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
 
@@ -251,10 +376,49 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Forest checkpost entry permits & gate timings apply locally',
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in', 'https://karnatakatourism.org'],
+    image: '/images/places/kudlu-theertha-falls/kudlu-1.jpg',
+    imageCredit: 'Balaji Rakonda',
+    imageLicense: 'CC BY 2.5 IN',
+    images: [
+      {
+        src: '/images/places/kudlu-theertha-falls/kudlu-1.jpg',
+        alt: 'Kudlu Theertha Falls cascading into forest pool',
+        credit: 'Balaji Rakonda',
+        license: 'CC BY 2.5 IN',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.5/in/deed.en',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Koodlu_theertha.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kudlu-theertha-falls/kudlu-2.jpg',
+        alt: 'Koodlu Theertha Falls along Seetha River near Agumbe',
+        credit: 'Vinayaraj',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_(15).jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kudlu-theertha-falls/kudlu-3.jpg',
+        alt: 'Kudlu Theertha Falls surrounded by Western Ghats greenery',
+        credit: 'Sushmitha.S Poojari',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kudlu_theertha_falls.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://karnatakatourism.org',
+      'https://commons.wikimedia.org/wiki/File:Koodlu_theertha.jpg',
+      'https://commons.wikimedia.org/wiki/File:Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_(15).jpg',
+      'https://commons.wikimedia.org/wiki/File:Kudlu_theertha_falls.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -276,10 +440,36 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in'],
+    image: '/images/places/padukere-beach/padukere-1.jpg',
+    imageCredit: 'Arpitha05',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/padukere-beach/padukere-1.jpg',
+        alt: 'Padukere Beach shoreline south of Malpe',
+        credit: 'Arpitha05',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/padukere-beach/padukere-2.jpg',
+        alt: 'Calm coastal view at Padukere Beach, Udupi',
+        credit: 'Arpitha05',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
+      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -351,10 +541,36 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in'],
+    image: '/images/places/padukere-beach/padukere-1.jpg',
+    imageCredit: 'Arpitha05',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/padukere-beach/padukere-1.jpg',
+        alt: 'Padukere Beach shoreline south of Malpe',
+        credit: 'Arpitha05',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/padukere-beach/padukere-2.jpg',
+        alt: 'Calm coastal view at Padukere Beach, Udupi',
+        credit: 'Arpitha05',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
+      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -376,10 +592,36 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://udupi.nic.in'],
+    image: '/images/places/padukere-beach/padukere-1.jpg',
+    imageCredit: 'Arpitha05',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/padukere-beach/padukere-1.jpg',
+        alt: 'Padukere Beach shoreline south of Malpe',
+        credit: 'Arpitha05',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/padukere-beach/padukere-2.jpg',
+        alt: 'Calm coastal view at Padukere Beach, Udupi',
+        credit: 'Arpitha05',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
+      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -428,10 +670,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Panambur'],
+    image: '/images/places/panambur-beach/panambur-1.jpg',
+    imageCredit: 'Avinash Bhat',
+    imageLicense: 'CC BY-SA 2.0',
+    images: [
+      {
+        src: '/images/places/panambur-beach/panambur-1.jpg',
+        alt: 'Panambur Beach shoreline in Mangaluru',
+        credit: 'Avinash Bhat',
+        license: 'CC BY-SA 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Panambur_Beach,_Mangalore_-_24792281798.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Panambur',
+      'https://commons.wikimedia.org/wiki/File:Panambur_Beach,_Mangalore_-_24792281798.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -453,10 +711,38 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Tannirbhavi_Tree_Park'],
+    image: '/images/places/tannirbhavi-beach/tannirbhavi-1.jpg',
+    imageCredit: 'Lpp3535',
+    imageLicense: 'CC0',
+    images: [
+      {
+        src: '/images/places/tannirbhavi-beach/tannirbhavi-1.jpg',
+        alt: 'Tannirbhavi Beach coastline in Mangaluru',
+        credit: 'Lpp3535',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tannirbhavi_Beach.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/tannirbhavi-beach/tannirbhavi-2.jpg',
+        alt: 'Entrance path to Tannirbhavi Beach in Mangaluru',
+        credit: 'Aviator423',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Near_the_entrance_of_Tannirbhavi_Beach_in_Mangalore.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Tannirbhavi_Tree_Park',
+      'https://commons.wikimedia.org/wiki/File:Tannirbhavi_Beach.jpg',
+      'https://commons.wikimedia.org/wiki/File:Near_the_entrance_of_Tannirbhavi_Beach_in_Mangalore.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -478,10 +764,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Sultan_Battery,_Mangalore'],
+    image: '/images/places/sultan-battery/sultan-1.jpg',
+    imageCredit: 'Bharathesha Alasandemajalu',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/sultan-battery/sultan-1.jpg',
+        alt: 'Sultan Battery stone watchtower in Boloor, Mangaluru',
+        credit: 'Bharathesha Alasandemajalu',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Suthan_Battery_Mangaluru,.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sultan-battery/sultan-2.jpg',
+        alt: 'Historic Sultan Battery coastal watchtower',
+        credit: 'Shuba',
+        license: 'Public Domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sultan_battery.JPG',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Sultan_Battery,_Mangalore',
+      'https://commons.wikimedia.org/wiki/File:Suthan_Battery_Mangaluru,.jpg',
+      'https://commons.wikimedia.org/wiki/File:Sultan_battery.JPG'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -503,10 +816,25 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://dk.nic.in'],
+    image: '/images/places/mangaladevi-temple/mangaladevi-1.jpg',
+    imageCredit: 'Vinay bhat (Akasmita)',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/mangaladevi-temple/mangaladevi-1.jpg',
+        alt: 'Mangaladevi Temple in Mangaluru',
+        credit: 'Vinay bhat (Akasmita)',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mangaladevi_Temple_Mangalore_1.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Mangaladevi_Temple_Mangalore_1.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -528,10 +856,27 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Ullal'],
+    image: '/images/places/someshwara-beach-ullal/ullal-1.jpg',
+    imageCredit: 'Raghavan2010',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/someshwara-beach-ullal/ullal-1.jpg',
+        alt: 'Rudra Padhe rock formation at Someshwara Beach, Ullal',
+        credit: 'Raghavan2010',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Rudra_Padhe_at_Someshwara_Beach,_Ullal,_Mangalore.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Ullal',
+      'https://commons.wikimedia.org/wiki/File:Rudra_Padhe_at_Someshwara_Beach,_Ullal,_Mangalore.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -553,10 +898,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Murdeshwar'],
+    image: '/images/places/murdeshwar/murdeshwar-1.jpg',
+    imageCredit: 'Joygopal008',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/murdeshwar/murdeshwar-1.jpg',
+        alt: 'Shiva statue overlooking the Arabian Sea at Murdeshwar',
+        credit: 'Joygopal008',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Murudeshwar_Shiva_Statue.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/murdeshwar/murdeshwar-2.jpg',
+        alt: 'Murdeshwar Temple Raja Gopura and complex',
+        credit: 'Ishwar from Bangalore',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Murudeshwara_Temple_1.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Murdeshwar',
+      'https://commons.wikimedia.org/wiki/File:Murudeshwar_Shiva_Statue.jpg',
+      'https://commons.wikimedia.org/wiki/File:Murudeshwara_Temple_1.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -578,10 +950,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Gokarna,_Karnataka'],
+    image: '/images/places/gokarna-beaches/gokarna-1.jpg',
+    imageCredit: 'Photos Worldwide',
+    imageLicense: 'CC0',
+    images: [
+      {
+        src: '/images/places/gokarna-beaches/gokarna-1.jpg',
+        alt: 'Half Moon Beach, Gokarna',
+        credit: 'Photos Worldwide',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:1-Halfmoon_beach_Gokarna_Karnatak_India.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Gokarna,_Karnataka',
+      'https://commons.wikimedia.org/wiki/File:1-Halfmoon_beach_Gokarna_Karnatak_India.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -603,10 +991,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Yana,_Karnataka'],
+    image: '/images/places/yana-caves/yana-1.jpg',
+    imageCredit: 'Siddaramu',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/yana-caves/yana-1.jpg',
+        alt: 'Yana karst limestone rock formations in Uttara Kannada',
+        credit: 'Siddaramu',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Yana_Karnataka.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/yana-caves/yana-2.jpg',
+        alt: 'Yana Rocks monolithic spires',
+        credit: 'Photos Worldwide',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Yana_Rocks_Karnataka_India.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Yana,_Karnataka',
+      'https://commons.wikimedia.org/wiki/File:Yana_Karnataka.jpg',
+      'https://commons.wikimedia.org/wiki/File:Yana_Rocks_Karnataka_India.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -628,10 +1043,36 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://en.wikipedia.org/wiki/Karwar,_Karnataka'],
+    image: '/images/places/karwar-coast/karwar-1.jpg',
+    imageCredit: 'Sankara Subramanian',
+    imageLicense: 'CC BY 2.0',
+    images: [
+      {
+        src: '/images/places/karwar-coast/karwar-1.jpg',
+        alt: 'Beach at Karwar, Karnataka',
+        credit: 'Sankara Subramanian',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Beach_at_Karwar,_Karnataka,_India.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/karwar-coast/karwar-2.jpg',
+        alt: 'Karwar Beach coastline in Uttara Kannada',
+        credit: 'DeepakBerwal12',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Karwar_Beach,_Karnataka.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://en.wikipedia.org/wiki/Karwar,_Karnataka',
+      'https://commons.wikimedia.org/wiki/File:Beach_at_Karwar,_Karnataka,_India.jpg',
+      'https://commons.wikimedia.org/wiki/File:Karwar_Beach,_Karnataka.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
 
@@ -655,10 +1096,25 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org'],
+    image: '/images/places/kodachadri-peak/kodachadri-1.jpg',
+    imageCredit: 'Anand Arunkumar',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/kodachadri-peak/kodachadri-1.jpg',
+        alt: 'Kodachadri peak ridge in Shivamogga, Karnataka',
+        credit: 'Anand Arunkumar',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kodachadri,_Karnataka_IMAG0573.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://commons.wikimedia.org/wiki/File:Kodachadri,_Karnataka_IMAG0573.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -680,10 +1136,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Agumbe'],
+    image: '/images/places/agumbe-rainforest/agumbe-1.jpg',
+    imageCredit: 'Shashidhara halady',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/agumbe-rainforest/agumbe-1.jpg',
+        alt: 'Agumbe View Point in the Western Ghats',
+        credit: 'Shashidhara halady',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Agumbe_View_point.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/agumbe-rainforest/agumbe-2.jpg',
+        alt: 'View from sunset point, Agumbe',
+        credit: 'Dinesh Valke',
+        license: 'CC BY-SA 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:View_from_sunset_point,_Agumbe_(16017939927).jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Agumbe',
+      'https://commons.wikimedia.org/wiki/File:Agumbe_View_point.jpg',
+      'https://commons.wikimedia.org/wiki/File:View_from_sunset_point,_Agumbe_(16017939927).jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -705,10 +1188,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Forest department trekking permits required',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Kudremukh'],
+    image: '/images/places/kudremukh-national-park/kudremukh-1.jpg',
+    imageCredit: 'Satya swami kiran bandi',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/kudremukh-national-park/kudremukh-1.jpg',
+        alt: 'Kudremukh National Park shola grasslands',
+        credit: 'Satya swami kiran bandi',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kudremukh-national-park/kudremukh-2.jpg',
+        alt: 'Mountains of Kudremukh, Western Ghats',
+        credit: 'Vikas.rumale',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mountains_of_Kudremukh.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Kudremukh',
+      'https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg',
+      'https://commons.wikimedia.org/wiki/File:Mountains_of_Kudremukh.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {

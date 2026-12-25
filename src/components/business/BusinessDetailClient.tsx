@@ -7,6 +7,7 @@ import { getCurrentProfile, getReviews, submitEnquiry, submitReview } from '@/li
 import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
+import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
 
 interface BusinessDetailClientProps {
   business: Business;
@@ -108,8 +109,10 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
       <Reveal>
         <div className="glass-surface mt-4 overflow-hidden rounded-3xl">
         <div className="relative h-64 w-full bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d] sm:h-80">
-          {business.image && (
+          {business.image ? (
             <img src={business.image} alt={business.name} className="h-full w-full object-cover" />
+          ) : (
+            <PhotoPlaceholder label={`${business.district} · ${business.state}`} />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-[#07090d]/40 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
@@ -134,7 +137,7 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
               <p className="text-2xl font-semibold text-[#ffb627]">
                 {business.priceFrom !== null
                   ? `From ₹${business.priceFrom.toLocaleString('en-IN')}`
-                  : 'Ask for quote'}
+                  : 'Price on request'}
               </p>
             </div>
           </div>

@@ -51,20 +51,57 @@
   }
 }
 
-/* Glass surface for cards, forms, tables, and overlays over the site-wide spiral */
-.glass-surface {
-  background: rgba(10, 12, 18, 0.55);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 /* Translucent glass surface for cards, forms, and tables over SiteBackground */
 .glass-surface {
   background: rgba(10, 12, 18, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* iOS liquid glass pill & controls */
+.liquid-glass-pill {
+  background: rgba(14, 18, 28, 0.58);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+.liquid-glass-control {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.liquid-glass-control option {
+  background-color: #0d1118;
+  color: #f5f7fa;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background: rgba(12, 15, 22, 0.94);
+  }
+  .liquid-glass-pill {
+    background: rgba(14, 18, 28, 0.95);
+  }
+  .liquid-glass-control {
+    background: rgba(18, 23, 34, 0.95);
+  }
 }
 
 /* Graceful fallback border for SpecularButton when WebGL2 is unavailable */

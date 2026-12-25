@@ -23,10 +23,11 @@ const notoKannada = Noto_Sans_Kannada({
   display: 'swap'
 });
 
+import { SITE } from '@/config/site';
+
 export const metadata: Metadata = {
-  title: 'Udupi Explorer — Smart Local Tourism Business Portal',
-  description:
-    'Discover coastal Karnataka the local way. Connect with verified travel agencies, homestays, local guides, and cultural experiences in the Udupi region.'
+  title: `${SITE.name} — ${SITE.tagline}`,
+  description: SITE.description
 };
 
 export default function RootLayout({
@@ -57,7 +58,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Navbar />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 pb-24 md:pb-0">
             {children}
           </main>
           <Footer />

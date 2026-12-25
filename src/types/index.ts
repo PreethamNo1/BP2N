@@ -2,6 +2,17 @@ export type Role = 'tourist' | 'agency' | 'homestay' | 'guide' | 'admin';
 export type BusinessType = 'agency' | 'homestay' | 'guide' | 'cultural';
 export type DestinationCategory = 'beach' | 'temple' | 'nature' | 'heritage' | 'hidden-gem';
 
+export interface DestinationImage {
+  src: string;
+  alt: string;
+  credit: string;
+  license: string;
+  licenseUrl?: string;
+  sourceUrl: string;
+  lastVerified: string;
+  note?: string;
+}
+
 export interface Destination {
   id: string;
   name: string;
@@ -23,6 +34,7 @@ export interface Destination {
   image: string | null;
   imageCredit: string | null;
   imageLicense: string | null;
+  images?: DestinationImage[];
   sources: string[];
   lastVerified: string;
 }
@@ -43,6 +55,7 @@ export interface Business {
   image: string | null;
   imageCredit: string | null;
   imageLicense: string | null;
+  images?: DestinationImage[];
   description: string;
   phone: string | null;
   email: string | null;
