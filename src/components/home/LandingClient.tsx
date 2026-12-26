@@ -139,7 +139,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
 
   const carouselItems: CircularCarouselItem[] = useMemo(
     () =>
-      popularDestinations.map(d => ({
+      popularDestinations.slice(0, 12).map(d => ({
         src: d.image!,
         alt: d.name,
         title: d.name,

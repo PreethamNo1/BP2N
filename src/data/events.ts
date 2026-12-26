@@ -47,12 +47,12 @@ export const EVENTS: EventItem[] = [
     district: 'Udupi',
     region: 'Coastal Karnataka',
     state: 'Karnataka',
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/events/yakshagana-1.jpg',
+    imageCredit: 'Hegades',
+    imageLicense: 'CC BY-SA 4.0',
     blurb:
       'Traditional coastal Karnataka dance-drama combining Badaguthittu and Tenkuthittu styles, ornate costumes, and live Maddale and Chande percussion.',
-    sources: ['https://karnatakatourism.org', 'https://udupi.nic.in'],
+    sources: ['https://karnatakatourism.org', 'https://udupi.nic.in', 'https://commons.wikimedia.org/wiki/File:Kamsa_in_Yakshagana.jpg'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -81,12 +81,12 @@ export const EVENTS: EventItem[] = [
     district: 'Dakshina Kannada',
     region: 'Coastal Karnataka',
     state: 'Karnataka',
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/events/karavali-1.jpg',
+    imageCredit: 'Aviator423',
+    imageLicense: 'CC BY-SA 4.0',
     blurb:
       'District cultural and beach festival showcasing coastal music, folk performances, local cuisine, and beachside programmes.',
-    sources: ['https://karnatakatourism.org', 'https://dk.nic.in'],
+    sources: ['https://karnatakatourism.org', 'https://dk.nic.in', 'https://commons.wikimedia.org/wiki/File:Kadri_Park_in_Mangalore_-_3.jpg'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -98,12 +98,12 @@ export const EVENTS: EventItem[] = [
     district: 'Mysuru',
     region: 'South Karnataka',
     state: 'Karnataka',
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/events/mysuru-dasara-1.jpg',
+    imageCredit: 'Kalyan Kumar',
+    imageLicense: 'CC BY-SA 2.0',
     blurb:
       'Karnataka’s official state festival celebrating heritage with palace illumination, cultural concerts, and the Vijayadashami Jamboo Savari procession.',
-    sources: ['https://karnatakatourism.org'],
+    sources: ['https://karnatakatourism.org', 'https://commons.wikimedia.org/wiki/File:Mysore_Dasara_procession.jpg'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -132,12 +132,12 @@ export const EVENTS: EventItem[] = [
     district: 'Bengaluru Urban',
     region: 'South Karnataka',
     state: 'Karnataka',
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/events/kadalekai-1.jpg',
+    imageCredit: 'KaustubhShrm',
+    imageLicense: 'CC BY-SA 4.0',
     blurb:
       'Historic annual harvest groundnut fair held near Dodda Basavanna Temple, bringing together Karnataka farmers and local crafts.',
-    sources: ['https://karnatakatourism.org'],
+    sources: ['https://karnatakatourism.org', 'https://commons.wikimedia.org/wiki/File:Kadlekai_Parishe.jpg'],
     lastVerified: VERIFIED_DATE
   }
 ];

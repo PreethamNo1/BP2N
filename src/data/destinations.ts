@@ -177,25 +177,24 @@ export const DESTINATIONS: Destination[] = [
     entryAndTimings: null,
     isHiddenGem: false,
     image: '/images/places/padubidri-beach/padubidri-1.jpg',
-    imageCredit: 'Pallaviv123',
+    imageCredit: 'Wikimedia Commons contributor',
     imageLicense: 'CC BY-SA 4.0',
     images: [
       {
         src: '/images/places/padubidri-beach/padubidri-1.jpg',
         alt: 'Blue Flag Beach at Padubidri, Udupi',
-        credit: 'Pallaviv123',
+        credit: 'Wikimedia Commons contributor',
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:%E0%B2%AC%E0%B3%8D%E0%B2%B2%E0%B3%82_%E0%B2%AB%E0%B3%8D%E0%B2%B2%E0%B3%8D%E0%B2%86%E0%B2%97%E0%B3%8D_%E0%B2%AC%E0%B3%80%E0%B2%9A%E0%B3%8D,%E0%B2%AA%E0%B2%A1%E0%B3%81%E0%B2%AC%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%B0%E0%B2%BF.jpg',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Blue_Flag_Beach_Padubidri1.jpg',
         lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
+        note: 'Resized to max 960px wide'
       }
     ],
     sources: [
       'https://udupi.nic.in',
       'https://en.wikipedia.org/wiki/Padubidri',
-      'https://commons.wikimedia.org/wiki/File:%E0%B2%AC%E0%B3%8D%E0%B2%B2%E0%B3%82_%E0%B2%AB%E0%B3%8D%E0%B2%B2%E0%B3%8D%E0%B2%86%E0%B2%97%E0%B3%8D_%E0%B2%AC%E0%B3%80%E0%B2%9A%E0%B3%8D,%E0%B2%AA%E0%B2%A1%E0%B3%81%E0%B2%AC%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%B0%E0%B2%BF.jpg'
+      'https://commons.wikimedia.org/wiki/File:Blue_Flag_Beach_Padubidri1.jpg'
     ],
     lastVerified: VERIFIED_DATE
   },
@@ -1265,10 +1264,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Mullayanagiri'],
+    image: '/images/places/mullayanagiri-chikmagalur/mullayanagiri-1.jpg',
+    imageCredit: 'Bhonsley',
+    imageLicense: 'Public Domain',
+    images: [
+      {
+        src: '/images/places/mullayanagiri-chikmagalur/mullayanagiri-1.jpg',
+        alt: 'View from Mullayanagiri, Chikkamagaluru',
+        credit: 'Bhonsley',
+        license: 'Public Domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:View_From_Mullayanagiri.JPG',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      },
+      {
+        src: '/images/places/mullayanagiri-chikmagalur/mullayanagiri-2.jpg',
+        alt: 'Mullayanagiri Peak ridge in Chikkamagaluru',
+        credit: 'Ravichandra',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mullayanagiri_Peak.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Mullayanagiri',
+      'https://commons.wikimedia.org/wiki/File:View_From_Mullayanagiri.JPG',
+      'https://commons.wikimedia.org/wiki/File:Mullayanagiri_Peak.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1290,10 +1316,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Madikeri'],
+    image: '/images/places/madikeri-coorg/madikeri-1.jpg',
+    imageCredit: 'Prof tpms',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/madikeri-coorg/madikeri-1.jpg',
+        alt: 'Madikeri town in Kodagu, Karnataka',
+        credit: 'Prof tpms',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Madikeri_Town.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Madikeri',
+      'https://commons.wikimedia.org/wiki/File:Madikeri_Town.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1315,10 +1357,37 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Jog_Falls'],
+    image: '/images/places/jog-falls/jog-1.jpg',
+    imageCredit: 'Naveen R Gowda',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/jog-falls/jog-1.jpg',
+        alt: 'Jog Falls on the Sharavati River, Karnataka',
+        credit: 'Naveen R Gowda',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka_India.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      },
+      {
+        src: '/images/places/jog-falls/jog-2.jpg',
+        alt: 'Jog Falls in full monsoon flow',
+        credit: 'Debaditya 1',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jog_Falls_in_full_monsoon.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Jog_Falls',
+      'https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka_India.jpg',
+      'https://commons.wikimedia.org/wiki/File:Jog_Falls_in_full_monsoon.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
 
@@ -1367,10 +1436,28 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Cave Temples ~6:00 AM – 6:00 PM (ASI ticketed; Museum closed Fridays)',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://asi.nic.in', 'https://en.wikipedia.org/wiki/Badami_cave_temples'],
+    image: '/images/places/badami-caves/badami-1.jpg',
+    imageCredit: 'Ms Sarah Welch',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/badami-caves/badami-1.jpg',
+        alt: '7th-century Cave 2 pillars at Badami Cave Temples',
+        credit: 'Ms Sarah Welch',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:7th_century_Cave_2_pillars,_Badami_Hindu_cave_temple_Karnataka.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://asi.nic.in',
+      'https://en.wikipedia.org/wiki/Badami_cave_temples',
+      'https://commons.wikimedia.org/wiki/File:7th_century_Cave_2_pillars,_Badami_Hindu_cave_temple_Karnataka.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1392,10 +1479,27 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Sunrise to Sunset (~6:00 AM – 6:00 PM); ASI ₹35–₹40 (Indians), ₹550–₹600 (Foreign)',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://whc.unesco.org', 'https://asi.nic.in', 'https://karnatakatourism.org'],
+    image: '/images/places/pattadakal-monuments/pattadakal-1.jpg',
+    imageCredit: 'McKay Savage',
+    imageLicense: 'CC BY 2.0',
+    images: [
+      {
+        src: '/images/places/pattadakal-monuments/pattadakal-1.jpg',
+        alt: 'Virupaksha Temple at Pattadakal UNESCO site',
+        credit: 'McKay Savage',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pattadakal,_Virupaksa_Temple_(9842959473).jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://whc.unesco.org',
+      'https://asi.nic.in',
+      'https://karnatakatourism.org',
+      'https://commons.wikimedia.org/wiki/File:Pattadakal,_Virupaksa_Temple_(9842959473).jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1417,10 +1521,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://asi.nic.in', 'https://en.wikipedia.org/wiki/Aihole'],
+    image: '/images/places/aihole-temples/aihole-1.jpg',
+    imageCredit: 'Manjunath Doddamani, Gajendragad',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/aihole-temples/aihole-1.jpg',
+        alt: 'Aihole temple complex monument grouping',
+        credit: 'Manjunath Doddamani, Gajendragad',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aihole,_near_Badami_and_Pattadakal.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://asi.nic.in',
+      'https://en.wikipedia.org/wiki/Aihole',
+      'https://commons.wikimedia.org/wiki/File:Aihole,_near_Badami_and_Pattadakal.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1442,10 +1562,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Mysore_Palace'],
+    image: '/images/places/mysuru-palace/mysuru-1.jpg',
+    imageCredit: 'Muhammad Mahdi Karim (micro2macro.net)',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/mysuru-palace/mysuru-1.jpg',
+        alt: 'Mysuru Palace (Amba Vilas) morning view',
+        credit: 'Muhammad Mahdi Karim (micro2macro.net)',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Mysore_Palace',
+      'https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1467,10 +1603,27 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Open daily ~7:30 AM – 7:30 PM (free general entry)',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://whc.unesco.org', 'https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur'],
+    image: '/images/places/belur-chennakeshava/belur-1.jpg',
+    imageCredit: 'Arian Zwegers',
+    imageLicense: 'CC BY 2.0',
+    images: [
+      {
+        src: '/images/places/belur-chennakeshava/belur-1.jpg',
+        alt: 'Chennakeshava Temple gopuram in Belur, Karnataka',
+        credit: 'Arian Zwegers',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Belur,_Chennakeshava_Temple,_gopuram_(9882147265).jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://whc.unesco.org',
+      'https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur',
+      'https://commons.wikimedia.org/wiki/File:Belur,_Chennakeshava_Temple,_gopuram_(9882147265).jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1492,10 +1645,27 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Temple open daily; ASI Museum 9:00 AM – 5:00 PM (closed Fridays)',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://whc.unesco.org', 'https://asi.nic.in', 'https://en.wikipedia.org/wiki/Hoysaleswara_Temple'],
+    image: '/images/places/halebidu-hoysaleswara/halebidu-1.jpg',
+    imageCredit: 'SHIVAPRAKASH',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/halebidu-hoysaleswara/halebidu-1.jpg',
+        alt: 'Hoysaleswara Temple in Halebidu, Karnataka',
+        credit: 'SHIVAPRAKASH',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hoysaleswara_temple,_Halebidu.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://whc.unesco.org',
+      'https://asi.nic.in',
+      'https://en.wikipedia.org/wiki/Hoysaleswara_Temple',
+      'https://commons.wikimedia.org/wiki/File:Hoysaleswara_temple,_Halebidu.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1517,10 +1687,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Hill access ~6:30 AM – 5:30 PM (free entry)',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Shravanabelagola'],
+    image: '/images/places/shravanabelagola/shravanabelagola-1.jpg',
+    imageCredit: 'Kuldeep S. (Kuldeeps10)',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/shravanabelagola/shravanabelagola-1.jpg',
+        alt: 'Gommateshwara statue at Shravanabelagola',
+        credit: 'Kuldeep S. (Kuldeeps10)',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gommateshwara,_Shravanabelagola.jpg',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Shravanabelagola',
+      'https://commons.wikimedia.org/wiki/File:Gommateshwara,_Shravanabelagola.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -1542,10 +1728,26 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: 'Monument & ASI Museum ~9:00 AM / 10:00 AM – 5:00 PM (Museum closed Fridays; ASI ₹20 Indians)',
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://asi.nic.in', 'https://en.wikipedia.org/wiki/Gol_Gumbaz'],
+    image: '/images/places/gol-gumbaz/gol-gumbaz-1.webp',
+    imageCredit: 'BENKITESH PAWAR',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/gol-gumbaz/gol-gumbaz-1.webp',
+        alt: 'Gol Gumbaz mausoleum in Vijayapura, Karnataka',
+        credit: 'BENKITESH PAWAR',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gol_Gumbaz_Vijayapur_Karnataka.webp',
+        lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 960px wide'
+      }
+    ],
+    sources: [
+      'https://asi.nic.in',
+      'https://en.wikipedia.org/wiki/Gol_Gumbaz',
+      'https://commons.wikimedia.org/wiki/File:Gol_Gumbaz_Vijayapur_Karnataka.webp'
+    ],
     lastVerified: VERIFIED_DATE
   }
 ];

@@ -26,7 +26,7 @@ All records in `src/data/` were verified against official and public reference s
     - `padukere-beach`: `File:Padukere_Beach.jpg_01.jpg` & `File:Padukere_Beach.jpg_02.jpg` (Arpitha05, CC BY-SA 4.0)
     - `maravanthe-beach`: `File:Maravanthe_Beach.jpg` (Bharath Badakere, CC BY-SA 4.0), `File:Maravanthe_Beach_7.jpg` (JosephAssisFernandes, CC BY-SA 4.0)
   - **Batch 2 Place Photos (saved locally under `public/images/places/<place-id>/`, resized to max 1600px wide):**
-    - `padubidri-beach`: `File:ಬ್ಲೂ_ಫ಼್ಲಾಗ್_ಬೀಚ್,ಪಡುಬಿದ್ರಿ.jpg` (Pallaviv123, CC BY-SA 4.0)
+    - `padubidri-beach`: `File:Blue_Flag_Beach_Padubidri1.jpg` (Wikimedia Commons, CC BY-SA 4.0)
     - `kollur-mookambika`: `File:Kollur_Sri_Mookambika_Temple_(4465798056).jpg` (Ashok Prabhakaran, CC BY-SA 2.0), `File:Kollur,_a_village_at_the_foot_of_the_Western_Ghats.jpg` (Frozenivy, CC BY-SA 4.0)
     - `barkur-heritage`: `File:Kattale_Bassadi_Temple_complex_in_Barkur.jpg` & `File:Barkur_Fort_ruins.jpg` (Rudolph.A.furtado, CC0)
     - `manipal-end-point`: `File:Manipal_End_Point_Park.jpg` (SWE-Yaatrik, CC BY-SA 4.0), `File:End_point_002.jpg` (ISD, MAHE Manipal, CC BY-SA 4.0)
@@ -43,6 +43,19 @@ All records in `src/data/` were verified against official and public reference s
     - `kodachadri-peak`: `File:Kodachadri,_Karnataka_IMAG0573.jpg` (Anand Arunkumar, CC BY-SA 4.0)
     - `agumbe-rainforest`: `File:Agumbe_View_point.jpg` (Shashidhara halady, CC BY-SA 4.0), `File:View_from_sunset_point,_Agumbe_(16017939927).jpg` (Dinesh Valke, CC BY-SA 2.0)
     - `kudremukh-national-park`: `File:Kudremukh_National_Park.jpg` (Satya swami kiran bandi, CC BY-SA 4.0), `File:Mountains_of_Kudremukh.jpg` (Vikas.rumale, CC BY-SA 4.0)
+  - **Batch 4 & 5 Place & Event Photos (max 960px wide for faster load):**
+    - `mullayanagiri-chikmagalur`: `File:View_From_Mullayanagiri.JPG` (Bhonsley, Public Domain), `File:Mullayanagiri_Peak.jpg` (Ravichandra, CC BY-SA 4.0)
+    - `madikeri-coorg`: `File:Madikeri_Town.jpg` (Prof tpms, CC BY-SA 4.0)
+    - `jog-falls`: `File:Jog_Falls_Karnataka_India.jpg` (Naveen R Gowda, CC BY-SA 4.0), `File:Jog_Falls_in_full_monsoon.jpg` (Debaditya 1, CC BY-SA 4.0)
+    - `badami-caves`: `File:7th_century_Cave_2_pillars,_Badami_Hindu_cave_temple_Karnataka.jpg` (Ms Sarah Welch, CC BY-SA 4.0)
+    - `pattadakal-monuments`: `File:Pattadakal,_Virupaksa_Temple_(9842959473).jpg` (McKay Savage, CC BY 2.0)
+    - `aihole-temples`: `File:Aihole,_near_Badami_and_Pattadakal.jpg` (Manjunath Doddamani, Gajendragad, CC BY-SA 3.0)
+    - `mysuru-palace`: `File:Mysore_Palace_Morning.jpg` (Muhammad Mahdi Karim / micro2macro.net, CC BY-SA 3.0)
+    - `belur-chennakeshava`: `File:Belur,_Chennakeshava_Temple,_gopuram_(9882147265).jpg` (Arian Zwegers, CC BY 2.0)
+    - `halebidu-hoysaleswara`: `File:Hoysaleswara_temple,_Halebidu.jpg` (SHIVAPRAKASH, CC BY-SA 4.0)
+    - `shravanabelagola`: `File:Gommateshwara,_Shravanabelagola.jpg` (Kuldeep S. / Kuldeeps10, CC BY-SA 4.0)
+    - `gol-gumbaz`: `File:Gol_Gumbaz_Vijayapur_Karnataka.webp` (BENKITESH PAWAR, CC BY-SA 4.0)
+    - Events: `File:Kamsa_in_Yakshagana.jpg` (Hegades, CC BY-SA 4.0), `File:Kadri_Park_in_Mangalore_-_3.jpg` (Aviator423, CC BY-SA 4.0), `File:Mysore_Dasara_procession.jpg` (Kalyan Kumar, CC BY-SA 2.0), `File:Kadlekai_Parishe.jpg` (KaustubhShrm, CC BY-SA 4.0)
 
 ## Local Business Listings (Pending / Verified)
 - **Diana Homes (Brahmagiri, Udupi):** Address verified on 2026-12-25 via https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html (`verified: false`, `priceFrom: null`, `phone: null`, `images: []` pending owner confirmation and `/admin` approval).

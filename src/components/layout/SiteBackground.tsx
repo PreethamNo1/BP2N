@@ -15,7 +15,7 @@ export default function SiteBackground() {
         typeof navigator.hardwareConcurrency === 'number' &&
         navigator.hardwareConcurrency <= 4;
       const smallScreen = window.innerWidth < 768;
-      setDpr(smallScreen || lowCores ? 1 : undefined);
+      setDpr(smallScreen || lowCores ? 1 : 1.25);
     };
     syncDpr();
     window.addEventListener('resize', syncDpr, { passive: true });
@@ -75,9 +75,9 @@ export default function SiteBackground() {
           colors={['#fff4e0', '#ffb627', '#2f6bff']}
           speed={0.68}
           brightness={0.65}
-          glow={0.5}
-          lines={5}
-          layers={2}
+          glow={0.45}
+          lines={4}
+          layers={1}
           opacity={0.9}
           dpr={dpr}
           paused={paused}
