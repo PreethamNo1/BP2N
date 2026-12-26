@@ -19,9 +19,20 @@ export const BUSINESSES: Business[] = [
     rating: null,
     reviewCount: 0,
     verified: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/businesses/kstdc-mayura-phalguni-pilikula/phalguni-1.jpg',
+    imageCredit: 'User-provided reference (MMT/ibcdn)',
+    imageLicense: 'Permission required for public launch',
+    images: [
+      {
+        src: '/images/businesses/kstdc-mayura-phalguni-pilikula/phalguni-1.jpg',
+        alt: 'Hotel Mayura Phalguni River Resort (KSTDC), Pilikula',
+        credit: 'User-provided reference',
+        license: 'Permission required',
+        sourceUrl: 'https://r2imghtlak.ibcdn.com/r2-mmt-htl-image/htl-imgs/201806071703458971-94cf8dfd-130f-4893-84bc-7f219be07780.jpg',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference; replace with owner/KSTDC-permissioned photo before public launch'
+      }
+    ],
     description:
       'State-run KSTDC riverside accommodation near Pilikula Biological Park in Mangaluru, serving as a coastal base for Dakshina Kannada and Udupi excursions. Published base tariffs exclude GST.',
     phone: '080-4334 4334',
@@ -67,9 +78,20 @@ export const BUSINESSES: Business[] = [
     rating: null,
     reviewCount: 0,
     verified: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/businesses/kstdc-mayura-valleyview-madikeri/valleyview-1.jpg',
+    imageCredit: 'User-provided reference (TripAdvisor)',
+    imageLicense: 'Permission required for public launch',
+    images: [
+      {
+        src: '/images/businesses/kstdc-mayura-valleyview-madikeri/valleyview-1.jpg',
+        alt: 'Hotel Mayura Valleyview (KSTDC), Madikeri',
+        credit: 'User-provided reference',
+        license: 'Permission required',
+        sourceUrl: 'https://media-cdn.tripadvisor.com/media/photo-o/03/4c/f7/cf/kstdc-mayura-valley-view.jpg',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference; replace with owner/KSTDC-permissioned photo before public launch'
+      }
+    ],
     description:
       'Official KSTDC hill-station stay in Madikeri overlooking the Kodagu valleys. Published weekday base tariff from ₹2,519 (taxes extra).',
     phone: '080-4334 4334',

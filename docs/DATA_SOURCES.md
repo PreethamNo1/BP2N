@@ -59,3 +59,12 @@ All records in `src/data/` were verified against official and public reference s
 
 ## Local Business Listings (Pending / Verified)
 - **Diana Homes (Brahmagiri, Udupi):** Address verified on 2026-12-25 via https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html (`verified: false`, `priceFrom: null`, `phone: null`, `images: []` pending owner confirmation and `/admin` approval).
+
+## User-Provided Prototype Reference Images (2026-12-26 — Replace With Permissioned / CC Photos Before Public Launch)
+- `anejhari-butterfly-camp`: https://www.junglelodges.com/resort/anejhari-butterfly-camp/
+- `belkal-theertha-falls`: https://cdn.prod.website-files.com/673340c832068788b2cfa7e2/679088305716c7ca3b8d72cc_Belkal%20Theertha%201.avif
+- `kodi-bengre-delta`: https://exploreudupi.com/wp-content/uploads/2026/09/delta-beach-hero-img.jpg (watermarked)
+- `ottinene-kshitija`: https://www.nativeplanet.com/photos/929x523x90/2017/10/_15089139050.jpg
+- `someshwara-wildlife-hebri`: https://kannada.karnatakaexplore.com/wp-content/uploads/2026/02/Someshwara-Wildlife-Sanctuary-Hebri-info-board.webp
+- `kstdc-mayura-phalguni-pilikula`: https://r2imghtlak.ibcdn.com/r2-mmt-htl-image/htl-imgs/201806071703458971-94cf8dfd-130f-4893-84bc-7f219be07780.jpg
+- `kstdc-mayura-valleyview-madikeri`: https://media-cdn.tripadvisor.com/media/photo-o/03/4c/f7/cf/kstdc-mayura-valley-view.jpg

@@ -439,36 +439,21 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/padukere-beach/padukere-1.jpg',
-    imageCredit: 'Arpitha05',
-    imageLicense: 'CC BY-SA 4.0',
+    image: '/images/places/kodi-bengre-delta/kodi-bengre-1.jpg',
+    imageCredit: 'exploreudupi.com (prototype reference)',
+    imageLicense: 'User-provided reference (permission required for public launch)',
     images: [
       {
-        src: '/images/places/padukere-beach/padukere-1.jpg',
-        alt: 'Padukere Beach shoreline south of Malpe',
-        credit: 'Arpitha05',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
-      },
-      {
-        src: '/images/places/padukere-beach/padukere-2.jpg',
-        alt: 'Calm coastal view at Padukere Beach, Udupi',
-        credit: 'Arpitha05',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
+        src: '/images/places/kodi-bengre-delta/kodi-bengre-1.jpg',
+        alt: 'Kodi Bengre (Delta Beach) estuary spit near Kemmannu',
+        credit: 'exploreudupi.com',
+        license: 'Permission required',
+        sourceUrl: 'https://exploreudupi.com/wp-content/uploads/2026/09/delta-beach-hero-img.jpg',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference (watermarked); replace with original/CC photo before public release'
       }
     ],
-    sources: [
-      'https://udupi.nic.in',
-      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
-      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg'
-    ],
+    sources: ['https://udupi.nic.in'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -490,9 +475,20 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/places/ottinene-kshitija/ottinene-1.jpg',
+    imageCredit: 'NativePlanet (prototype reference)',
+    imageLicense: 'User-provided reference (permission required for public launch)',
+    images: [
+      {
+        src: '/images/places/ottinene-kshitija/ottinene-1.jpg',
+        alt: 'Entrance arch to Kshitija Nesara Dhama, Ottinene',
+        credit: 'NativePlanet',
+        license: 'Permission required',
+        sourceUrl: 'https://www.nativeplanet.com/photos/929x523x90/2017/10/_15089139050.jpg',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference; replace with original/CC photo before public release'
+      }
+    ],
     sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Byndoor'],
     lastVerified: VERIFIED_DATE
   },
@@ -515,10 +511,21 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org'],
+    image: '/images/places/anejhari-butterfly-camp/anejhari-1.jpg',
+    imageCredit: 'Jungle Lodges & Resorts (prototype reference)',
+    imageLicense: 'User-provided reference (permission required for public launch)',
+    images: [
+      {
+        src: '/images/places/anejhari-butterfly-camp/anejhari-1.jpg',
+        alt: 'Anejhari Butterfly Camp in Mookambika Wildlife Sanctuary',
+        credit: 'Jungle Lodges & Resorts',
+        license: 'Permission required',
+        sourceUrl: 'https://www.junglelodges.com/resort/anejhari-butterfly-camp/',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference; replace with original/permissioned photo before public release'
+      }
+    ],
+    sources: ['https://karnatakatourism.org', 'https://www.junglelodges.com/resort/anejhari-butterfly-camp/'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -540,36 +547,21 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/padukere-beach/padukere-1.jpg',
-    imageCredit: 'Arpitha05',
-    imageLicense: 'CC BY-SA 4.0',
+    image: '/images/places/belkal-theertha-falls/belkal-1.jpg',
+    imageCredit: 'User-provided reference',
+    imageLicense: 'Permission required for public launch',
     images: [
       {
-        src: '/images/places/padukere-beach/padukere-1.jpg',
-        alt: 'Padukere Beach shoreline south of Malpe',
-        credit: 'Arpitha05',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
-      },
-      {
-        src: '/images/places/padukere-beach/padukere-2.jpg',
-        alt: 'Calm coastal view at Padukere Beach, Udupi',
-        credit: 'Arpitha05',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
+        src: '/images/places/belkal-theertha-falls/belkal-1.jpg',
+        alt: 'Belkal Theertha Falls inside Mookambika Wildlife Sanctuary',
+        credit: 'User-provided reference',
+        license: 'Permission required',
+        sourceUrl: 'https://cdn.prod.website-files.com/673340c832068788b2cfa7e2/679088305716c7ca3b8d72cc_Belkal%20Theertha%201.avif',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference; replace with original/CC photo before public release'
       }
     ],
-    sources: [
-      'https://udupi.nic.in',
-      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_01.jpg',
-      'https://commons.wikimedia.org/wiki/File:Padukere_Beach.jpg_02.jpg'
-    ],
+    sources: ['https://udupi.nic.in'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -642,9 +634,20 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/places/someshwara-wildlife-hebri/someshwara-1.jpg',
+    imageCredit: 'kannada.karnatakaexplore.com (prototype reference)',
+    imageLicense: 'User-provided reference (permission required for public launch)',
+    images: [
+      {
+        src: '/images/places/someshwara-wildlife-hebri/someshwara-1.jpg',
+        alt: 'Welcome signboard at Someshwara Wildlife Sanctuary, Hebri',
+        credit: 'kannada.karnatakaexplore.com',
+        license: 'Permission required',
+        sourceUrl: 'https://kannada.karnatakaexplore.com/wp-content/uploads/2026/02/Someshwara-Wildlife-Sanctuary-Hebri-info-board.webp',
+        lastVerified: '2026-12-26',
+        note: 'User-provided reference; replace with original/CC photo before public release'
+      }
+    ],
     sources: ['https://en.wikipedia.org/wiki/Someshwara_Wildlife_Sanctuary'],
     lastVerified: VERIFIED_DATE
   },
