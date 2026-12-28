@@ -3,7 +3,7 @@ import { getEvents } from '@/lib/api';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
 import SupabaseNotice from '@/components/ui/SupabaseNotice';
-import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
+import SafeImage from '@/components/ui/SafeImage';
 
 export const revalidate = 60;
 
@@ -43,11 +43,11 @@ export default async function EventsPage() {
             className="glass-surface flex flex-1 flex-col overflow-hidden rounded-2xl transition-colors hover:border-[#ffb627]/40"
           >
             <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
-              {ev.image ? (
-                <img src={ev.image} alt={ev.title} className="h-full w-full object-cover" loading="lazy" />
-              ) : (
-                <PhotoPlaceholder label={`${ev.district} · ${ev.state}`} />
-              )}
+              <SafeImage
+                src={ev.image}
+                alt={ev.title}
+                placeholderLabel={`${ev.district} · ${ev.state}`}
+              />
               <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/85 px-3 py-1 text-xs font-semibold text-[#ffb627] backdrop-blur-sm">
                 {ev.recurrence}
               </span>

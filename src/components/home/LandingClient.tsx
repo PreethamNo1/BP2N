@@ -12,7 +12,7 @@ import LogoLoop, { type LogoItem } from '@/components/reactbits/LogoLoop';
 import PeekRating from '@/components/reactbits/PeekRating';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
-import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface LandingClientProps {
   destinations: Destination[];
@@ -107,6 +107,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
   const router = useRouter();
   const [trigger, setTrigger] = useState<FolderFloatTrigger>('hover');
   const [isMobile, setIsMobile] = useState(false);
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [budget, setBudget] = useState('');
@@ -198,8 +199,8 @@ export default function LandingClient({ destinations, businesses }: LandingClien
           </Reveal>
           <Reveal delay={170} y={20}>
             <p className="mx-auto mt-4 max-w-2xl text-base text-[#cbd5e1] sm:text-lg">
-              Compare verified Udupi travel agencies, coastal homestays, local guides, and cultural experiences in one
-              simple portal.
+              Explore coastal Karnataka destinations, cultural events, and published stays &amp; tours in one simple
+              portal. Local providers can register to list their services.
             </p>
           </Reveal>
 
@@ -390,16 +391,15 @@ export default function LandingClient({ destinations, businesses }: LandingClien
               className="glass-surface group flex-1 overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffb627]/40"
             >
               <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
-                {gem.image ? (
-                  <img
-                    src={gem.image}
-                    alt={gem.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                ) : (
-                  <PhotoPlaceholder label={`${gem.district} · ${gem.region}`} />
-                )}
+                <SafeImage
+                  src={gem.image}
+                  alt={gem.name}
+                  placeholderLabel={`${gem.district} · ${gem.region}`}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onBroken={() =>
+                    setBrokenImages(prev => (prev[gem.id] ? prev : { ...prev, [gem.id]: true }))
+                  }
+                />
                 <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
                   Hidden Gem
                 </span>
@@ -410,7 +410,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                 </h3>
                 <p className="mt-1 line-clamp-2 text-xs text-[#a1aab8]">{gem.tagline}</p>
                 <p className="mt-3 text-[11px] font-medium text-white/60">Best time: {gem.bestTime}</p>
-                {gem.image && gem.imageCredit && (
+                {gem.image && !brokenImages[gem.id] && gem.imageCredit && (
                   <p className="mt-1 truncate text-[10px] text-white/45">
                     Photo: {gem.imageCredit} ({gem.imageLicense ?? 'CC BY-SA'})
                   </p>
@@ -426,7 +426,9 @@ export default function LandingClient({ destinations, businesses }: LandingClien
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Verified Public Providers</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">
+              Official Public Information &amp; Listings
+            </p>
             <h2 className="mt-2 text-3xl font-semibold text-white">Published Stays &amp; Official Tours</h2>
           </div>
           <div className="flex items-center gap-4">
@@ -446,11 +448,11 @@ export default function LandingClient({ destinations, businesses }: LandingClien
               className="glass-surface flex flex-1 flex-col overflow-hidden rounded-2xl transition-colors hover:border-white/20"
             >
               <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d]">
-                {biz.image ? (
-                  <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
-                ) : (
-                  <PhotoPlaceholder label={`${biz.district} · ${biz.state}`} />
-                )}
+                <SafeImage
+                  src={biz.image}
+                  alt={biz.name}
+                  placeholderLabel={`${biz.district} · ${biz.state}`}
+                />
                 <span className="absolute right-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-xs font-medium capitalize text-white">
                   {biz.type}
                 </span>
@@ -458,10 +460,16 @@ export default function LandingClient({ destinations, businesses }: LandingClien
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-lg font-semibold text-white">{biz.name}</h3>
-                  {biz.verified && (
-                    <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
-                      Verified
+                  {biz.id.startsWith('kstdc-') ? (
+                    <span className="shrink-0 rounded-full bg-[#2f6bff]/25 px-2 py-0.5 text-[11px] font-medium text-blue-200">
+                      Official public info
                     </span>
+                  ) : (
+                    biz.verified && (
+                      <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                        Verified listing
+                      </span>
+                    )
                   )}
                 </div>
                 <p className="mt-1 text-xs text-[#a1aab8]">{biz.location}</p>
@@ -527,12 +535,12 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                 {
                   step: '02',
                   title: 'Compare',
-                  desc: 'Filter local agencies, homestays, and guides by price, rating, and location side by side.'
+                  desc: 'Filter published stays, tours, and registered local listings by price, rating, and location side by side.'
                 },
                 {
                   step: '03',
                   title: 'Enquire',
-                  desc: 'Send a direct booking enquiry and track confirmation status in real time.'
+                  desc: 'Contact public operators directly or send a booking enquiry to registered owners and track its status.'
                 }
               ].map(item => (
                 <div key={item.step} className="rounded-2xl border border-white/10 bg-[#07090d]/70 p-6">

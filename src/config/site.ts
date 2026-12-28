@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Kadalu',
   tagline: "Discover Karnataka's coast and beyond.",
   description:
-    "Discover Karnataka's coast and beyond. Connect with verified travel agencies, homestays, local guides, and cultural experiences across Udupi and Karnataka.",
+    "Discover Karnataka's coast and beyond. Explore destinations, cultural events, and published stays & official tour information across Udupi and Karnataka.",
   legacyStoragePrefix: 'udupi_explorer_',
   storagePrefix: 'kadalu_',
   migrationFlagKey: 'kadalu_storage_migrated_v1'

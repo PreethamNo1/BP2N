@@ -439,20 +439,10 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/kodi-bengre-delta/kodi-bengre-1.jpg',
-    imageCredit: 'exploreudupi.com (prototype reference)',
-    imageLicense: 'User-provided reference (permission required for public launch)',
-    images: [
-      {
-        src: '/images/places/kodi-bengre-delta/kodi-bengre-1.jpg',
-        alt: 'Kodi Bengre (Delta Beach) estuary spit near Kemmannu',
-        credit: 'exploreudupi.com',
-        license: 'Permission required',
-        sourceUrl: 'https://exploreudupi.com/wp-content/uploads/2026/09/delta-beach-hero-img.jpg',
-        lastVerified: '2026-12-26',
-        note: 'User-provided reference (watermarked); replace with original/CC photo before public release'
-      }
-    ],
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
     sources: ['https://udupi.nic.in'],
     lastVerified: VERIFIED_DATE
   },
@@ -475,20 +465,10 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/ottinene-kshitija/ottinene-1.jpg',
-    imageCredit: 'NativePlanet (prototype reference)',
-    imageLicense: 'User-provided reference (permission required for public launch)',
-    images: [
-      {
-        src: '/images/places/ottinene-kshitija/ottinene-1.jpg',
-        alt: 'Entrance arch to Kshitija Nesara Dhama, Ottinene',
-        credit: 'NativePlanet',
-        license: 'Permission required',
-        sourceUrl: 'https://www.nativeplanet.com/photos/929x523x90/2017/10/_15089139050.jpg',
-        lastVerified: '2026-12-26',
-        note: 'User-provided reference; replace with original/CC photo before public release'
-      }
-    ],
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
     sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Byndoor'],
     lastVerified: VERIFIED_DATE
   },
@@ -511,21 +491,11 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/anejhari-butterfly-camp/anejhari-1.jpg',
-    imageCredit: 'Jungle Lodges & Resorts (prototype reference)',
-    imageLicense: 'User-provided reference (permission required for public launch)',
-    images: [
-      {
-        src: '/images/places/anejhari-butterfly-camp/anejhari-1.jpg',
-        alt: 'Anejhari Butterfly Camp in Mookambika Wildlife Sanctuary',
-        credit: 'Jungle Lodges & Resorts',
-        license: 'Permission required',
-        sourceUrl: 'https://www.junglelodges.com/resort/anejhari-butterfly-camp/',
-        lastVerified: '2026-12-26',
-        note: 'User-provided reference; replace with original/permissioned photo before public release'
-      }
-    ],
-    sources: ['https://karnatakatourism.org', 'https://www.junglelodges.com/resort/anejhari-butterfly-camp/'],
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
+    sources: ['https://karnatakatourism.org'],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -547,20 +517,10 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/belkal-theertha-falls/belkal-1.jpg',
-    imageCredit: 'User-provided reference',
-    imageLicense: 'Permission required for public launch',
-    images: [
-      {
-        src: '/images/places/belkal-theertha-falls/belkal-1.jpg',
-        alt: 'Belkal Theertha Falls inside Mookambika Wildlife Sanctuary',
-        credit: 'User-provided reference',
-        license: 'Permission required',
-        sourceUrl: 'https://cdn.prod.website-files.com/673340c832068788b2cfa7e2/679088305716c7ca3b8d72cc_Belkal%20Theertha%201.avif',
-        lastVerified: '2026-12-26',
-        note: 'User-provided reference; replace with original/CC photo before public release'
-      }
-    ],
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
     sources: ['https://udupi.nic.in'],
     lastVerified: VERIFIED_DATE
   },
@@ -634,20 +594,10 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: true,
-    image: '/images/places/someshwara-wildlife-hebri/someshwara-1.jpg',
-    imageCredit: 'kannada.karnatakaexplore.com (prototype reference)',
-    imageLicense: 'User-provided reference (permission required for public launch)',
-    images: [
-      {
-        src: '/images/places/someshwara-wildlife-hebri/someshwara-1.jpg',
-        alt: 'Welcome signboard at Someshwara Wildlife Sanctuary, Hebri',
-        credit: 'kannada.karnatakaexplore.com',
-        license: 'Permission required',
-        sourceUrl: 'https://kannada.karnatakaexplore.com/wp-content/uploads/2026/02/Someshwara-Wildlife-Sanctuary-Hebri-info-board.webp',
-        lastVerified: '2026-12-26',
-        note: 'User-provided reference; replace with original/CC photo before public release'
-      }
-    ],
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
     sources: ['https://en.wikipedia.org/wiki/Someshwara_Wildlife_Sanctuary'],
     lastVerified: VERIFIED_DATE
   },
@@ -1242,10 +1192,38 @@ export const DESTINATIONS: Destination[] = [
     },
     entryAndTimings: null,
     isHiddenGem: false,
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
-    sources: ['https://karnatakatourism.org', 'https://en.wikipedia.org/wiki/Kemmangundi'],
+    image: '/images/places/kemmangundi/kemmangundi-1.jpg',
+    imageCredit: 'Vijay Sawant',
+    imageLicense: 'CC BY 2.0',
+    images: [
+      {
+        src: '/images/places/kemmangundi/kemmangundi-1.jpg',
+        alt: 'Clouds, mountains and rural landscape in Kemmangundi, Karnataka',
+        credit: 'Vijay Sawant',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg',
+        lastVerified: '2026-12-28',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kemmangundi/kemmangundi-2.jpg',
+        alt: 'Hebbe Falls in Kemmangundi, Karnataka',
+        credit: 'Photos Worldwide',
+        license: 'CC0 1.0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg',
+        lastVerified: '2026-12-28',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Kemmangundi',
+      'https://commons.wikimedia.org/wiki/File:A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg',
+      'https://commons.wikimedia.org/wiki/File:Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {

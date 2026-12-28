@@ -15,12 +15,14 @@ All records in `src/data/` were verified against official and public reference s
 
 ## Geographic Coordinates & Freely Licensed Media
 - **English Wikipedia:** Coordinates for Malpe, St. Mary's Islands, Maravanthe, Barkur, Kollur, Panambur, Tannirbhavi, Sultan Battery, Ullal, Padubidri, Byndoor, Hebri, Someshwara Wildlife Sanctuary, Agumbe, Kudremukh, Kemmangundi, Mullayanagiri, Madikeri, Jog Falls, Murdeshwar, Gokarna, Yana, Karwar, Hampi, Badami, Pattadakal, Aihole, Mysuru Palace, Belur, Halebidu, Shravanabelagola, and Gol Gumbaz.
-- **Wikimedia Commons (CC BY-SA / Public Domain):**
-  - `File:Malpe_beach_2.jpg`
-  - `File:St._Mary's_Island,_Udupi.jpg`
-  - `File:Udupi_Sri_Krishna_Matha_Temple.jpg`
-  - `File:Kaup_beach,_Udupi,_Karnataka_01.jpg`
-  - `File:Stone_chariot,_Hampi.jpg`
+- **Wikimedia Commons (CC BY-SA / CC0 / Public Domain):**
+  - `File:Malpe_beach_2.jpg` (KshitizBathwal, CC BY-SA 4.0)
+  - `File:St._Mary's_Island,_Udupi.jpg` (Shravan Kamath94, CC BY-SA 4.0)
+  - `File:Udupi_Sri_Krishna_Matha_Temple.jpg` (Ashok Prabhakaran, CC BY-SA 2.0)
+  - `File:Kaup_beach,_Udupi,_Karnataka_01.jpg` (Subhashish Panigrahi / Psubhashish, CC BY-SA 3.0)
+  - `File:Kaup_beach,_Udupi,_Karnataka_16.jpg` (Subhashish Panigrahi / Psubhashish, CC BY-SA 3.0)
+  - `File:Floating_bridge,_Malpe_beach.jpg` (Nativeplants garden, CC BY-SA 4.0)
+  - `File:Stone_chariot,_Hampi.jpg` (Ankit Darsi, CC BY-SA 4.0)
   - **Batch 1 Place Photos (saved locally under `public/images/places/<place-id>/`, resized to max 1600px wide):**
     - `kudlu-theertha-falls`: `File:Koodlu_theertha.jpg` (Balaji Rakonda, CC BY 2.5 IN), `File:Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_(15).jpg` (Vinayaraj, CC BY-SA 4.0), `File:Kudlu_theertha_falls.jpg` (Sushmitha.S Poojari, CC BY-SA 4.0)
     - `padukere-beach`: `File:Padukere_Beach.jpg_01.jpg` & `File:Padukere_Beach.jpg_02.jpg` (Arpitha05, CC BY-SA 4.0)
@@ -56,15 +58,10 @@ All records in `src/data/` were verified against official and public reference s
     - `shravanabelagola`: `File:Gommateshwara,_Shravanabelagola.jpg` (Kuldeep S. / Kuldeeps10, CC BY-SA 4.0)
     - `gol-gumbaz`: `File:Gol_Gumbaz_Vijayapur_Karnataka.webp` (BENKITESH PAWAR, CC BY-SA 4.0)
     - Events: `File:Kamsa_in_Yakshagana.jpg` (Hegades, CC BY-SA 4.0), `File:Kadri_Park_in_Mangalore_-_3.jpg` (Aviator423, CC BY-SA 4.0), `File:Mysore_Dasara_procession.jpg` (Kalyan Kumar, CC BY-SA 2.0), `File:Kadlekai_Parishe.jpg` (KaustubhShrm, CC BY-SA 4.0)
+  - **Additional Approved Photos (2026-12-28, max 1600px wide):**
+    - `kemmangundi`: `File:A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg` (Vijay Sawant, CC BY 2.0), `File:Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg` (Photos Worldwide, CC0 1.0)
+    - `krishna-janmashtami-udupi`: `File:Celebrations_of_Krishna_Janmashtami.jpg` — Udupi Sri Krishna Matha, 19 Aug 2022 (KrishnaKumarKarthik, CC BY-SA 4.0)
+    - `kambala-coastal`: `File:Kadri_Kambala.jpg` — captioned "Kadri Kambala, Mangaluru" (Karunakar Rayker / wildxplorer, CC BY 2.0), `File:Kambala_The_big_splash.jpg` (Karunakar Rayker / wildxplorer, CC BY 2.0)
 
 ## Local Business Listings (Pending / Verified)
 - **Diana Homes (Brahmagiri, Udupi):** Address verified on 2026-12-25 via https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html (`verified: false`, `priceFrom: null`, `phone: null`, `images: []` pending owner confirmation and `/admin` approval).
-
-## User-Provided Prototype Reference Images (2026-12-26 — Replace With Permissioned / CC Photos Before Public Launch)
-- `anejhari-butterfly-camp`: https://www.junglelodges.com/resort/anejhari-butterfly-camp/
-- `belkal-theertha-falls`: https://cdn.prod.website-files.com/673340c832068788b2cfa7e2/679088305716c7ca3b8d72cc_Belkal%20Theertha%201.avif
-- `kodi-bengre-delta`: https://exploreudupi.com/wp-content/uploads/2026/09/delta-beach-hero-img.jpg (watermarked)
-- `ottinene-kshitija`: https://www.nativeplanet.com/photos/929x523x90/2017/10/_15089139050.jpg
-- `someshwara-wildlife-hebri`: https://kannada.karnatakaexplore.com/wp-content/uploads/2026/02/Someshwara-Wildlife-Sanctuary-Hebri-info-board.webp
-- `kstdc-mayura-phalguni-pilikula`: https://r2imghtlak.ibcdn.com/r2-mmt-htl-image/htl-imgs/201806071703458971-94cf8dfd-130f-4893-84bc-7f219be07780.jpg
-- `kstdc-mayura-valleyview-madikeri`: https://media-cdn.tripadvisor.com/media/photo-o/03/4c/f7/cf/kstdc-mayura-valley-view.jpg

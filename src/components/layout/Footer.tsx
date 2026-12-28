@@ -14,8 +14,8 @@ export default function Footer() {
                 {SITE.name}
               </p>
               <p className="mt-2 max-w-md text-sm leading-relaxed">
-                {SITE.tagline} Connect with verified local travel agencies, coastal homestays, guides, and cultural
-                experiences across Udupi and Karnataka.
+                {SITE.tagline} Explore destinations, cultural events, and published stays &amp; official tour
+                information across Udupi and Karnataka.
               </p>
               <p className="mt-4 text-xs text-[#ffb627]/90">
                 Aligned with UN SDGs 8, 9, 11, 12 &amp; 17 — empowering local tourism livelihoods and sustainable

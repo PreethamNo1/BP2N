@@ -9,7 +9,7 @@ import AccordionGallery, { type AccordionGalleryItem } from '@/components/reactb
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
-import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface CategoryMeta {
   key: DestinationCategory;
@@ -81,6 +81,7 @@ interface ExploreClientProps {
 export default function ExploreClient({ destinations }: ExploreClientProps) {
   const router = useRouter();
   const [active, setActive] = useState(0);
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [trigger, setTrigger] = useState<'hover' | 'click'>('hover');
 
   useEffect(() => {
@@ -205,16 +206,15 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
               className="glass-surface group flex flex-1 flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#ffb627]/40"
             >
               <div className="relative h-52 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
-                {dest.image ? (
-                  <img
-                    src={dest.image}
-                    alt={dest.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                ) : (
-                  <PhotoPlaceholder label={`${dest.district} · ${dest.state}`} />
-                )}
+                <SafeImage
+                  src={dest.image}
+                  alt={dest.name}
+                  placeholderLabel={`${dest.district} · ${dest.state}`}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onBroken={() =>
+                    setBrokenImages(prev => (prev[dest.id] ? prev : { ...prev, [dest.id]: true }))
+                  }
+                />
                 {dest.isHiddenGem && (
                   <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
                     Hidden Gem
@@ -226,7 +226,7 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
                   {dest.name}
                 </h4>
                 <p className="mt-1.5 text-sm text-[#a1aab8]">{dest.tagline}</p>
-                {dest.image && dest.imageCredit && (
+                {dest.image && !brokenImages[dest.id] && dest.imageCredit && (
                   <p className="mt-2 truncate text-[10px] text-white/45">
                     Photo: {dest.imageCredit} ({dest.imageLicense ?? 'CC BY-SA'})
                   </p>

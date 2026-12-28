@@ -7,7 +7,7 @@ import { getCurrentProfile, getReviews, submitEnquiry, submitReview } from '@/li
 import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
-import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface BusinessDetailClientProps {
   business: Business;
@@ -109,11 +109,12 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
       <Reveal>
         <div className="glass-surface mt-4 overflow-hidden rounded-3xl">
         <div className="relative h-64 w-full bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d] sm:h-80">
-          {business.image ? (
-            <img src={business.image} alt={business.name} className="h-full w-full object-cover" />
-          ) : (
-            <PhotoPlaceholder label={`${business.district} · ${business.state}`} />
-          )}
+          <SafeImage
+            src={business.image}
+            alt={business.name}
+            placeholderLabel={`${business.district} · ${business.state}`}
+            loading="eager"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-[#07090d]/40 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -121,10 +122,16 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
                 <span className="rounded-full bg-[#ffb627] px-3 py-1 text-xs font-semibold capitalize text-[#07090d]">
                   {business.type}
                 </span>
-                {business.verified && (
-                  <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-sm">
-                    Verified Partner
+                {business.id.startsWith('kstdc-') ? (
+                  <span className="rounded-full bg-[#2f6bff]/25 px-3 py-1 text-xs font-medium text-blue-200 backdrop-blur-sm">
+                    Official public information
                   </span>
+                ) : (
+                  business.verified && (
+                    <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-sm">
+                      Verified listing
+                    </span>
+                  )
                 )}
               </div>
               <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">{business.name}</h1>
@@ -283,6 +290,12 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
 
             <form onSubmit={handleReview} className="mt-8 border-t border-white/10 pt-6">
               <h3 className="text-lg font-semibold text-white">Leave a Review</h3>
+              {user && business.ownerId && user.id === business.ownerId ? (
+                <p className="mt-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#cbd5e1]">
+                  Owners cannot review their own business.
+                </p>
+              ) : (
+                <>
               {!user && (
                 <p className="mt-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#cbd5e1]">
                   Please{' '}
@@ -335,16 +348,61 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
                   {submittingReview ? 'Posting...' : 'Post Review'}
                 </SpecularButton>
               </div>
+                </>
+              )}
             </form>
           </section>
         </div>
 
-        {/* Enquiry / Booking Form */}
+        {/* Enquiry / Booking Form (only for owner-claimed listings) */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="glass-surface rounded-2xl p-6">
+            {!business.ownerId ? (
+              <>
+                <h2 className="text-2xl font-semibold text-white">Contact &amp; Enquiries</h2>
+                <p className="mt-2 text-xs text-[#a1aab8]">
+                  {business.id.startsWith('kstdc-')
+                    ? 'Official public information — please contact the operator directly using the details below.'
+                    : 'Direct portal enquiries are enabled once the owner claims and connects their account.'}
+                </p>
+                {business.phone || business.website ? (
+                  <div className="mt-5 space-y-3">
+                    {business.phone && (
+                      <div className="rounded-xl border border-white/10 bg-[#07090d] p-3.5">
+                        <p className="text-[11px] uppercase tracking-wider text-[#a1aab8]">Phone</p>
+                        <a
+                          href={`tel:${business.phone.replace(/\s+/g, '')}`}
+                          className="mt-0.5 block text-sm font-semibold text-[#ffb627] hover:underline"
+                        >
+                          {business.phone}
+                        </a>
+                      </div>
+                    )}
+                    {business.website && (
+                      <div className="rounded-xl border border-white/10 bg-[#07090d] p-3.5">
+                        <p className="text-[11px] uppercase tracking-wider text-[#a1aab8]">Official Website</p>
+                        <a
+                          href={business.website}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="mt-0.5 block truncate text-sm font-semibold text-[#ffb627] hover:underline"
+                        >
+                          {business.website} ↗
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-5 rounded-xl border border-white/10 bg-[#07090d] p-4 text-sm text-[#cbd5e1]">
+                    Enquiries not available yet.
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
             <h2 className="text-2xl font-semibold text-white">Send Booking Enquiry</h2>
             <p className="mt-1 text-xs text-[#a1aab8]">
-              Enquiries are saved to Supabase so the provider sees them live and you can track confirmation status.
+              Enquiries are saved to Supabase so the provider can review them and update confirmation status.
             </p>
             {!user && !submittedEnquiry && (
               <p className="mt-3 rounded-lg border border-[#ffb627]/30 bg-[#ffb627]/10 px-3 py-2 text-xs text-[#ffb627]">
@@ -474,6 +532,8 @@ export default function BusinessDetailClient({ business, packages }: BusinessDet
                   {submittingEnquiry ? 'Sending...' : 'Send enquiry'}
                 </SpecularButton>
               </form>
+            )}
+              </>
             )}
           </div>
         </aside>

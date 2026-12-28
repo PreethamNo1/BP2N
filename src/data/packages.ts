@@ -14,7 +14,7 @@ export const PACKAGES: TravelPackage[] = [
     price: 3350,
     priceNote: 'Published Budget Triple Occupancy starting tariff; higher tiers available on kstdc.co',
     includes: ['AC Deluxe Coach Transport', '1 Night Accommodation', 'Special Darshan Tickets', 'Breakfast'],
-    destinations: ['panambur-beach', 'mangaladevi-temple'],
+    destinations: [],
     sources: ['https://kstdc.co'],
     lastVerified: VERIFIED_DATE
   },

@@ -13,6 +13,13 @@ interface DestinationGalleryProps {
 export default function DestinationGallery({ images, placeName }: DestinationGalleryProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [brokenSrcs, setBrokenSrcs] = useState<Record<string, boolean>>({});
+
+  const markBroken = (src: string) => {
+    setBrokenSrcs(prev => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
+
+  const validImages = images.filter(img => img.src && !brokenSrcs[img.src]);
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -28,7 +35,7 @@ export default function DestinationGallery({ images, placeName }: DestinationGal
     };
   }, [images.length]);
 
-  if (images.length === 0) {
+  if (validImages.length === 0) {
     return (
       <div className="h-[500px] w-full overflow-hidden rounded-2xl border border-white/10">
         <PhotoPlaceholder label={`Verified photos for ${placeName} will appear here once added.`} />
@@ -36,8 +43,8 @@ export default function DestinationGallery({ images, placeName }: DestinationGal
     );
   }
 
-  if (images.length === 1) {
-    const single = images[0];
+  if (validImages.length === 1) {
+    const single = validImages[0];
     return (
       <div className="space-y-2">
         <div className="h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]">
@@ -45,6 +52,7 @@ export default function DestinationGallery({ images, placeName }: DestinationGal
             src={single.src}
             alt={single.alt || placeName}
             className="h-full w-full object-cover"
+            onError={() => markBroken(single.src)}
           />
         </div>
         <p className="text-xs text-[#a1aab8]">
@@ -80,7 +88,7 @@ export default function DestinationGallery({ images, placeName }: DestinationGal
     );
   }
 
-  const current = images[activeIndex] ?? images[0];
+  const current = validImages[activeIndex] ?? validImages[0];
 
   return (
     <div className="space-y-2">
@@ -89,7 +97,7 @@ export default function DestinationGallery({ images, placeName }: DestinationGal
         className="relative h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]/60"
       >
         <DepthCarousel
-          items={images.map(img => ({ image: img.src, alt: img.alt || placeName }))}
+          items={validImages.map(img => ({ image: img.src, alt: img.alt || placeName }))}
           cardWidth={340}
           cardHeight={410}
           onChange={index => setActiveIndex(index)}

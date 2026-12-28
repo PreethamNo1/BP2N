@@ -12,8 +12,7 @@ const ROLES: { value: Role; label: string }[] = [
   { value: 'tourist', label: 'Tourist' },
   { value: 'agency', label: 'Travel Agency' },
   { value: 'homestay', label: 'Homestay Owner' },
-  { value: 'guide', label: 'Tour Guide / Cultural Business' },
-  { value: 'admin', label: 'Admin' }
+  { value: 'guide', label: 'Tour Guide / Cultural Business' }
 ];
 
 export default function RegisterPage() {
@@ -73,8 +72,7 @@ export default function RegisterPage() {
         return;
       }
 
-      if (role === 'admin') router.push('/admin');
-      else if (isProvider) router.push('/dashboard');
+      if (isProvider) router.push('/dashboard');
       else router.push('/listings');
       router.refresh();
     } catch (err) {

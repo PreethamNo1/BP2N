@@ -383,7 +383,7 @@ export async function getCurrentProfile(): Promise<UserSession | null> {
       email: user.email || '',
       phone: (user.user_metadata?.phone as string) || '',
       location: (user.user_metadata?.location as string) || '',
-      role: ((user.user_metadata?.role as Role) || 'tourist')
+      role: 'tourist'
     };
   }
 
@@ -409,6 +409,11 @@ export async function signUpUser(params: {
   serviceType?: BusinessType;
 }): Promise<{ needsEmailConfirmation: boolean; profile: UserSession | null }> {
   const supabase = getSupabaseClient();
+  const safeRole: Role =
+    params.role === 'agency' || params.role === 'homestay' || params.role === 'guide'
+      ? params.role
+      : 'tourist';
+
   const { data, error } = await supabase.auth.signUp({
     email: params.email,
     password: params.password,
@@ -417,7 +422,7 @@ export async function signUpUser(params: {
         name: params.name,
         phone: params.phone,
         location: params.location,
-        role: params.role
+        role: safeRole
       }
     }
   });

@@ -30,12 +30,16 @@ export const EVENTS: EventItem[] = [
     district: 'Udupi',
     region: 'Coastal Karnataka',
     state: 'Karnataka',
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/events/krishna-janmashtami-udupi/janmashtami-1.jpg',
+    imageCredit: 'KrishnaKumarKarthik (Dharwad)',
+    imageLicense: 'CC BY-SA 4.0',
     blurb:
       'Major annual celebration at Udupi Sri Krishna Matha featuring idol procession on Car Street, Mosaru Kudike (clay-pot breaking), and traditional folk troupes.',
-    sources: ['https://shrikrishnamatha.org', 'https://udupi.nic.in'],
+    sources: [
+      'https://shrikrishnamatha.org',
+      'https://udupi.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Celebrations_of_Krishna_Janmashtami.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -64,12 +68,16 @@ export const EVENTS: EventItem[] = [
     district: 'Udupi / Dakshina Kannada',
     region: 'Coastal Karnataka',
     state: 'Karnataka',
-    image: null,
-    imageCredit: null,
-    imageLicense: null,
+    image: '/images/events/kambala-coastal/kambala-1.jpg',
+    imageCredit: 'Karunakar Rayker (wildxplorer) — Kadri Kambala, Mangaluru',
+    imageLicense: 'CC BY 2.0',
     blurb:
       'Traditional slush-track buffalo race celebrating Tulunadu’s agrarian heritage across coastal Karnataka villages.',
-    sources: ['https://karnatakatourism.org'],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://commons.wikimedia.org/wiki/File:Kadri_Kambala.jpg',
+      'https://commons.wikimedia.org/wiki/File:Kambala_The_big_splash.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {

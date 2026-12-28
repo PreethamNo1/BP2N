@@ -1,4 +1,4 @@
--- Udupi Explorer (Smart Local Tourism Business Portal)
+-- Kadalu (Smart Local Tourism Business Portal)
 -- Run this schema in the Supabase SQL Editor before running supabase/seed.sql
 
 create extension if not exists "pgcrypto";
@@ -146,7 +146,7 @@ declare
   requested_role text;
 begin
   requested_role := coalesce(new.raw_user_meta_data->>'role', 'tourist');
-  if requested_role not in ('tourist', 'agency', 'homestay', 'guide', 'admin') then
+  if requested_role not in ('tourist', 'agency', 'homestay', 'guide') then
     requested_role := 'tourist';
   end if;
 
@@ -186,7 +186,30 @@ create policy "Users can view own profile or admin all"
 
 create policy "Users can update own profile"
   on public.profiles for update
-  using (auth.uid() = id);
+  using (auth.uid() = id)
+  with check (auth.uid() = id);
+
+create or replace function public.protect_profile_role()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  -- Block signed-in non-admins from changing role while allowing SQL editor (auth.uid() is null) and admins.
+  if new.role is distinct from old.role
+     and auth.uid() is not null
+     and not public.is_admin() then
+    raise exception 'Only administrators can change user roles.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_protect_profile_role on public.profiles;
+create trigger trg_protect_profile_role
+  before update on public.profiles
+  for each row execute function public.protect_profile_role();
 
 -- PUBLIC READ tables
 create policy "Public read destinations"
@@ -248,7 +271,10 @@ create policy "Admins can manage all businesses"
 -- ENQUIRIES policies (tourists see own; providers see own business; admin sees all)
 create policy "Tourists can create own enquiries"
   on public.enquiries for insert
-  with check (auth.uid() = tourist_id);
+  with check (
+    auth.uid() = tourist_id
+    and status = 'pending'
+  );
 
 create policy "Tourists, business owners, and admins can read relevant enquiries"
   on public.enquiries for select
@@ -271,14 +297,27 @@ create policy "Business owners and admins can update enquiry status"
     )
   );
 
--- REVIEWS policies (login required; 1 review per user per business)
+-- REVIEWS policies (login required; 1 review per user per business; owners cannot review own business)
 create policy "Authenticated users can insert own review"
   on public.reviews for insert
-  with check (auth.uid() = user_id);
+  with check (
+    auth.uid() = user_id
+    and not exists (
+      select 1 from public.businesses b
+      where b.id = business_id and b.owner_id = auth.uid()
+    )
+  );
 
 create policy "Users can update own review"
   on public.reviews for update
-  using (auth.uid() = user_id);
+  using (auth.uid() = user_id)
+  with check (
+    auth.uid() = user_id
+    and not exists (
+      select 1 from public.businesses b
+      where b.id = business_id and b.owner_id = auth.uid()
+    )
+  );
 
 create policy "Users can delete own review"
   on public.reviews for delete

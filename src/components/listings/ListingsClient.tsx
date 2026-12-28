@@ -8,7 +8,7 @@ import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
-import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface ListingsClientProps {
   businesses: Business[];
@@ -234,10 +234,15 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
       {/* Cards Grid */}
       {filtered.length === 0 ? (
         <div className="glass-surface mt-8 rounded-2xl p-10 text-center">
-          <p className="text-lg font-medium text-white">No published listings match these filters yet.</p>
+          <p className="text-lg font-medium text-white">
+            {typeFilter === 'guide'
+              ? 'No local guides are listed yet.'
+              : 'No published listings match these filters yet.'}
+          </p>
           <p className="mt-1 text-sm text-[#a1aab8]">
-            Local guides, homestays, and agencies can register to appear here, or reset filters to view verified state
-            listings.
+            {typeFilter === 'guide'
+              ? 'Are you a certified local tour guide or cultural host? Register your profile to appear here once reviewed.'
+              : 'Local guides, homestays, and agencies can register to appear here, or reset filters to view public listings.'}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <button
@@ -268,18 +273,24 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
                 }`}
               >
                 <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d]">
-                  {biz.image ? (
-                    <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
-                  ) : (
-                    <PhotoPlaceholder label={`${biz.district} · ${biz.state}`} />
-                  )}
+                  <SafeImage
+                    src={biz.image}
+                    alt={biz.name}
+                    placeholderLabel={`${biz.district} · ${biz.state}`}
+                  />
                   <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-[11px] font-medium capitalize text-white">
                     {biz.type}
                   </span>
-                  {biz.verified && (
-                    <span className="absolute right-3 top-3 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
-                      Verified
+                  {biz.id.startsWith('kstdc-') ? (
+                    <span className="absolute right-3 top-3 rounded-full bg-[#2f6bff]/30 px-2.5 py-1 text-[11px] font-medium text-blue-200 backdrop-blur-sm">
+                      Official public info
                     </span>
+                  ) : (
+                    biz.verified && (
+                      <span className="absolute right-3 top-3 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
+                        Verified listing
+                      </span>
+                    )
                   )}
                 </div>
 

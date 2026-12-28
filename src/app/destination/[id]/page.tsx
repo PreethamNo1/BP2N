@@ -6,6 +6,8 @@ import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
 import SupabaseNotice from '@/components/ui/SupabaseNotice';
 import DestinationGallery from '@/components/destination/DestinationGallery';
+import DestinationHero from '@/components/destination/DestinationHero';
+import SafeImage from '@/components/ui/SafeImage';
 
 export const revalidate = 60;
 
@@ -43,34 +45,7 @@ export default async function DestinationDetailPage({
       {/* Hero */}
       <Reveal>
         <div className="glass-surface mt-4 overflow-hidden rounded-3xl">
-        <div className="relative h-72 w-full bg-gradient-to-br from-[#101827] via-[#0c1422] to-[#07090d] sm:h-96">
-          {destination.image && (
-            <img src={destination.image} alt={destination.name} className="h-full w-full object-cover" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-[#07090d]/45 to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#ffb627] px-3 py-1 text-xs font-semibold capitalize text-[#07090d]">
-                {destination.category.replace('-', ' ')}
-              </span>
-              <span className="rounded-full border border-white/15 bg-[#07090d]/70 px-3 py-1 text-xs text-white/90">
-                {destination.district} · {destination.state}
-              </span>
-              {destination.isHiddenGem && (
-                <span className="rounded-full bg-[#2f6bff]/30 px-3 py-1 text-xs font-medium text-blue-200 backdrop-blur-sm">
-                  Hidden Gem
-                </span>
-              )}
-            </div>
-            <h1 className="mt-3 text-3xl font-semibold text-white sm:text-5xl">{destination.name}</h1>
-            <p className="mt-2 max-w-2xl text-sm text-[#cbd5e1] sm:text-base">{destination.tagline}</p>
-            {destination.imageCredit && (
-              <p className="mt-2 text-[11px] text-white/50">
-                Photo: {destination.imageCredit} ({destination.imageLicense})
-              </p>
-            )}
-          </div>
-        </div>
+        <DestinationHero destination={destination} />
 
         <div className="p-6 sm:p-8">
           <h2 className="mb-4 text-xl font-semibold text-white">Place gallery</h2>
@@ -157,16 +132,11 @@ export default async function DestinationDetailPage({
               className="glass-surface group flex flex-1 flex-col overflow-hidden rounded-2xl transition-colors hover:border-[#ffb627]/40"
             >
               <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#11192b] via-[#0d1422] to-[#07090d]">
-                {biz.image ? (
-                  <img src={biz.image} alt={biz.name} className="h-full w-full object-cover" loading="lazy" />
-                ) : (
-                  <div className="flex h-full w-full flex-col justify-end p-4">
-                    <span className="text-[11px] uppercase tracking-wider text-[#ffb627]/80">
-                      {biz.district} · {biz.state}
-                    </span>
-                    <span className="mt-1 text-xs text-white/60">Official Listing</span>
-                  </div>
-                )}
+                <SafeImage
+                  src={biz.image}
+                  alt={biz.name}
+                  placeholderLabel={`${biz.district} · ${biz.state}`}
+                />
                 <span className="absolute right-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-xs capitalize text-white">
                   {biz.type}
                 </span>
