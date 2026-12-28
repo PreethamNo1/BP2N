@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import type { Destination, DestinationCategory } from '@/types';
+import { SITE } from '@/config/site';
 import { VERIFIED_COMMONS_IMAGES } from '@/data/images';
 import AccordionGallery, { type AccordionGalleryItem } from '@/components/reactbits/AccordionGallery';
 import SpecularButton from '@/components/reactbits/SpecularButton';
@@ -45,22 +46,22 @@ const CATEGORIES: CategoryMeta[] = [
   {
     key: 'nature',
     label: 'Nature',
-    tagline: 'Western Ghats peaks, river cliffs, and misty coastal trails',
+    tagline: 'River cliffs, limestone spires, and coastal Western Ghats trails',
     description:
-      'Climb Kodachadri’s 1,343m ridges above the clouds, explore Agumbe rainforests, or catch golden-hour breezes from Manipal End Point.',
-    bestTime: 'September – February',
-    tags: ['Kodachadri', 'Agumbe', 'Kudremukh', 'Jog Falls'],
+      'Explore the black crystalline karst rock formations at Yana in Uttara Kannada or catch golden-hour breezes overlooking the Swarna River from Manipal End Point.',
+    bestTime: 'September – March',
+    tags: ['Yana Rocks', 'Manipal End Point'],
     image: VERIFIED_COMMONS_IMAGES.kaupAlt.url
   },
   {
     key: 'heritage',
     label: 'Heritage',
-    tagline: 'UNESCO World Heritage monuments and ancient coastal capitals',
+    tagline: 'Ancient coastal capitals and historic riverside watchtowers',
     description:
-      'Explore Barkur’s Alupa-era ruins alongside Karnataka’s iconic UNESCO and ASI monuments at Hampi, Badami, Pattadakal, Belur, Halebidu, and Mysuru.',
+      'Discover Barkur’s Alupa-era stone temples and fort ruins in Udupi alongside the 1784 coastal watchtower at Sultan Battery in Boloor, Mangaluru.',
     bestTime: 'October – March',
-    tags: ['Barkur', 'Hampi', 'Badami', 'Pattadakal'],
-    image: VERIFIED_COMMONS_IMAGES.hampi.url
+    tags: ['Barkur', 'Sultan Battery'],
+    image: '/images/places/barkur-heritage/barkur-1.jpg'
   },
   {
     key: 'hidden-gem',
@@ -80,9 +81,25 @@ interface ExploreClientProps {
 
 export default function ExploreClient({ destinations }: ExploreClientProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [active, setActive] = useState(0);
+  const [districtFilter, setDistrictFilter] = useState<string>('all');
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [trigger, setTrigger] = useState<'hover' | 'click'>('hover');
+
+  useEffect(() => {
+    const d = searchParams.get('district');
+    if (d && (SITE.districts as readonly string[]).includes(d)) {
+      setDistrictFilter(d);
+    } else if (!d || d === 'all') {
+      setDistrictFilter('all');
+    }
+    const c = searchParams.get('category');
+    if (c) {
+      const idx = CATEGORIES.findIndex(cat => cat.key === c);
+      if (idx >= 0) setActive(idx);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: none)');
@@ -97,7 +114,7 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
       CATEGORIES.map(c => ({
         image: c.image,
         label: c.label,
-        alt: `${c.label} in the Udupi region`
+        alt: `${c.label} in coastal Karnataka`
       })),
     []
   );
@@ -105,21 +122,26 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
   const current = CATEGORIES[active] ?? CATEGORIES[0];
 
   const filteredDestinations = useMemo(
-    () => destinations.filter(d => d.category === current.key),
-    [destinations, current.key]
+    () =>
+      destinations.filter(
+        d => d.category === current.key && (districtFilter === 'all' || d.district === districtFilter)
+      ),
+    [destinations, current.key, districtFilter]
   );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <Reveal>
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Explore Udupi Region</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">
+            Explore Coastal Karnataka
+          </p>
           <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
             Choose a coastal mood to begin
           </h1>
           <p className="mt-2 text-sm text-[#a1aab8]">
-            {trigger === 'click' ? 'Tap' : 'Hover or click'} any panel below to inspect the category and browse
-            curated places.
+            {trigger === 'click' ? 'Tap' : 'Hover or click'} any panel below to inspect the category, and filter by
+            Udupi, Dakshina Kannada, or Uttara Kannada.
           </p>
         </div>
       </Reveal>
@@ -189,15 +211,55 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
 
       {/* Destination Grid for Active Category */}
       <section id="explore-grid" className="mt-12">
-        <div className="flex items-center justify-between">
-          <h3 className="text-2xl font-semibold text-white">
-            {current.label} ({filteredDestinations.length})
-          </h3>
-          <Link href="/listings" className="text-sm font-medium text-[#ffb627] hover:underline">
-            Browse local guides &amp; agencies →
-          </Link>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-2xl font-semibold text-white">
+              {current.label} ({filteredDestinations.length})
+            </h3>
+            <p className="mt-1 text-xs text-[#a1aab8]">
+              {districtFilter === 'all'
+                ? 'Showing coastal Karnataka across Udupi, Dakshina Kannada & Uttara Kannada'
+                : `Filtered to ${districtFilter} district`}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {(['all', ...SITE.districts] as const).map(dist => {
+              const selected = districtFilter === dist;
+              return (
+                <button
+                  key={dist}
+                  type="button"
+                  onClick={() => setDistrictFilter(dist)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    selected
+                      ? 'border-[#ffb627]/60 bg-[#ffb627]/15 text-[#ffb627]'
+                      : 'border-white/10 bg-white/5 text-[#cbd5e1] hover:border-white/25 hover:text-white'
+                  }`}
+                >
+                  {dist === 'all' ? 'All districts' : dist}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
+        {filteredDestinations.length === 0 ? (
+          <div className="glass-surface mt-6 rounded-2xl p-10 text-center">
+            <p className="text-lg font-medium text-white">
+              No {current.label.toLowerCase()} listed in {districtFilter} yet.
+            </p>
+            <p className="mt-1 text-sm text-[#a1aab8]">
+              Try another coastal district or view all destinations in this category.
+            </p>
+            <button
+              type="button"
+              onClick={() => setDistrictFilter('all')}
+              className="mt-5 rounded-xl bg-[#ffb627] px-4 py-2 text-sm font-semibold text-[#07090d]"
+            >
+              Show all districts
+            </button>
+          </div>
+        ) : (
         <RevealGroup stagger={75} className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredDestinations.map(dest => (
             <Link
@@ -239,6 +301,7 @@ export default function ExploreClient({ destinations }: ExploreClientProps) {
             </Link>
           ))}
         </RevealGroup>
+        )}
       </section>
     </div>
   );

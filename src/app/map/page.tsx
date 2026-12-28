@@ -22,11 +22,11 @@ export default async function MapPage() {
             Coastal Navigation
           </p>
           <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
-            Udupi Region Map (Preview)
+            Coastal Karnataka Map (Preview)
           </h1>
           <p className="mt-2 text-sm text-[#a1aab8]">
-            Interactive Leaflet + OpenStreetMap pins for attractions, bus stand hubs, and verified stays will be wired
-            here in the next round.
+            Interactive Leaflet + OpenStreetMap pins for attractions and verified stays across Udupi, Dakshina Kannada,
+            and Uttara Kannada will be wired here in the next round.
           </p>
         </div>
       </Reveal>
@@ -37,10 +37,10 @@ export default async function MapPage() {
           <span className="rounded-full bg-[#ffb627]/15 px-3.5 py-1 text-xs font-semibold text-[#ffb627]">
             Interactive Map Slot · Leaflet + OpenStreetMap (Next Round)
           </span>
-          <h2 className="mt-4 text-2xl font-semibold text-white">Udupi Coastal &amp; Ghat Corridor</h2>
+          <h2 className="mt-4 text-2xl font-semibold text-white">Karavali Coastal Corridor</h2>
           <p className="mt-2 max-w-lg text-sm text-[#a1aab8]">
-            Centered around 13.3409° N, 74.7421° E — spanning Maravanthe &amp; Kollur in the north to Kaup &amp;
-            Padukere in the south, and Someshwara in the east.
+            Spanning Uttara Kannada (Karwar &amp; Gokarna) in the north through Udupi to Dakshina Kannada (Mangaluru
+            &amp; Ullal) in the south.
           </p>
         </div>
       </Reveal>

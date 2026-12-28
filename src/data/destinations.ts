@@ -3,8 +3,12 @@ import { VERIFIED_COMMONS_IMAGES } from './images';
 
 const VERIFIED_DATE = '2026-12-25';
 
+/**
+ * Coastal Karnataka destinations only (Udupi, Dakshina Kannada, Uttara Kannada).
+ * Total: 25 places (16 Udupi, 5 Dakshina Kannada, 4 Uttara Kannada).
+ */
 export const DESTINATIONS: Destination[] = [
-  // --- UDUPI COAST & DISTRICT ---
+  // --- UDUPI COAST & DISTRICT (9 major + 7 hidden gems = 16) ---
   {
     id: 'malpe-beach',
     name: 'Malpe Beach',
@@ -355,7 +359,7 @@ export const DESTINATIONS: Destination[] = [
     lastVerified: VERIFIED_DATE
   },
 
-  // --- HIDDEN GEMS (6–8 VERIFIED LESSER-KNOWN PLACES) ---
+  // --- UDUPI HIDDEN GEMS (7) ---
   {
     id: 'kudlu-theertha-falls',
     name: 'Kudlu Theertha Falls',
@@ -602,7 +606,7 @@ export const DESTINATIONS: Destination[] = [
     lastVerified: VERIFIED_DATE
   },
 
-  // --- MANGALURU & KARWAR COAST ---
+  // --- DAKSHINA KANNADA (5) ---
   {
     id: 'panambur-beach',
     name: 'Panambur Beach',
@@ -831,6 +835,8 @@ export const DESTINATIONS: Destination[] = [
     ],
     lastVerified: VERIFIED_DATE
   },
+
+  // --- UTTARA KANNADA (4) ---
   {
     id: 'murdeshwar',
     name: 'Murdeshwar Temple & Beach',
@@ -1028,707 +1034,407 @@ export const DESTINATIONS: Destination[] = [
     lastVerified: VERIFIED_DATE
   },
 
-  // --- WESTERN GHATS ---
+  // --- DAKSHINA KANNADA HIDDEN GEMS (4) ---
   {
-    id: 'kodachadri-peak',
-    name: 'Kodachadri Peak',
-    category: 'nature',
-    tagline: '1,343m Western Ghats peak overlooking Kollur and the Arabian Sea',
+    id: 'jamalabad-fort',
+    name: 'Jamalabad Fort (Gadaikallu)',
+    category: 'hidden-gem',
+    tagline: '18th-century granite hill fort reached via steep rock-cut steps in Belthangady',
     description:
-      'A natural heritage peak in Shivamogga district famed for Hidlumane trek routes, rainforest grasslands, and the Sarvajna Peetha associated with Adi Shankaracharya.',
-    district: 'Shivamogga',
-    region: 'Western Ghats',
+      'Known locally as Gadaikallu (Narasimha Ghada), this fortified monolith rebuilt under Tipu Sultan rises above Belthangady and rewards climbers with panoramic Western Ghats views.',
+    district: 'Dakshina Kannada',
+    region: 'Western Ghats / Coast',
     state: 'Karnataka',
-    lat: 13.8569,
-    lng: 74.8722,
-    bestTime: 'September – February',
-    howToReach: {
-      rail: 'Byndoor / Kundapura / Shivamogga',
-      airport: 'Mangaluru International Airport (~145 km)'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/kodachadri-peak/kodachadri-1.jpg',
-    imageCredit: 'Anand Arunkumar',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/kodachadri-peak/kodachadri-1.jpg',
-        alt: 'Kodachadri peak ridge in Shivamogga, Karnataka',
-        credit: 'Anand Arunkumar',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kodachadri,_Karnataka_IMAG0573.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://commons.wikimedia.org/wiki/File:Kodachadri,_Karnataka_IMAG0573.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'agumbe-rainforest',
-    name: 'Agumbe Sunset & Rainforest',
-    category: 'nature',
-    tagline: 'High-rainfall Western Ghats plateau known for King Cobra research and sunsets',
-    description:
-      'Located above Someshwara Ghat, Agumbe is celebrated for dense evergreen forests, sunset viewpoints over the coastal plains, and waterfalls like Barkana and Onake Abbi.',
-    district: 'Shivamogga',
-    region: 'Western Ghats',
-    state: 'Karnataka',
-    lat: 13.5086,
-    lng: 75.0958,
-    bestTime: 'October – February (and monsoon)',
-    howToReach: {
-      rail: 'Udupi Railway Station (~55 km)',
-      airport: 'Mangaluru International Airport (~98 km)'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/agumbe-rainforest/agumbe-1.jpg',
-    imageCredit: 'Shashidhara halady',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/agumbe-rainforest/agumbe-1.jpg',
-        alt: 'Agumbe View Point in the Western Ghats',
-        credit: 'Shashidhara halady',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Agumbe_View_point.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
-      },
-      {
-        src: '/images/places/agumbe-rainforest/agumbe-2.jpg',
-        alt: 'View from sunset point, Agumbe',
-        credit: 'Dinesh Valke',
-        license: 'CC BY-SA 2.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:View_from_sunset_point,_Agumbe_(16017939927).jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Agumbe',
-      'https://commons.wikimedia.org/wiki/File:Agumbe_View_point.jpg',
-      'https://commons.wikimedia.org/wiki/File:View_from_sunset_point,_Agumbe_(16017939927).jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'kudremukh-national-park',
-    name: 'Kudremukh National Park',
-    category: 'nature',
-    tagline: 'UNESCO Western Ghats biodiversity hotspot named for its horse-face peak',
-    description:
-      'Protected shola-grassland and evergreen forest landscape in Chikkamagaluru district, popular for regulated Mullodi peak treks and wildlife conservation.',
-    district: 'Chikkamagaluru',
-    region: 'Western Ghats',
-    state: 'Karnataka',
-    lat: 13.1294,
-    lng: 75.2686,
+    lat: 13.0331,
+    lng: 75.3667,
     bestTime: 'October – February',
     howToReach: {
-      rail: 'Mangaluru Central (~95 km)',
-      airport: 'Mangaluru International Airport (~95 km)'
+      rail: 'Mangaluru Central (~60 km)',
+      airport: 'Mangaluru International Airport (~65 km)'
     },
-    entryAndTimings: 'Forest department trekking permits required',
-    isHiddenGem: false,
-    image: '/images/places/kudremukh-national-park/kudremukh-1.jpg',
-    imageCredit: 'Satya swami kiran bandi',
+    entryAndTimings:
+      'Managed by the Karnataka Forest Department; seasonal monsoon closures, daily footfall limits, and checkpost timings/fees may apply. Check locally before visiting.',
+    isHiddenGem: true,
+    image: '/images/places/jamalabad-fort/jamalabad-1.jpg',
+    imageCredit: 'Shashidharus',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/jamalabad-fort/jamalabad-1.jpg',
+        alt: 'Entrance to Jamalabad Fort (Gadaikallu) in Belthangady',
+        credit: 'Shashidharus',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gadaikallu_entrance.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/jamalabad-fort/jamalabad-2.jpg',
+        alt: 'Stone passage along the climb to Jamalabad Fort',
+        credit: 'Sheki nitk',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:JamalabadFortPassage.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/jamalabad-fort/jamalabad-3.jpg',
+        alt: 'Panoramic view from the top of Jamalabad Fort',
+        credit: 'Sheki nitk',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:ViewFromJamalabad.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://karnatakatourism.org',
+      'https://www.wikidata.org/wiki/Q6127676',
+      'https://commons.wikimedia.org/wiki/File:Gadaikallu_entrance.JPG',
+      'https://commons.wikimedia.org/wiki/File:JamalabadFortPassage.jpg',
+      'https://commons.wikimedia.org/wiki/File:ViewFromJamalabad.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'sasihithlu-beach',
+    name: 'Sasihithlu Beach',
+    category: 'hidden-gem',
+    tagline: 'Quiet estuarine shoreline where the Nandini and Shambhavi rivers meet the sea',
+    description:
+      'Located north of Mangaluru near Mulki, Sasihithlu is known for calm backwaters, wide sandy stretches, and coastal sunsets. Strong currents occur near the river mouth—avoid swimming in unguarded areas.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.9097,
+    lng: 74.7911,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Mulki / Mangaluru Central (~25 km)',
+      airport: 'Mangaluru International Airport (~25 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
+    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Sasihithlu_Beach'],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'sowthadka-temple',
+    name: 'Sowthadka Sri Mahaganapathi Temple',
+    category: 'hidden-gem',
+    tagline: 'Open-air Ganapathi shrine set amidst green woods near Kokkada',
+    description:
+      'Located near Kokkada in Belthangady taluk, Sowthadka is distinctive for having its presiding Mahaganapathi deity enshrined under open skies with no traditional sanctum roof, surrounded by brass bells offered by devotees.',
+    district: 'Dakshina Kannada',
+    region: 'Western Ghats / Coast',
+    state: 'Karnataka',
+    lat: 12.8724,
+    lng: 75.3974,
+    bestTime: 'Year-round',
+    howToReach: {
+      rail: 'Subrahmanya Road / Mangaluru Central',
+      airport: 'Mangaluru International Airport (~85 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: null,
+    imageCredit: null,
+    imageLicense: null,
+    images: [],
+    sources: ['https://dk.nic.in', 'https://en.wikipedia.org/wiki/Southadka_Maha_Ganapathi_Temple'],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'karinjeshwara-temple',
+    name: 'Sri Karinjeshwara Temple (Karinje)',
+    category: 'hidden-gem',
+    tagline: 'Ancient hilltop Shiva and Parvati shrines perched atop rocky Bantwal cliffs',
+    description:
+      'Set on a rocky hillock in Karinje village of Bantwal taluk, reached via a stone stairway offering sweeping views across Dakshina Kannada. Steps can be slippery during rain.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.9142,
+    lng: 75.0597,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Bantwal / Mangaluru Central (~38 km)',
+      airport: 'Mangaluru International Airport (~42 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: '/images/places/karinjeshwara-temple/karinje-1.jpg',
+    imageCredit: 'ChiK',
     imageLicense: 'CC BY-SA 4.0',
     images: [
       {
-        src: '/images/places/kudremukh-national-park/kudremukh-1.jpg',
-        alt: 'Kudremukh National Park shola grasslands',
-        credit: 'Satya swami kiran bandi',
+        src: '/images/places/karinjeshwara-temple/karinje-1.jpg',
+        alt: 'Hilltop Karinjeshwara Temple at Karinje, Bantwal',
+        credit: 'ChiK',
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg',
-        lastVerified: VERIFIED_DATE,
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Karinjeshwara_Temple_Karinja_(2)_-_Bantwala.jpg',
+        lastVerified: '2026-12-29',
         note: 'Resized to max 1600px wide'
       },
       {
-        src: '/images/places/kudremukh-national-park/kudremukh-2.jpg',
-        alt: 'Mountains of Kudremukh, Western Ghats',
-        credit: 'Vikas.rumale',
+        src: '/images/places/karinjeshwara-temple/karinje-2.jpg',
+        alt: 'Front view of Sri Karinjeshwara Temple, Karinje',
+        credit: 'Kiran Vati K',
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mountains_of_Kudremukh.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 1600px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Kudremukh',
-      'https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg',
-      'https://commons.wikimedia.org/wiki/File:Mountains_of_Kudremukh.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'kemmangundi',
-    name: 'Kemmangundi Hill Station',
-    category: 'nature',
-    tagline: 'Historic royal summer retreat in the Baba Budangiri range',
-    description:
-      'Known for cool misty ridges, Rock Garden viewpoints, Z Point trails, and proximity to Hebbe Falls in the Western Ghats.',
-    district: 'Chikkamagaluru',
-    region: 'Western Ghats',
-    state: 'Karnataka',
-    lat: 13.5469,
-    lng: 75.7581,
-    bestTime: 'September – March',
-    howToReach: {
-      rail: 'Tarikere / Birur (~35 km)',
-      airport: 'Shivamogga / Mangaluru Airport'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/kemmangundi/kemmangundi-1.jpg',
-    imageCredit: 'Vijay Sawant',
-    imageLicense: 'CC BY 2.0',
-    images: [
-      {
-        src: '/images/places/kemmangundi/kemmangundi-1.jpg',
-        alt: 'Clouds, mountains and rural landscape in Kemmangundi, Karnataka',
-        credit: 'Vijay Sawant',
-        license: 'CC BY 2.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
-        sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg',
-        lastVerified: '2026-12-28',
-        note: 'Resized to max 1600px wide'
-      },
-      {
-        src: '/images/places/kemmangundi/kemmangundi-2.jpg',
-        alt: 'Hebbe Falls in Kemmangundi, Karnataka',
-        credit: 'Photos Worldwide',
-        license: 'CC0 1.0',
-        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg',
-        lastVerified: '2026-12-28',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sri_Karinjeshwara_Temple_front_view.jpg',
+        lastVerified: '2026-12-29',
         note: 'Resized to max 1600px wide'
       }
     ],
     sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Kemmangundi',
-      'https://commons.wikimedia.org/wiki/File:A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg',
-      'https://commons.wikimedia.org/wiki/File:Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg'
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Karinjeshwara_Temple',
+      'https://commons.wikimedia.org/wiki/File:Karinjeshwara_Temple_Karinja_(2)_-_Bantwala.jpg',
+      'https://commons.wikimedia.org/wiki/File:Sri_Karinjeshwara_Temple_front_view.jpg'
     ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'mullayanagiri-chikmagalur',
-    name: 'Mullayanagiri & Chikkamagaluru',
-    category: 'nature',
-    tagline: 'Highest peak in Karnataka amidst coffee highlands',
-    description:
-      'Rising to 1,930 m in the Chandra Drona hill range, offering mist-swept summit views and access to Chikkamagaluru’s coffee estates.',
-    district: 'Chikkamagaluru',
-    region: 'Malnad / Western Ghats',
-    state: 'Karnataka',
-    lat: 13.391,
-    lng: 75.7214,
-    bestTime: 'September – March',
-    howToReach: {
-      rail: 'Chikkamagaluru Railway Station (~25 km)',
-      airport: 'Mangaluru International Airport (~155 km)'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/mullayanagiri-chikmagalur/mullayanagiri-1.jpg',
-    imageCredit: 'Bhonsley',
-    imageLicense: 'Public Domain',
-    images: [
-      {
-        src: '/images/places/mullayanagiri-chikmagalur/mullayanagiri-1.jpg',
-        alt: 'View from Mullayanagiri, Chikkamagaluru',
-        credit: 'Bhonsley',
-        license: 'Public Domain',
-        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:View_From_Mullayanagiri.JPG',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      },
-      {
-        src: '/images/places/mullayanagiri-chikmagalur/mullayanagiri-2.jpg',
-        alt: 'Mullayanagiri Peak ridge in Chikkamagaluru',
-        credit: 'Ravichandra',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mullayanagiri_Peak.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Mullayanagiri',
-      'https://commons.wikimedia.org/wiki/File:View_From_Mullayanagiri.JPG',
-      'https://commons.wikimedia.org/wiki/File:Mullayanagiri_Peak.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'madikeri-coorg',
-    name: 'Madikeri (Kodagu / Coorg)',
-    category: 'nature',
-    tagline: 'Misty coffee and spice highlands of Kodagu',
-    description:
-      'Highland town of Kodagu famed for Raja’s Seat, Abbey Falls, Madikeri Fort, coffee estates, and distinct Kodava heritage.',
-    district: 'Kodagu',
-    region: 'Malnad / Western Ghats',
-    state: 'Karnataka',
-    lat: 12.4208,
-    lng: 75.7397,
-    bestTime: 'September – March',
-    howToReach: {
-      rail: 'Mysuru Junction (~118 km)',
-      airport: 'Kannur (~90 km) / Mangaluru (~140 km)'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/madikeri-coorg/madikeri-1.jpg',
-    imageCredit: 'Prof tpms',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/madikeri-coorg/madikeri-1.jpg',
-        alt: 'Madikeri town in Kodagu, Karnataka',
-        credit: 'Prof tpms',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Madikeri_Town.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Madikeri',
-      'https://commons.wikimedia.org/wiki/File:Madikeri_Town.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'jog-falls',
-    name: 'Jog Falls',
-    category: 'nature',
-    tagline: 'Spectacular 830-foot untiered Sharavati River plunge waterfall',
-    description:
-      'One of India’s highest plunge waterfalls, plunging in four distinct cascades—Raja, Rani, Roarer, and Rocket—in Shivamogga district.',
-    district: 'Shivamogga',
-    region: 'Malnad / Western Ghats',
-    state: 'Karnataka',
-    lat: 14.2283,
-    lng: 74.8114,
-    bestTime: 'July – December',
-    howToReach: {
-      rail: 'Talguppa Railway Station (~16 km)',
-      airport: 'Hubballi / Mangaluru Airport'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/jog-falls/jog-1.jpg',
-    imageCredit: 'Naveen R Gowda',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/jog-falls/jog-1.jpg',
-        alt: 'Jog Falls on the Sharavati River, Karnataka',
-        credit: 'Naveen R Gowda',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka_India.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      },
-      {
-        src: '/images/places/jog-falls/jog-2.jpg',
-        alt: 'Jog Falls in full monsoon flow',
-        credit: 'Debaditya 1',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jog_Falls_in_full_monsoon.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Jog_Falls',
-      'https://commons.wikimedia.org/wiki/File:Jog_Falls_Karnataka_India.jpg',
-      'https://commons.wikimedia.org/wiki/File:Jog_Falls_in_full_monsoon.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
+    lastVerified: '2026-12-29'
   },
 
-  // --- KARNATAKA HERITAGE (UNESCO & ASI) ---
+  // --- UTTARA KANNADA HIDDEN GEMS (4) ---
   {
-    id: 'hampi-monuments',
-    name: 'Group of Monuments at Hampi',
-    category: 'heritage',
-    tagline: 'UNESCO World Heritage capital of the Vijayanagara Empire',
+    id: 'sathodi-falls',
+    name: 'Sathodi Falls',
+    category: 'hidden-gem',
+    tagline: 'Rectangular forest waterfall deep inside the Yellapur hills',
     description:
-      'An expansive open-air archaeological landscape of 14th–16th century stone temples, royal enclosures, Vittala Stone Chariot, and Virupaksha Temple along the Tungabhadra River.',
-    district: 'Vijayanagara',
-    region: 'North Karnataka',
+      'Formed by several streams near Kallaramane Ghat in Yellapur taluk of Uttara Kannada, Sathodi Falls plunges into a scenic forest pool accessed by a short jungle trail. Rocks are slippery and currents can be strong during heavy rain.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats / Coast',
     state: 'Karnataka',
-    lat: 15.335,
-    lng: 76.462,
-    bestTime: 'October – February',
+    lat: 14.948,
+    lng: 74.586,
+    bestTime: 'October – March',
     howToReach: {
-      rail: 'Hosapete Junction (~13 km)',
-      airport: 'Jindal Vijaynagar / Hubballi Airport'
+      rail: 'Hubballi / Karwar (~95 km)',
+      airport: 'Hubballi Airport (~95 km)'
     },
-    entryAndTimings: 'Ticketed monuments ~6:00 AM – 6:00 PM; ASI ₹35–₹40 (Indians), ₹550–₹600 (Foreign)',
-    isHiddenGem: false,
-    image: VERIFIED_COMMONS_IMAGES.hampi.url,
-    imageCredit: VERIFIED_COMMONS_IMAGES.hampi.credit,
-    imageLicense: VERIFIED_COMMONS_IMAGES.hampi.license,
-    sources: ['https://whc.unesco.org', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.hampi.commonsPage],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'badami-caves',
-    name: 'Badami Cave Temples',
-    category: 'heritage',
-    tagline: '6th-century Chalukyan rock-cut sandstone cave temples above Agastya Lake',
-    description:
-      'Four finely carved Hindu and Jain rock-cut caves overlooking the Agastya Tirtha tank in the red sandstone gorge of Badami.',
-    district: 'Bagalkot',
-    region: 'North Karnataka',
-    state: 'Karnataka',
-    lat: 15.9183,
-    lng: 75.6842,
-    bestTime: 'October – February',
-    howToReach: {
-      rail: 'Badami Railway Station (~5 km)',
-      airport: 'Hubballi Airport (~105 km)'
-    },
-    entryAndTimings: 'Cave Temples ~6:00 AM – 6:00 PM (ASI ticketed; Museum closed Fridays)',
-    isHiddenGem: false,
-    image: '/images/places/badami-caves/badami-1.jpg',
-    imageCredit: 'Ms Sarah Welch',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/badami-caves/badami-1.jpg',
-        alt: '7th-century Cave 2 pillars at Badami Cave Temples',
-        credit: 'Ms Sarah Welch',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:7th_century_Cave_2_pillars,_Badami_Hindu_cave_temple_Karnataka.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://asi.nic.in',
-      'https://en.wikipedia.org/wiki/Badami_cave_temples',
-      'https://commons.wikimedia.org/wiki/File:7th_century_Cave_2_pillars,_Badami_Hindu_cave_temple_Karnataka.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'pattadakal-monuments',
-    name: 'Group of Monuments at Pattadakal',
-    category: 'heritage',
-    tagline: 'UNESCO World Heritage cradle of Early Chalukyan temple architecture',
-    description:
-      '7th–8th century CE temple complex along the Malaprabha River showcasing a landmark fusion of Nagara and Dravidian architectural forms.',
-    district: 'Bagalkot',
-    region: 'North Karnataka',
-    state: 'Karnataka',
-    lat: 15.9484,
-    lng: 75.8159,
-    bestTime: 'October – February',
-    howToReach: {
-      rail: 'Badami Railway Station (~22 km)',
-      airport: 'Hubballi / Belagavi Airport'
-    },
-    entryAndTimings: 'Sunrise to Sunset (~6:00 AM – 6:00 PM); ASI ₹35–₹40 (Indians), ₹550–₹600 (Foreign)',
-    isHiddenGem: false,
-    image: '/images/places/pattadakal-monuments/pattadakal-1.jpg',
-    imageCredit: 'McKay Savage',
-    imageLicense: 'CC BY 2.0',
-    images: [
-      {
-        src: '/images/places/pattadakal-monuments/pattadakal-1.jpg',
-        alt: 'Virupaksha Temple at Pattadakal UNESCO site',
-        credit: 'McKay Savage',
-        license: 'CC BY 2.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pattadakal,_Virupaksa_Temple_(9842959473).jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://whc.unesco.org',
-      'https://asi.nic.in',
-      'https://karnatakatourism.org',
-      'https://commons.wikimedia.org/wiki/File:Pattadakal,_Virupaksa_Temple_(9842959473).jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'aihole-temples',
-    name: 'Aihole Temple Complex',
-    category: 'heritage',
-    tagline: 'Historic Chalukyan laboratory of stone temple architecture',
-    description:
-      'Over 120 stone and cave temples dating from the 5th–12th centuries CE, anchored by the apsidal Durga Temple and Lad Khan Temple.',
-    district: 'Bagalkot',
-    region: 'North Karnataka',
-    state: 'Karnataka',
-    lat: 16.0189,
-    lng: 75.8819,
-    bestTime: 'October – February',
-    howToReach: {
-      rail: 'Bagalkot / Badami Railway Station (~35 km)',
-      airport: 'Hubballi / Belagavi Airport'
-    },
-    entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/aihole-temples/aihole-1.jpg',
-    imageCredit: 'Manjunath Doddamani, Gajendragad',
+    entryAndTimings:
+      'Forest checkpost access with daylight timings; monsoon/heavy-rain closures or restrictions may apply. Check locally before visiting.',
+    isHiddenGem: true,
+    image: '/images/places/sathodi-falls/sathodi-1.jpg',
+    imageCredit: 'Hema Priyadharshini (Hemaonmail)',
     imageLicense: 'CC BY-SA 3.0',
     images: [
       {
-        src: '/images/places/aihole-temples/aihole-1.jpg',
-        alt: 'Aihole temple complex monument grouping',
-        credit: 'Manjunath Doddamani, Gajendragad',
+        src: '/images/places/sathodi-falls/sathodi-1.jpg',
+        alt: 'Sathodi Falls near Yellapur in Uttara Kannada',
+        credit: 'Hema Priyadharshini (Hemaonmail)',
         license: 'CC BY-SA 3.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aihole,_near_Badami_and_Pattadakal.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sathodi_Falls.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sathodi-falls/sathodi-2.jpg',
+        alt: 'Sathodi Falls wide cascade in Yellapur forest',
+        credit: 'Rohan Dhule',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sathodi_Falls_-_Yellapur.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sathodi-falls/sathodi-3.jpg',
+        alt: 'Sathodi Falls in monsoon flow, Uttara Kannada',
+        credit: 'Subramanya C K',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sathodi_Falls_in_Monsoon.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
       }
     ],
     sources: [
-      'https://asi.nic.in',
-      'https://en.wikipedia.org/wiki/Aihole',
-      'https://commons.wikimedia.org/wiki/File:Aihole,_near_Badami_and_Pattadakal.jpg'
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Sathodi_Falls',
+      'https://commons.wikimedia.org/wiki/File:Sathodi_Falls.JPG',
+      'https://commons.wikimedia.org/wiki/File:Sathodi_Falls_-_Yellapur.jpg',
+      'https://commons.wikimedia.org/wiki/File:Sathodi_Falls_in_Monsoon.jpg'
     ],
-    lastVerified: VERIFIED_DATE
+    lastVerified: '2026-12-29'
   },
   {
-    id: 'mysuru-palace',
-    name: 'Mysuru Palace (Amba Vilas)',
-    category: 'heritage',
-    tagline: 'Royal Indo-Saracenic palace at the heart of Mysuru’s cultural heritage',
+    id: 'syntheri-rocks',
+    name: 'Syntheri Rocks',
+    category: 'hidden-gem',
+    tagline: 'Towering 300-foot monolithic granite wall beside the Kaneri River',
     description:
-      'Official residence of the Wadiyar dynasty and centrepiece of the annual Mysuru Dasara celebrations.',
-    district: 'Mysuru',
-    region: 'South Karnataka',
+      'Located inside Kali Tiger Reserve (Dandeli Wildlife Sanctuary), Syntheri Rocks is a dramatic volcanic granite monolith carved by the Kaneri River, reached by a steep stairway from the forest parking area. Swimming is prohibited due to strong currents.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats / Coast',
     state: 'Karnataka',
-    lat: 12.3039,
-    lng: 76.6547,
-    bestTime: 'October – March (Dasara in Sept–Oct)',
+    lat: 15.1608,
+    lng: 74.6096,
+    bestTime: 'October – February',
     howToReach: {
-      rail: 'Mysuru Junction (~2.5 km)',
-      airport: 'Mysuru Airport (~12 km)'
+      rail: 'Londa / Alnavar Junction (~55 km)',
+      airport: 'Hubballi Airport (~95 km)'
+    },
+    entryAndTimings:
+      'Inside Kali Tiger Reserve; daylight forest checkpoint timings, entry/vehicle fees, and swimming restrictions apply. Check locally before visiting.',
+    isHiddenGem: true,
+    image: '/images/places/syntheri-rocks/syntheri-1.jpg',
+    imageCredit: 'Narayan21',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/syntheri-rocks/syntheri-1.jpg',
+        alt: 'Syntheri Rocks monolith near Dandeli, Uttara Kannada',
+        credit: 'Narayan21',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Syntheri_Rock_Dandeli.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/syntheri-rocks/syntheri-2.jpg',
+        alt: 'Kaneri River water channel cutting through Syntheri Rocks',
+        credit: 'Parag Bahl',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Water_Channel_at_Syntheri_Rocks.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Syntheri_Rock_Dandeli.jpg',
+      'https://commons.wikimedia.org/wiki/File:Water_Channel_at_Syntheri_Rocks.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'apsarakonda',
+    name: 'Apsarakonda Waterfall & Beach',
+    category: 'hidden-gem',
+    tagline: 'Coastal village pairing a forested waterfall pool with a quiet cove',
+    description:
+      'Near Honnavar in Uttara Kannada, Apsarakonda pairs a peaceful shoreline and hilltop garden overlooking the Arabian Sea with a perennial waterfall nestled beside rocky cliffs.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.2311,
+    lng: 74.4461,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Honnavar Railway Station (~8 km)',
+      airport: 'Mangaluru / Goa Airport'
     },
     entryAndTimings: null,
-    isHiddenGem: false,
-    image: '/images/places/mysuru-palace/mysuru-1.jpg',
-    imageCredit: 'Muhammad Mahdi Karim (micro2macro.net)',
+    isHiddenGem: true,
+    image: '/images/places/apsarakonda/apsarakonda-1.jpg',
+    imageCredit: 'Akasmita',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/apsarakonda/apsarakonda-1.jpg',
+        alt: 'Apsarakonda Waterfall near Honnavar, Uttara Kannada',
+        credit: 'Akasmita',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Apsarakonda_falls,Honavar.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/apsarakonda/apsarakonda-2.jpg',
+        alt: 'Apsarakonda Beach shoreline near Honnavar',
+        credit: 'Akasmita',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Apsarkonda_Beach.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Apsarakonda',
+      'https://commons.wikimedia.org/wiki/File:Apsarakonda_falls,Honavar.jpg',
+      'https://commons.wikimedia.org/wiki/File:Apsarkonda_Beach.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'mirjan-fort',
+    name: 'Mirjan Fort',
+    category: 'hidden-gem',
+    tagline: '16th-century laterite fort set amid lush greenery along the Aghanashini River',
+    description:
+      'Located near Kumta in Uttara Kannada, Mirjan Fort is known for its double-walled laterite ramparts, moats, secret passages, and historical ties to Queen Chennabhairadevi.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.4889,
+    lng: 74.4175,
+    bestTime: 'October – March',
+    howToReach: {
+      rail: 'Kumta Railway Station (~11 km)',
+      airport: 'Goa Dabolim Airport (~155 km)'
+    },
+    entryAndTimings: null,
+    isHiddenGem: true,
+    image: '/images/places/mirjan-fort/mirjan-1.jpg',
+    imageCredit: 'Sydzo',
     imageLicense: 'CC BY-SA 3.0',
     images: [
       {
-        src: '/images/places/mysuru-palace/mysuru-1.jpg',
-        alt: 'Mysuru Palace (Amba Vilas) morning view',
-        credit: 'Muhammad Mahdi Karim (micro2macro.net)',
+        src: '/images/places/mirjan-fort/mirjan-1.jpg',
+        alt: 'Laterite walls and grounds of Mirjan Fort, Uttara Kannada',
+        credit: 'Sydzo',
         license: 'CC BY-SA 3.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Mysore_Palace',
-      'https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'belur-chennakeshava',
-    name: 'Chennakeshava Temple, Belur',
-    category: 'heritage',
-    tagline: '12th-century Hoysala soapstone masterpiece (UNESCO Sacred Ensembles)',
-    description:
-      'Commissioned in 1117 CE by Hoysala King Vishnuvardhana on the banks of the Yagachi River, celebrated for star-shaped platforms and intricate sculptural friezes.',
-    district: 'Hassan',
-    region: 'Old Mysore / Malnad',
-    state: 'Karnataka',
-    lat: 13.1629,
-    lng: 75.8606,
-    bestTime: 'October – March',
-    howToReach: {
-      rail: 'Hassan Junction (~38 km)',
-      airport: 'Mangaluru International Airport (~165 km)'
-    },
-    entryAndTimings: 'Open daily ~7:30 AM – 7:30 PM (free general entry)',
-    isHiddenGem: false,
-    image: '/images/places/belur-chennakeshava/belur-1.jpg',
-    imageCredit: 'Arian Zwegers',
-    imageLicense: 'CC BY 2.0',
-    images: [
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mirjan_Fort,_Uttara_Kannada,_Karnataka.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
       {
-        src: '/images/places/belur-chennakeshava/belur-1.jpg',
-        alt: 'Chennakeshava Temple gopuram in Belur, Karnataka',
-        credit: 'Arian Zwegers',
-        license: 'CC BY 2.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
-        sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:Belur,_Chennakeshava_Temple,_gopuram_(9882147265).jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://whc.unesco.org',
-      'https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur',
-      'https://commons.wikimedia.org/wiki/File:Belur,_Chennakeshava_Temple,_gopuram_(9882147265).jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'halebidu-hoysaleswara',
-    name: 'Hoysaleswara Temple, Halebidu',
-    category: 'heritage',
-    tagline: '12th-century twin Shiva shrine showcasing Hoysala relief artistry',
-    description:
-      'Built in the erstwhile Hoysala capital of Dwarasamudra, renowned for continuous narrative friezes and lathe-turned stone pillars.',
-    district: 'Hassan',
-    region: 'Old Mysore / Malnad',
-    state: 'Karnataka',
-    lat: 13.2132,
-    lng: 75.995,
-    bestTime: 'October – March',
-    howToReach: {
-      rail: 'Hassan Junction (~31 km)',
-      airport: 'Mangaluru / Bengaluru Airport'
-    },
-    entryAndTimings: 'Temple open daily; ASI Museum 9:00 AM – 5:00 PM (closed Fridays)',
-    isHiddenGem: false,
-    image: '/images/places/halebidu-hoysaleswara/halebidu-1.jpg',
-    imageCredit: 'SHIVAPRAKASH',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/halebidu-hoysaleswara/halebidu-1.jpg',
-        alt: 'Hoysaleswara Temple in Halebidu, Karnataka',
-        credit: 'SHIVAPRAKASH',
+        src: '/images/places/mirjan-fort/mirjan-2.jpg',
+        alt: 'Mirjan Fort entrance and bastions near Kumta',
+        credit: 'VikasHegde',
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hoysaleswara_temple,_Halebidu.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://whc.unesco.org',
-      'https://asi.nic.in',
-      'https://en.wikipedia.org/wiki/Hoysaleswara_Temple',
-      'https://commons.wikimedia.org/wiki/File:Hoysaleswara_temple,_Halebidu.jpg'
-    ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'shravanabelagola',
-    name: 'Shravanabelagola',
-    category: 'heritage',
-    tagline: 'Monolithic 57-foot Gommateshwara statue atop Vindhyagiri Hill',
-    description:
-      'One of India’s most important Jain pilgrimage centres, home to the 10th-century Bahubali monolith and ancient Chandragiri inscriptions.',
-    district: 'Hassan',
-    region: 'South Karnataka',
-    state: 'Karnataka',
-    lat: 12.859,
-    lng: 76.489,
-    bestTime: 'October – March',
-    howToReach: {
-      rail: 'Shravanabelagola Railway Station (~2 km)',
-      airport: 'Bengaluru / Mysuru Airport'
-    },
-    entryAndTimings: 'Hill access ~6:30 AM – 5:30 PM (free entry)',
-    isHiddenGem: false,
-    image: '/images/places/shravanabelagola/shravanabelagola-1.jpg',
-    imageCredit: 'Kuldeep S. (Kuldeeps10)',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mirjan_Fort_-01.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
       {
-        src: '/images/places/shravanabelagola/shravanabelagola-1.jpg',
-        alt: 'Gommateshwara statue at Shravanabelagola',
-        credit: 'Kuldeep S. (Kuldeeps10)',
+        src: '/images/places/mirjan-fort/mirjan-3.jpg',
+        alt: 'Inside courtyard of Mirjan Fort in Uttara Kannada',
+        credit: 'Wins10',
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gommateshwara,_Shravanabelagola.jpg',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mirjan_Fort_(2).jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
       }
     ],
     sources: [
-      'https://karnatakatourism.org',
-      'https://en.wikipedia.org/wiki/Shravanabelagola',
-      'https://commons.wikimedia.org/wiki/File:Gommateshwara,_Shravanabelagola.jpg'
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Mirjan_Fort',
+      'https://commons.wikimedia.org/wiki/File:Mirjan_Fort,_Uttara_Kannada,_Karnataka.JPG',
+      'https://commons.wikimedia.org/wiki/File:Mirjan_Fort_-01.JPG',
+      'https://commons.wikimedia.org/wiki/File:Mirjan_Fort_(2).jpg'
     ],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'gol-gumbaz',
-    name: 'Gol Gumbaz, Vijayapura',
-    category: 'heritage',
-    tagline: '17th-century Adil Shahi mausoleum famed for its Whispering Gallery dome',
-    description:
-      'Completed in the 17th century in Vijayapura (Bijapur), featuring one of the largest unsupported masonry domes in the world.',
-    district: 'Vijayapura',
-    region: 'North Karnataka',
-    state: 'Karnataka',
-    lat: 16.83,
-    lng: 75.7361,
-    bestTime: 'October – February',
-    howToReach: {
-      rail: 'Vijayapura Railway Station (~2 km)',
-      airport: 'Belagavi / Kalaburagi Airport'
-    },
-    entryAndTimings: 'Monument & ASI Museum ~9:00 AM / 10:00 AM – 5:00 PM (Museum closed Fridays; ASI ₹20 Indians)',
-    isHiddenGem: false,
-    image: '/images/places/gol-gumbaz/gol-gumbaz-1.webp',
-    imageCredit: 'BENKITESH PAWAR',
-    imageLicense: 'CC BY-SA 4.0',
-    images: [
-      {
-        src: '/images/places/gol-gumbaz/gol-gumbaz-1.webp',
-        alt: 'Gol Gumbaz mausoleum in Vijayapura, Karnataka',
-        credit: 'BENKITESH PAWAR',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gol_Gumbaz_Vijayapur_Karnataka.webp',
-        lastVerified: VERIFIED_DATE,
-        note: 'Resized to max 960px wide'
-      }
-    ],
-    sources: [
-      'https://asi.nic.in',
-      'https://en.wikipedia.org/wiki/Gol_Gumbaz',
-      'https://commons.wikimedia.org/wiki/File:Gol_Gumbaz_Vijayapur_Karnataka.webp'
-    ],
-    lastVerified: VERIFIED_DATE
+    lastVerified: '2026-12-29'
   }
 ];

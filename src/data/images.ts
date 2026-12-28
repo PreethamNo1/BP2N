@@ -7,8 +7,8 @@ export interface VerifiedMedia {
 }
 
 /**
- * Verified freely licensed photos from Wikimedia Commons with exact author & license.
- * Destinations without an entry here render the branded "Photo coming soon" placeholder.
+ * Verified freely licensed photos from Wikimedia Commons with exact author & license
+ * for coastal Karnataka (Udupi, Dakshina Kannada, and Uttara Kannada).
  */
 export const VERIFIED_COMMONS_IMAGES: Record<string, VerifiedMedia> = {
   malpe: {
@@ -52,12 +52,5 @@ export const VERIFIED_COMMONS_IMAGES: Record<string, VerifiedMedia> = {
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     commonsPage: 'https://commons.wikimedia.org/wiki/File:Floating_bridge,_Malpe_beach.jpg'
-  },
-  hampi: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Stone_chariot,_Hampi.jpg?width=800',
-    credit: 'Ankit Darsi',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    commonsPage: 'https://commons.wikimedia.org/wiki/File:Stone_chariot,_Hampi.jpg'
   }
 };

@@ -24,10 +24,11 @@ export default async function EventsPage() {
             Culture &amp; Festivals
           </p>
           <h1 className="mt-2 text-3xl font-semibold text-white sm:text-4xl">
-            Udupi Cultural Calendar
+            Coastal Karnataka Cultural Calendar
           </h1>
           <p className="mt-2 text-sm text-[#a1aab8]">
-            Seasonal traditions, folk theatre, and coastal celebrations across Tulunadu and the Udupi region.
+            Seasonal traditions, folk theatre, and coastal celebrations across Udupi, Dakshina Kannada, and Uttara
+            Kannada.
           </p>
         </div>
         <Link href="/listings?type=cultural" className="text-sm font-medium text-[#ffb627] hover:underline">

@@ -1,8 +1,9 @@
 export const SITE = {
   name: 'Kadalu',
-  tagline: "Discover Karnataka's coast and beyond.",
+  tagline: 'Discover coastal Karnataka.',
   description:
-    "Discover Karnataka's coast and beyond. Explore destinations, cultural events, and published stays & official tour information across Udupi and Karnataka.",
+    'Discover coastal Karnataka across Udupi, Dakshina Kannada, and Uttara Kannada. Explore coastal destinations, cultural events, and published stays and tours.',
+  districts: ['Udupi', 'Dakshina Kannada', 'Uttara Kannada'] as const,
   legacyStoragePrefix: 'udupi_explorer_',
   storagePrefix: 'kadalu_',
   migrationFlagKey: 'kadalu_storage_migrated_v1'

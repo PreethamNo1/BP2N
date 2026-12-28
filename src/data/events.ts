@@ -3,6 +3,9 @@ import { VERIFIED_COMMONS_IMAGES } from './images';
 
 const VERIFIED_DATE = '2026-12-25';
 
+/**
+ * Coastal Karnataka cultural events only (Udupi, Dakshina Kannada, Uttara Kannada).
+ */
 export const EVENTS: EventItem[] = [
   {
     id: 'udupi-paryaya',
@@ -40,7 +43,7 @@ export const EVENTS: EventItem[] = [
       'https://udupi.nic.in',
       'https://commons.wikimedia.org/wiki/File:Celebrations_of_Krishna_Janmashtami.jpg'
     ],
-    lastVerified: VERIFIED_DATE
+    lastVerified: '2026-12-28'
   },
   {
     id: 'yakshagana-season',
@@ -56,7 +59,11 @@ export const EVENTS: EventItem[] = [
     imageLicense: 'CC BY-SA 4.0',
     blurb:
       'Traditional coastal Karnataka dance-drama combining Badaguthittu and Tenkuthittu styles, ornate costumes, and live Maddale and Chande percussion.',
-    sources: ['https://karnatakatourism.org', 'https://udupi.nic.in', 'https://commons.wikimedia.org/wiki/File:Kamsa_in_Yakshagana.jpg'],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://udupi.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Kamsa_in_Yakshagana.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   },
   {
@@ -78,7 +85,7 @@ export const EVENTS: EventItem[] = [
       'https://commons.wikimedia.org/wiki/File:Kadri_Kambala.jpg',
       'https://commons.wikimedia.org/wiki/File:Kambala_The_big_splash.jpg'
     ],
-    lastVerified: VERIFIED_DATE
+    lastVerified: '2026-12-28'
   },
   {
     id: 'karavali-utsav',
@@ -94,58 +101,11 @@ export const EVENTS: EventItem[] = [
     imageLicense: 'CC BY-SA 4.0',
     blurb:
       'District cultural and beach festival showcasing coastal music, folk performances, local cuisine, and beachside programmes.',
-    sources: ['https://karnatakatourism.org', 'https://dk.nic.in', 'https://commons.wikimedia.org/wiki/File:Kadri_Park_in_Mangalore_-_3.jpg'],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'mysuru-dasara',
-    title: 'Mysuru Dasara (Nada Habba)',
-    recurrence: 'Annual · Ashwayuja month (Sep–Oct, 10 days)',
-    dateNote: 'Dates announced by the organisers (Govt. of Karnataka)',
-    place: 'Mysuru Palace & city grounds, Mysuru',
-    district: 'Mysuru',
-    region: 'South Karnataka',
-    state: 'Karnataka',
-    image: '/images/events/mysuru-dasara-1.jpg',
-    imageCredit: 'Kalyan Kumar',
-    imageLicense: 'CC BY-SA 2.0',
-    blurb:
-      'Karnataka’s official state festival celebrating heritage with palace illumination, cultural concerts, and the Vijayadashami Jamboo Savari procession.',
-    sources: ['https://karnatakatourism.org', 'https://commons.wikimedia.org/wiki/File:Mysore_Dasara_procession.jpg'],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'hampi-utsav',
-    title: 'Hampi Utsav (Vijaya Utsava)',
-    recurrence: 'Annual · State heritage festival',
-    dateNote: 'Dates announced by the organisers (Govt. of Karnataka)',
-    place: 'Hampi Monument Grounds, Vijayanagara',
-    district: 'Vijayanagara',
-    region: 'North Karnataka',
-    state: 'Karnataka',
-    image: VERIFIED_COMMONS_IMAGES.hampi.url,
-    imageCredit: VERIFIED_COMMONS_IMAGES.hampi.credit,
-    imageLicense: VERIFIED_COMMONS_IMAGES.hampi.license,
-    blurb:
-      'Cultural festival amidst the UNESCO World Heritage ruins of Hampi featuring the Janapada Kalavahini folk procession, music, and monument lighting.',
-    sources: ['https://karnatakatourism.org'],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'kadalekai-parishe',
-    title: 'Kadalekai Parishe (Groundnut Fair)',
-    recurrence: 'Annual · Last Monday of Karthika Masa (Nov–Dec)',
-    dateNote: 'Dates announced by the organisers',
-    place: 'Basavanagudi (Bull Temple Road), Bengaluru',
-    district: 'Bengaluru Urban',
-    region: 'South Karnataka',
-    state: 'Karnataka',
-    image: '/images/events/kadalekai-1.jpg',
-    imageCredit: 'KaustubhShrm',
-    imageLicense: 'CC BY-SA 4.0',
-    blurb:
-      'Historic annual harvest groundnut fair held near Dodda Basavanna Temple, bringing together Karnataka farmers and local crafts.',
-    sources: ['https://karnatakatourism.org', 'https://commons.wikimedia.org/wiki/File:Kadlekai_Parishe.jpg'],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://dk.nic.in',
+      'https://commons.wikimedia.org/wiki/File:Kadri_Park_in_Mangalore_-_3.jpg'
+    ],
     lastVerified: VERIFIED_DATE
   }
 ];

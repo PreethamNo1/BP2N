@@ -15,7 +15,7 @@ export default function Footer() {
               </p>
               <p className="mt-2 max-w-md text-sm leading-relaxed">
                 {SITE.tagline} Explore destinations, cultural events, and published stays &amp; official tour
-                information across Udupi and Karnataka.
+                information across Udupi, Dakshina Kannada, and Uttara Kannada.
               </p>
               <p className="mt-4 text-xs text-[#ffb627]/90">
                 Aligned with UN SDGs 8, 9, 11, 12 &amp; 17 — empowering local tourism livelihoods and sustainable
@@ -78,7 +78,7 @@ export default function Footer() {
 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center">
             <p>Team BP²N, SMVITM Bantakal — Smart Local Tourism Business Portal Prototype</p>
-            <p className="text-white/50">Udupi Region, Coastal Karnataka</p>
+            <p className="text-white/50">Udupi · Dakshina Kannada · Uttara Kannada</p>
           </div>
           </div>
         </Reveal>

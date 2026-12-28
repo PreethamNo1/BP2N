@@ -1,6 +1,6 @@
-# Kadalu — Discover Karnataka's coast and beyond.
+# Kadalu — Discover coastal Karnataka.
 
-A centralized web platform connecting travellers with verified travel agencies, homestays, tour guides, and cultural businesses across **Udupi and Karnataka**.  
+A centralized web platform connecting travellers with coastal Karnataka destinations, cultural events, and published stays & official tour information across **Udupi, Dakshina Kannada, and Uttara Kannada**.  
 Built by **Team BP²N (SMVITM, Bantakal)**.
 
 ---
@@ -15,11 +15,23 @@ Built by **Team BP²N (SMVITM, Bantakal)**.
 
 ---
 
+## Scope
+
+Kadalu currently lists **only coastal Karnataka** across three districts (**33 destinations**, including **15 hidden gems**):
+- **Udupi** (16 destinations, including 7 hidden gems)
+- **Dakshina Kannada** (9 destinations, including 4 hidden gems)
+- **Uttara Kannada** (8 destinations, including 4 hidden gems)
+
+Plus **5 coastal cultural events** and **3 directory listings** (2 KSTDC official public info entries with the Dharmasthala–Kukke Subramanya package, and 1 pending homestay listing).
+
+---
+
 ## Supabase Setup
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. In the Supabase **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql) to create all tables (`profiles`, `destinations`, `businesses`, `packages`, `events`, `enquiries`, `reviews`), triggers, and Row Level Security (RLS) policies.
-3. Run [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor to populate the verified Karnataka destinations, KSTDC public listings/packages, and recurring events (all provenance is documented in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)).
+3. Run [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor to populate the verified coastal Karnataka destinations, KSTDC public listings/packages, and recurring events (all provenance is documented in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)).
+   - If upgrading an existing database from the earlier all-Karnataka seed, run [`supabase/coastal.sql`](supabase/coastal.sql) (Part 1 `SELECT` check first, then Part 2).
 4. Copy `.env.example` to `.env.local` and fill in your project credentials:
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
@@ -30,10 +42,10 @@ Built by **Team BP²N (SMVITM, Bantakal)**.
 
 ## Replacing Placeholder Images
 
-Verified freely licensed Wikimedia Commons photos are referenced in [`src/data/images.ts`](src/data/images.ts) and [`supabase/seed.sql`](supabase/seed.sql).  
+Verified freely licensed Wikimedia Commons photos are referenced in [`src/data/images.ts`](src/data/images.ts), `public/images/`, and [`supabase/seed.sql`](supabase/seed.sql).  
 To add your own local photos:
 1. Place images inside `public/images/`.
-2. Update the corresponding `image` column in Supabase (or `supabase/seed.sql`).
+2. Update the corresponding `image` / `images` columns in Supabase (or `supabase/seed.sql`).
 
 ---
 

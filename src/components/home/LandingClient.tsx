@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { Business, Destination } from '@/types';
+import { SITE } from '@/config/site';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import FolderFloat, { type FolderFloatTrigger } from '@/components/reactbits/FolderFloat';
 import CircularCarousel, { type CircularCarouselItem } from '@/components/reactbits/CircularCarousel';
@@ -89,16 +90,31 @@ const OFFICIAL_RESOURCES: LogoItem[] = [
     )
   },
   {
-    title: 'Karnataka Archaeology & Museums',
-    ariaLabel: 'Department of Archaeology, Museums and Heritage, Government of Karnataka',
-    href: 'https://archaeology.karnataka.gov.in',
+    title: 'Dakshina Kannada Portal',
+    ariaLabel: 'Dakshina Kannada District Official Portal',
+    href: 'https://dk.nic.in',
     node: (
       <span className="glass-surface inline-flex items-center rounded-xl px-4 py-2 text-sm font-medium tracking-tight text-white/90 transition-colors hover:border-[#ffb627]/45 hover:text-white">
-        Karnataka Archaeology &amp; Museums
+        Dakshina Kannada Portal
       </span>
     )
   }
 ];
+
+const DISTRICT_META: Record<(typeof SITE.districts)[number], { subtitle: string; highlight: string }> = {
+  Udupi: {
+    subtitle: 'Beaches, temples, islands & Western Ghats foothills',
+    highlight: 'Malpe · St. Mary’s · Kaup · Maravanthe'
+  },
+  'Dakshina Kannada': {
+    subtitle: 'Port city coastline, historic watchtower & river parks',
+    highlight: 'Panambur · Tannirbhavi · Sultan Battery · Ullal'
+  },
+  'Uttara Kannada': {
+    subtitle: 'Northern Karavali coves, cliffside shrines & karst rocks',
+    highlight: 'Murdeshwar · Gokarna · Yana · Karwar'
+  }
+};
 
 // Ready for future onboarded local businesses to replace or complement OFFICIAL_RESOURCES:
 // export const PARTNERS: LogoItem[] = [];
@@ -133,8 +149,28 @@ export default function LandingClient({ destinations, businesses }: LandingClien
     [destinations]
   );
 
-  const hiddenGems = useMemo(
-    () => destinations.filter(d => d.isHiddenGem).slice(0, 4),
+  const districtStats = useMemo(
+    () =>
+      SITE.districts.map(district => {
+        const places = destinations.filter(d => d.district === district);
+        const cover = places.find(p => p.image)?.image ?? null;
+        return {
+          district,
+          count: places.length,
+          hiddenGemCount: places.filter(p => p.isHiddenGem).length,
+          cover,
+          ...DISTRICT_META[district]
+        };
+      }),
+    [destinations]
+  );
+
+  const hiddenGemsByDistrict = useMemo(
+    () =>
+      SITE.districts.map(district => ({
+        district,
+        gems: destinations.filter(d => d.isHiddenGem && d.district === district)
+      })),
     [destinations]
   );
 
@@ -189,18 +225,18 @@ export default function LandingClient({ destinations, businesses }: LandingClien
           </div>
           <Reveal delay={0} y={16}>
             <span className="glass-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-[#ffb627]">
-              Udupi &amp; Coastal Karnataka · Smart Local Tourism Portal
+              Udupi · Dakshina Kannada · Uttara Kannada
             </span>
           </Reveal>
           <Reveal delay={90} y={20}>
             <h1 className="mt-6 text-[2rem] font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-              Discover coastal Karnataka, the local way.
+              Discover coastal Karnataka.
             </h1>
           </Reveal>
           <Reveal delay={170} y={20}>
             <p className="mx-auto mt-4 max-w-2xl text-base text-[#cbd5e1] sm:text-lg">
-              Explore coastal Karnataka destinations, cultural events, and published stays &amp; tours in one simple
-              portal. Local providers can register to list their services.
+              Explore coastal Karnataka destinations, cultural events, and published stays &amp; official tour info
+              across Udupi, Dakshina Kannada, and Uttara Kannada.
             </p>
           </Reveal>
 
@@ -369,56 +405,132 @@ export default function LandingClient({ destinations, businesses }: LandingClien
       </section>
       </Reveal>
 
-      {/* 4. HIDDEN GEMS STRIP */}
+      {/* 4. COASTAL DISTRICTS */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb627]">Three Districts</p>
+              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Explore by Coastal District</h2>
+            </div>
+            <Link href="/explore" className="text-sm font-medium text-[#a1aab8] hover:text-white">
+              View all {destinations.length} destinations →
+            </Link>
+          </div>
+        </Reveal>
+
+        <RevealGroup stagger={80} className="mt-6 grid gap-6 md:grid-cols-3">
+          {districtStats.map(item => (
+            <Link
+              key={item.district}
+              href={`/explore?district=${encodeURIComponent(item.district)}`}
+              className="glass-surface group flex flex-1 flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#ffb627]/45"
+            >
+              <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
+                <SafeImage
+                  src={item.cover}
+                  alt={`${item.district} coast`}
+                  placeholderLabel={item.district}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/85 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
+                  {item.count} {item.count === 1 ? 'place' : 'places'}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-xl font-semibold text-white transition-colors group-hover:text-[#ffb627]">
+                  {item.district}
+                </h3>
+                <p className="mt-1 text-sm text-[#cbd5e1]">{item.subtitle}</p>
+                <p className="mt-3 text-xs text-white/60">{item.highlight}</p>
+                <span className="mt-auto pt-4 text-xs font-medium text-[#ffb627]">
+                  Browse {item.district} →
+                </span>
+              </div>
+            </Link>
+          ))}
+        </RevealGroup>
+      </section>
+
+      {/* 5. HIDDEN GEMS GROUPED BY DISTRICT */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2f6bff]">Off The Beaten Path</p>
-              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Hidden Gems Around Udupi</h2>
+              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
+                Hidden Gems by Coastal District
+              </h2>
             </div>
-            <Link href="/explore" className="text-sm font-medium text-[#a1aab8] hover:text-white">
+            <Link href="/explore?category=hidden-gem" className="text-sm font-medium text-[#a1aab8] hover:text-white">
               Explore all →
             </Link>
           </div>
         </Reveal>
 
-        <RevealGroup stagger={75} className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {hiddenGems.map(gem => (
-            <Link
-              key={gem.id}
-              href={`/destination/${gem.id}`}
-              className="glass-surface group flex-1 overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffb627]/40"
-            >
-              <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
-                <SafeImage
-                  src={gem.image}
-                  alt={gem.name}
-                  placeholderLabel={`${gem.district} · ${gem.region}`}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  onBroken={() =>
-                    setBrokenImages(prev => (prev[gem.id] ? prev : { ...prev, [gem.id]: true }))
-                  }
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
-                  Hidden Gem
-                </span>
-              </div>
-              <div className="p-4">
-                <h3 className="text-lg font-semibold text-white group-hover:text-[#ffb627] transition-colors">
-                  {gem.name}
+        <div className="mt-8 space-y-10">
+          {hiddenGemsByDistrict.map(group => (
+            <div key={group.district}>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold text-white">
+                  {group.district}{' '}
+                  <span className="text-xs font-normal text-[#a1aab8]">({group.gems.length})</span>
                 </h3>
-                <p className="mt-1 line-clamp-2 text-xs text-[#a1aab8]">{gem.tagline}</p>
-                <p className="mt-3 text-[11px] font-medium text-white/60">Best time: {gem.bestTime}</p>
-                {gem.image && !brokenImages[gem.id] && gem.imageCredit && (
-                  <p className="mt-1 truncate text-[10px] text-white/45">
-                    Photo: {gem.imageCredit} ({gem.imageLicense ?? 'CC BY-SA'})
-                  </p>
+                {group.gems.length > 0 && (
+                  <Link
+                    href={`/explore?district=${encodeURIComponent(group.district)}&category=hidden-gem`}
+                    className="text-xs font-medium text-[#ffb627] hover:underline"
+                  >
+                    Filter {group.district} →
+                  </Link>
                 )}
               </div>
-            </Link>
+
+              {group.gems.length === 0 ? (
+                <div className="glass-surface mt-4 rounded-2xl p-6 text-sm text-[#a1aab8]">
+                  Hidden gems for {group.district} are currently being researched and verified before publishing.
+                </div>
+              ) : (
+                <RevealGroup stagger={75} className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {group.gems.map(gem => (
+                    <Link
+                      key={gem.id}
+                      href={`/destination/${gem.id}`}
+                      className="glass-surface group flex-1 overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffb627]/40"
+                    >
+                      <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
+                        <SafeImage
+                          src={gem.image}
+                          alt={gem.name}
+                          placeholderLabel={`${gem.district} · ${gem.region}`}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          onBroken={() =>
+                            setBrokenImages(prev => (prev[gem.id] ? prev : { ...prev, [gem.id]: true }))
+                          }
+                        />
+                        <span className="absolute left-3 top-3 rounded-full bg-[#07090d]/80 px-2.5 py-1 text-[11px] font-medium text-[#ffb627] backdrop-blur-sm">
+                          Hidden Gem
+                        </span>
+                      </div>
+                      <div className="p-4">
+                        <h4 className="text-lg font-semibold text-white transition-colors group-hover:text-[#ffb627]">
+                          {gem.name}
+                        </h4>
+                        <p className="mt-1 line-clamp-2 text-xs text-[#a1aab8]">{gem.tagline}</p>
+                        <p className="mt-3 text-[11px] font-medium text-white/60">Best time: {gem.bestTime}</p>
+                        {gem.image && !brokenImages[gem.id] && gem.imageCredit && (
+                          <p className="mt-1 truncate text-[10px] text-white/45">
+                            Photo: {gem.imageCredit} ({gem.imageLicense ?? 'CC BY-SA'})
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                  ))}
+                </RevealGroup>
+              )}
+            </div>
           ))}
-        </RevealGroup>
+        </div>
       </section>
 
       {/* 6. TOP RATED BUSINESSES */}
@@ -530,7 +642,7 @@ export default function LandingClient({ destinations, businesses }: LandingClien
                 {
                   step: '01',
                   title: 'Discover',
-                  desc: 'Explore beaches, temples, ghats, hidden gems, and seasonal Udupi festivals.'
+                  desc: 'Explore beaches, temples, heritage sites, hidden gems, and festivals across coastal Karnataka.'
                 },
                 {
                   step: '02',

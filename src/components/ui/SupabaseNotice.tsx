@@ -13,7 +13,7 @@ export default function SupabaseNotice({ error }: { error: string }) {
           <p className="font-semibold text-white">Setup steps:</p>
           <ol className="mt-2 list-inside list-decimal space-y-1">
             <li>Create a free Supabase project and run <code className="text-white">supabase/schema.sql</code> in SQL Editor.</li>
-            <li>Run <code className="text-white">supabase/seed.sql</code> to load the verified Karnataka destinations, KSTDC listings, and events.</li>
+            <li>Run <code className="text-white">supabase/seed.sql</code> to load the verified coastal Karnataka destinations, listings, and events.</li>
             <li>Copy <code className="text-white">.env.example</code> to <code className="text-white">.env.local</code> and add your project URL &amp; anon key.</li>
           </ol>
         </div>

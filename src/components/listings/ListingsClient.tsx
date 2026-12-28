@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { Business, BusinessType, TravelPackage } from '@/types';
+import { SITE } from '@/config/site';
 import PeekRating from '@/components/reactbits/PeekRating';
 import SpecularButton from '@/components/reactbits/SpecularButton';
 import Reveal from '@/components/ui/Reveal';
@@ -28,6 +29,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
   const searchParams = useSearchParams();
 
   const [typeFilter, setTypeFilter] = useState<BusinessType | 'all'>('all');
+  const [districtFilter, setDistrictFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [maxPrice, setMaxPrice] = useState<number>(6000);
   const [minRating, setMinRating] = useState<number>(0);
@@ -37,12 +39,16 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
 
   useEffect(() => {
     const t = searchParams.get('type') as BusinessType | null;
+    const d = searchParams.get('district');
     const q = searchParams.get('q');
     const mp = searchParams.get('maxPrice');
     if (t && ['agency', 'homestay', 'guide', 'cultural'].includes(t)) {
       setTypeFilter(t);
     } else if (searchParams.get('type') === 'all') {
       setTypeFilter('all');
+    }
+    if (d && (SITE.districts as readonly string[]).includes(d)) {
+      setDistrictFilter(d);
     }
     if (q !== null) setSearch(q);
     if (mp && !Number.isNaN(Number(mp))) setMaxPrice(Number(mp));
@@ -61,6 +67,9 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
     let list = [...businesses];
     if (typeFilter !== 'all') {
       list = list.filter(b => b.type === typeFilter);
+    }
+    if (districtFilter !== 'all') {
+      list = list.filter(b => b.district === districtFilter);
     }
     if (search.trim()) {
       const q = search.trim().toLowerCase();
@@ -84,7 +93,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
       list.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
     }
     return list;
-  }, [businesses, typeFilter, search, maxPrice, minRating, sort]);
+  }, [businesses, typeFilter, districtFilter, search, maxPrice, minRating, sort]);
 
   const toggleCompare = (id: string) => {
     setCompareIds(prev => {
@@ -101,6 +110,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
 
   const resetFilters = () => {
     setTypeFilter('all');
+    setDistrictFilter('all');
     setSearch('');
     setMaxPrice(6000);
     setMinRating(0);
@@ -134,7 +144,7 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
 
       {/* Filter Bar */}
       <Reveal delay={60}>
-        <div className="glass-surface mt-8 grid gap-4 rounded-2xl p-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="glass-surface mt-8 grid gap-4 rounded-2xl p-5 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <label htmlFor="filter-type" className="block text-xs font-medium text-[#a1aab8]">
             Service type
@@ -148,6 +158,25 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
             {TYPE_OPTIONS.map(opt => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="filter-district" className="block text-xs font-medium text-[#a1aab8]">
+            District
+          </label>
+          <select
+            id="filter-district"
+            value={districtFilter}
+            onChange={e => setDistrictFilter(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#07090d] px-3 py-2 text-sm text-white focus:border-[#ffb627] focus:outline-none"
+          >
+            <option value="all">All districts</option>
+            {SITE.districts.map(dist => (
+              <option key={dist} value={dist}>
+                {dist}
               </option>
             ))}
           </select>
@@ -220,14 +249,14 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
       {/* Results Count + Onboarding Banner */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-[#a1aab8]">
-          Showing <span className="font-semibold text-white">{filtered.length}</span> of {businesses.length} verified
-          public listings
+          Showing <span className="font-semibold text-white">{filtered.length}</span> of {businesses.length} coastal
+          Karnataka listings
         </p>
         <Link
           href="/register"
           className="text-xs font-medium text-[#ffb627] hover:underline"
         >
-          Local Udupi provider? Be the first to list your business →
+          Coastal Karnataka provider? Register your business →
         </Link>
       </div>
 
@@ -237,7 +266,9 @@ export default function ListingsClient({ businesses, packages }: ListingsClientP
           <p className="text-lg font-medium text-white">
             {typeFilter === 'guide'
               ? 'No local guides are listed yet.'
-              : 'No published listings match these filters yet.'}
+              : districtFilter !== 'all'
+                ? `No listings match these filters in ${districtFilter} yet.`
+                : 'No coastal Karnataka listings match these filters yet.'}
           </p>
           <p className="mt-1 text-sm text-[#a1aab8]">
             {typeFilter === 'guide'

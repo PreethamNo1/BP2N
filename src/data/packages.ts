@@ -3,7 +3,7 @@ import { TravelPackage } from '@/types';
 const VERIFIED_DATE = '2026-12-25';
 
 /**
- * Only verified packages published on KSTDC's official portal (kstdc.co).
+ * Coastal Karnataka packages verified on KSTDC's official portal (kstdc.co).
  */
 export const PACKAGES: TravelPackage[] = [
   {
@@ -15,18 +15,6 @@ export const PACKAGES: TravelPackage[] = [
     priceNote: 'Published Budget Triple Occupancy starting tariff; higher tiers available on kstdc.co',
     includes: ['AC Deluxe Coach Transport', '1 Night Accommodation', 'Special Darshan Tickets', 'Breakfast'],
     destinations: [],
-    sources: ['https://kstdc.co'],
-    lastVerified: VERIFIED_DATE
-  },
-  {
-    id: 'kstdc-mysuru-hampi',
-    businessId: 'kstdc-tour-operations',
-    title: 'Mysuru – Mantralaya – Tungabhadra Dam – Hampi (KSTDC)',
-    days: 4,
-    price: 5365,
-    priceNote: 'Published Triple Occupancy starting tariff inclusive of GST on kstdc.co',
-    includes: ['Coach Transportation', 'Accommodation', 'Guided Circuit Stops (entries excluded)'],
-    destinations: ['mysuru-palace', 'hampi-monuments'],
     sources: ['https://kstdc.co'],
     lastVerified: VERIFIED_DATE
   }
