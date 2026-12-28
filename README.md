@@ -17,10 +17,10 @@ Built by **Team BP²N (SMVITM, Bantakal)**.
 
 ## Scope
 
-Kadalu currently lists **only coastal Karnataka** across three districts (**33 destinations**, including **15 hidden gems**):
-- **Udupi** (16 destinations, including 7 hidden gems)
-- **Dakshina Kannada** (9 destinations, including 4 hidden gems)
-- **Uttara Kannada** (8 destinations, including 4 hidden gems)
+Kadalu currently lists **only coastal Karnataka** across three districts (**56 destinations**, including **15 hidden gems**):
+- **Udupi** (24 destinations, including 7 hidden gems)
+- **Dakshina Kannada** (15 destinations, including 4 hidden gems)
+- **Uttara Kannada** (17 destinations, including 4 hidden gems)
 
 Plus **5 coastal cultural events** and **3 directory listings** (2 KSTDC official public info entries with the Dharmasthala–Kukke Subramanya package, and 1 pending homestay listing).
 

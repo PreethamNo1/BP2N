@@ -52,6 +52,32 @@ All records in `src/data/` cover **coastal Karnataka only** (`Udupi`, `Dakshina 
     - `apsarakonda`: `File:Apsarakonda_falls,Honavar.jpg` & `File:Apsarkonda_Beach.jpg` (Akasmita, CC BY-SA 4.0)
     - `mirjan-fort`: `File:Mirjan_Fort,_Uttara_Kannada,_Karnataka.JPG` (Sydzo, CC BY-SA 3.0), `File:Mirjan_Fort_-01.JPG` (VikasHegde, CC BY-SA 4.0), `File:Mirjan_Fort_(2).jpg` (Wins10, CC BY-SA 4.0)
     - `sasihithlu-beach` & `sowthadka-temple`: kept on placeholder (`images: []`) until exact verified photos are approved.
+  - **Batch 1 — Udupi Expansion (2026-12-29, max 1600px wide; Koosalli Falls & Arbi Falls held):**
+    - `anegudde-temple`: `File:Anegudde.jpg` (Raghavendra Nayak Muddur, CC BY 3.0), `File:Anegudde_Sri_Vinayaka_Temple_22_08_26_260000.jpeg` (Yakshitha, CC BY-SA 4.0)
+    - `karkala-gomateshwara`: `File:Gomateswara_Bahubali_Karkala_Karnataka_03.jpg` (Subhashish Panigrahi, CC BY-SA 3.0)
+    - `chaturmukha-basadi-karkala`: `File:Chaturmukha_Basadi,_Karkala.jpg` (Kuldeep S., CC BY-SA 4.0), `File:Chaturmukha_Basadi.jpg` (Anoopratnaker, CC BY-SA 3.0)
+    - `varanga-kere-basadi`: `File:Kere_Basadi_-_Varanga.jpg` (Chetankumar K R, CC BY-SA 4.0)
+    - `kodi-beach-kundapura`: `File:Kodi_beach_kundapura.jpg` (Akshay S A, CC BY-SA 4.0), `File:Kodi_beach.jpg` (Raghavendra Nayak Muddur, CC BY 3.0)
+    - `trasi-beach`: `File:Trasi_beach_1.jpg` (Raksha.1234, CC BY-SA 4.0)
+    - `mattu-beach`: `File:Mattu_Beach,_Udupi,_Karnataka,_India,_(2017).jpg` (Ashwin Bhat Kemthuru, CC BY-SA 4.0), `File:Mattu_beach_1.jpg` (Rakshitha b kulal, CC0)
+    - `hasta-shilpa-heritage-village`: `File:Hasta_Shilpa_Heritage_Village,Manipal.jpg` (Kavya.S.M, CC BY-SA 4.0) — fees/timings rechecked at https://www.heritagevillagemanipal.org/ on 2026-12-29.
+  - **Batch 2 — Dakshina Kannada & Uttara Kannada Expansion (2026-12-29, max 1600px wide):**
+    - `dharmasthala-temple`: `File:Dharmasthala_temple,_karnataka.jpg` (Venkatakrishna.K, CC BY-SA 4.0), `File:Dharmasthala_1.jpg` (Naveenbm, CC BY-SA 3.0)
+    - `kukke-subramanya-temple`: `File:Kukke_subramanya_temple.jpg` (Lnvsagar, CC BY-SA 4.0), `File:Kukke_Shree_Subrahmanya_Temple_(4).jpg` (Vinayaraj, CC BY-SA 4.0)
+    - `kadri-manjunatha-temple`: `File:Kadri_Manjunatha_temple_Mangalore.jpg` (Ssriram mt, CC BY-SA 4.0), `File:Kadri_temple.JPG` (Vaikoovery, CC BY 3.0)
+    - `saavira-kambada-basadi`: `File:Saavira_Kambada_Basadi,_1000_pillar_temple_Moodabidri,_Mudbidri_2025_(151).jpg` (Vinayaraj, CC BY-SA 4.0), `File:Saavira_Kambada_Basadi_decorated_pillars.jpg` (Arya Joshi, CC BY-SA 4.0)
+    - `pilikula-nisargadhama`: `File:Pilikula_Nisargadhama.jpg` (Firozrahiman, Public Domain), `File:Near_the_entrance_of_the_Pilikula_Biological_Park_in_Mangalore.jpg` (Aviator423, CC BY-SA 4.0)
+    - `st-aloysius-chapel`: `File:St.Aloysius_Chapel,Mangalore.jpg` (Vinay bhat, CC BY-SA 4.0), `File:St._Aloysius_Church_Mangalore.jpg` (Haydn Blackey, CC BY-SA 2.0)
+    - `dandeli-kali-river`: `File:Kali_river_dandeli,_india.jpg` (PiolAtif, CC BY-SA 4.0), `File:Dandeli_river_rafting.jpg` (sarangib, CC0 1.0 — verified Ganeshgudi to Maulangi near Dandeli)
+    - `sirsi-marikamba-temple`: `File:Marikamba_TempleinSirsi.jpg` (Rajen.bhat, CC BY-SA 4.0), `File:Sri_Marikamba_Temple_SIRSI.jpg` (Amey777, CC BY-SA 3.0) — biennial Jatre confirmed Feb 24–Mar 4, 2026
+    - `sahasralinga-sirsi`: `File:Countless_-_Linga.jpg` (Unique.creator, CC BY-SA 3.0), `File:Sahasralinga_-_Rupesh_Sarkar_-_1.jpg` (Rupeshsarkar, CC BY-SA 4.0)
+    - `unchalli-falls`: `File:Unchallifalls.jpg` (Balaji Narayanan, CC BY-SA 2.0), `File:Unchalli.jpg` (Sachin Bv, CC BY-SA 4.0) — 116 m (381 ft) height confirmed on Wikipedia & karnatakatourism.org
+  - **Batch 3 — Final Uttara Kannada Expansion (2026-12-29, max 1600px wide):**
+    - `magod-falls`: `File:Magod_Falls.jpg` (Tiruka.yatrika, CC BY-SA 3.0), `File:Magod_Falls_Karnataka.JPG` (Prad.gk, CC BY-SA 3.0), `File:Kuli_magod_falls.jpg` (Mr Sangamesh pallakki, CC BY-SA 4.0)
+    - `devbagh-beach`: `File:Devbagh.jpg` (Agnel3, CC BY-SA 3.0) — coordinates confirmed on OpenStreetMap node `2587877141` (`14.85605, 74.11225`)
+    - `netrani-island`: `File:NETRANI_ISLAND(Arabian_sea).jpg` (Subhas nayak, CC BY-SA 4.0), `File:Netrani_Island,_India.jpg` (Chetansv, Public Domain)
+    - `banavasi-madhukeshwara`: `File:Madhukeshwara_Temple,_Banavasi.jpg` (JR.ramya / Ramya R Joshi, CC BY-SA 4.0), `File:Banavasi_Madhukeshwara_temple.JPG` (Shashidhara halady, CC BY-SA 3.0)
+    - `idagunji-temple`: `File:Idagunji_Ganesh_Temple's_Entrance_-_panoramio.jpg` (Deepak Patil, CC BY-SA 3.0) — coords cross-checked across Wikipedia (`14.23025, 74.49441`), `idagunji.org` Plus Code (`6FJV+4P7`), and Commons metadata (`14°13'49.77"N, 74°29'39.5"E`)
 
 ## Local Business Listings (Pending / Official Public Info)
 - **Diana Homes (Brahmagiri, Udupi):** Address verified on 2026-12-25 via https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html (`verified: false`, `priceFrom: null`, `phone: null`, `images: []` pending owner confirmation and `/admin` approval).

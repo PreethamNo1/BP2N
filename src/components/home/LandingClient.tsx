@@ -153,7 +153,9 @@ export default function LandingClient({ destinations, businesses }: LandingClien
     () =>
       SITE.districts.map(district => {
         const places = destinations.filter(d => d.district === district);
-        const cover = places.find(p => p.image)?.image ?? null;
+        const preferredId = district === 'Udupi' ? 'malpe-beach' : null;
+        const preferred = preferredId ? places.find(p => p.id === preferredId && p.image) : null;
+        const cover = preferred?.image ?? places.find(p => p.image)?.image ?? null;
         return {
           district,
           count: places.length,

@@ -16,6 +16,7 @@ export interface DestinationImage {
 export interface Destination {
   id: string;
   name: string;
+  kannadaName?: string | null;
   category: DestinationCategory;
   tagline: string;
   description: string;
@@ -25,11 +26,17 @@ export interface Destination {
   lat: number;
   lng: number;
   bestTime: string;
+  distanceFromCentre?: string | null;
   howToReach: {
+    bus?: string | null;
     rail: string;
     airport: string;
   };
   entryAndTimings: string | null;
+  timings?: string | null;
+  entryFee?: string | null;
+  safetyNotes?: string | null;
+  nearbyPlaces?: string[];
   isHiddenGem: boolean;
   image: string | null;
   imageCredit: string | null;

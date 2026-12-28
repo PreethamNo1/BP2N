@@ -1436,5 +1436,1317 @@ export const DESTINATIONS: Destination[] = [
       'https://commons.wikimedia.org/wiki/File:Mirjan_Fort_(2).jpg'
     ],
     lastVerified: '2026-12-29'
+  },
+
+  // --- BATCH 1: UDUPI EXPANSION (8 approved; Koosalli & Arbi held) ---
+  {
+    id: 'anegudde-temple',
+    name: 'Anegudde Sri Vinayaka Temple (Kumbashi)',
+    kannadaName: 'ಆನೆಗುಡ್ಡೆ ವಿನಾಯಕ ದೇವಸ್ಥಾನ (ಕುಂಭಾಸಿ)',
+    category: 'temple',
+    tagline: 'Hilltop Ganesha shrine in Kumbashi, one of Karnataka’s Parasurama Kshetras',
+    description:
+      'Located along NH-66 near Kundapura in Udupi district, Anegudde Sri Vinayaka Temple is a revered Ganesha pilgrimage site known for its hillock setting, daily Anna Prasada, and festival gatherings.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.5694,
+    lng: 74.7046,
+    bestTime: 'Year-round (festivals in Nov–Dec)',
+    distanceFromCentre: '~31 km north of Udupi town',
+    howToReach: {
+      bus: 'KSRTC & private express buses on NH-66 (Kumbhashi stop, ~1 km from temple)',
+      rail: 'Kundapura Railway Station (~8 km)',
+      airport: 'Check locally'
+    },
+    entryAndTimings: '6:00 AM – 8:30 PM; free darshan (seva fees: check locally)',
+    timings: '6:00 AM – 8:30 PM (daily poojas; Maha Pooja ~1:00 PM)',
+    entryFee: 'Free darshan; seva/pooja charges check locally',
+    safetyNotes: 'Can be crowded on Sankashti Chaturthi and major festival days.',
+    nearbyPlaces: ['maravanthe-beach', 'kodi-beach-kundapura', 'trasi-beach'],
+    isHiddenGem: false,
+    image: '/images/places/anegudde-temple/anegudde-1.jpg',
+    imageCredit: 'Raghavendra Nayak Muddur',
+    imageLicense: 'CC BY 3.0',
+    images: [
+      {
+        src: '/images/places/anegudde-temple/anegudde-1.jpg',
+        alt: 'Anegudde Sri Vinayaka Temple in Kumbashi, Udupi',
+        credit: 'Raghavendra Nayak Muddur',
+        license: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Anegudde.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/anegudde-temple/anegudde-2.jpg',
+        alt: 'Anegudde Sri Vinayaka Temple complex view, Kumbashi',
+        credit: 'Yakshitha',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Anegudde_Sri_Vinayaka_Temple_22_08_26_260000.jpeg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://anegudde.in',
+      'https://karnatakatourism.org',
+      'https://commons.wikimedia.org/wiki/File:Anegudde.jpg',
+      'https://commons.wikimedia.org/wiki/File:Anegudde_Sri_Vinayaka_Temple_22_08_26_260000.jpeg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'karkala-gomateshwara',
+    name: 'Karkala Gomateshwara (Bahubali)',
+    kannadaName: 'ಕಾರ್ಕಳದ ಗೊಮ್ಮಟೇಶ್ವರ',
+    category: 'heritage',
+    tagline: '42-foot monolithic 15th-century granite statue of Bahubali atop a rocky hill',
+    description:
+      'Consecrated in 1432 CE on a single granite hillock in Karkala, this iconic Jain monolith stands overlooking the town and nearby Chaturmukha Basadi.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.2038,
+    lng: 75.0056,
+    bestTime: 'October – March',
+    distanceFromCentre: '~37–40 km southeast of Udupi town',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally (typically ~6:30 AM – 6:30 PM; free entry)',
+    timings: 'Check locally (typically ~6:30 AM – 6:30 PM)',
+    entryFee: 'Free (hilltop parking fees: check locally)',
+    safetyNotes: 'Exposed stone steps get very hot midday and slippery during rain; visit early morning or late afternoon.',
+    nearbyPlaces: ['chaturmukha-basadi-karkala', 'varanga-kere-basadi'],
+    isHiddenGem: false,
+    image: '/images/places/karkala-gomateshwara/karkala-1.jpg',
+    imageCredit: 'Subhashish Panigrahi',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/karkala-gomateshwara/karkala-1.jpg',
+        alt: 'Monolithic Gomateshwara Bahubali statue in Karkala, Udupi',
+        credit: 'Subhashish Panigrahi',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gomateswara_Bahubali_Karkala_Karnataka_03.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Karkala',
+      'https://commons.wikimedia.org/wiki/File:Gomateswara_Bahubali_Karkala_Karnataka_03.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'chaturmukha-basadi-karkala',
+    name: 'Chaturmukha Basadi, Karkala',
+    kannadaName: 'ಚತುರ್ಮುಖ ಬಸದಿ, ಕಾರ್ಕಳ',
+    category: 'heritage',
+    tagline: 'Symmetrical four-faced 16th-century granite Jain temple facing four directions',
+    description:
+      'Built in 1586 CE on a small rocky hill near the Karkala Gomateshwara statue, Chaturmukha Basadi features four identical pillared entrances housing Tirthankara shrines.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.2087,
+    lng: 75.0049,
+    bestTime: 'October – March',
+    distanceFromCentre: '~37 km southeast of Udupi (~1 km from Gomateshwara)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally (free entry)',
+    timings: 'Check locally (reported ~8:00 AM – 6:00 PM)',
+    entryFee: 'Free',
+    safetyNotes: 'Barefoot climb across granite hillock — avoid harsh midday sun.',
+    nearbyPlaces: ['karkala-gomateshwara', 'varanga-kere-basadi'],
+    isHiddenGem: false,
+    image: '/images/places/chaturmukha-basadi-karkala/chaturmukha-1.jpg',
+    imageCredit: 'Kuldeep S.',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/chaturmukha-basadi-karkala/chaturmukha-1.jpg',
+        alt: 'Chaturmukha Basadi granite Jain temple in Karkala',
+        credit: 'Kuldeep S.',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chaturmukha_Basadi,_Karkala.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/chaturmukha-basadi-karkala/chaturmukha-2.jpg',
+        alt: 'Entrance facade of Chaturmukha Basadi, Karkala',
+        credit: 'Anoopratnaker',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chaturmukha_Basadi.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Chaturmukha_Basadi,_Karkala',
+      'https://commons.wikimedia.org/wiki/File:Chaturmukha_Basadi,_Karkala.jpg',
+      'https://commons.wikimedia.org/wiki/File:Chaturmukha_Basadi.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'varanga-kere-basadi',
+    name: 'Varanga Lake Basadi (Kere Basadi)',
+    kannadaName: 'ವರಂಗ ಕೆರೆ ಬಸದಿ',
+    category: 'heritage',
+    tagline: 'Serene 12th-century Jain temple set on an island in the middle of a lake',
+    description:
+      'Located in Varanga village near Hebri and Karkala, the Chaturmukha Kere Basadi sits surrounded by a tranquil water body and is reached via a short traditional boat crossing.',
+    district: 'Udupi',
+    region: 'Western Ghats / Coast',
+    state: 'Karnataka',
+    lat: 13.3963,
+    lng: 75.0084,
+    bestTime: 'October – March',
+    distanceFromCentre: '~38 km inland from Udupi (~25 km north of Karkala)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally (boats reported ~8:30 AM – 5:00 PM with afternoon break)',
+    timings: 'Check locally (reported ~8:30 AM – 5:00 PM; lunch break ~1:00–2:00 PM)',
+    entryFee: 'Temple free; boat ticket check locally',
+    safetyNotes: 'Requires a short lake boat ride — follow local boat safety rules and timings.',
+    nearbyPlaces: ['karkala-gomateshwara', 'chaturmukha-basadi-karkala', 'kudlu-theertha-falls'],
+    isHiddenGem: false,
+    image: '/images/places/varanga-kere-basadi/varanga-1.jpg',
+    imageCredit: 'Chetankumar K R',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/varanga-kere-basadi/varanga-1.jpg',
+        alt: 'Kere Basadi island Jain temple surrounded by lake water in Varanga, Udupi',
+        credit: 'Chetankumar K R',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kere_Basadi_-_Varanga.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://udupi.nic.in',
+      'https://en.wikipedia.org/wiki/Varanga',
+      'https://commons.wikimedia.org/wiki/File:Kere_Basadi_-_Varanga.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'kodi-beach-kundapura',
+    name: 'Kodi Beach, Kundapura',
+    kannadaName: 'ಕೋಡಿ ಬೀಚ್',
+    category: 'beach',
+    tagline: 'Quiet northern Udupi peninsula beach near Kundapura with sea-walk sunsets',
+    description:
+      'Set on a coastal spit west of Kundapura town where the Panchagangavali River estuary opens into the Arabian Sea, valued for tranquil evening walks and coastal views.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.6057,
+    lng: 74.6718,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: null,
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Strong monsoon waves and estuary currents — check locally before entering the water.',
+    nearbyPlaces: ['anegudde-temple', 'trasi-beach', 'maravanthe-beach'],
+    isHiddenGem: false,
+    image: '/images/places/kodi-beach-kundapura/kodi-1.jpg',
+    imageCredit: 'Akshay S A',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/kodi-beach-kundapura/kodi-1.jpg',
+        alt: 'Kodi Beach shoreline in Kundapura, Udupi district',
+        credit: 'Akshay S A',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kodi_beach_kundapura.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kodi-beach-kundapura/kodi-2.jpg',
+        alt: 'Arabian Sea view at Kodi Beach, Kundapura',
+        credit: 'Raghavendra Nayak Muddur',
+        license: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kodi_beach.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://commons.wikimedia.org/wiki/File:Kodi_beach_kundapura.jpg',
+      'https://commons.wikimedia.org/wiki/File:Kodi_beach.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'trasi-beach',
+    name: 'Trasi Beach',
+    kannadaName: 'ತ್ರಾಸಿ ಬೀಚ್',
+    category: 'beach',
+    tagline: 'Uncrowded NH-66 coastline stretching just south of Maravanthe',
+    description:
+      'A peaceful sandy shoreline in Kundapura taluk situated right beside NH-66 south of Maravanthe, offering wide horizons and quiet sunsets along the Karavali coast.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.6903,
+    lng: 74.6519,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: null,
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Strong swells during monsoon (June–September); avoid swimming in rough surf.',
+    nearbyPlaces: ['maravanthe-beach', 'kodi-beach-kundapura', 'anegudde-temple'],
+    isHiddenGem: false,
+    image: '/images/places/trasi-beach/trasi-1.jpg',
+    imageCredit: 'Raksha.1234',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/trasi-beach/trasi-1.jpg',
+        alt: 'Trasi Beach shoreline in Kundapura, Udupi district',
+        credit: 'Raksha.1234',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Trasi_beach_1.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://en.wikipedia.org/wiki/Trasi',
+      'https://commons.wikimedia.org/wiki/File:Trasi_beach_1.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'mattu-beach',
+    name: 'Mattu Beach',
+    kannadaName: 'ಮಟ್ಟು ಬೀಚ್',
+    category: 'beach',
+    tagline: 'Calm coastal village strip between Kaup and Padukere',
+    description:
+      'Located along the quiet coastal village of Mattu in Udupi district, famed for its peaceful shoreline, fishing boats, and local agricultural heritage.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.2592,
+    lng: 74.7378,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: null,
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Unguarded shoreline; avoid swimming during rough monsoon swells.',
+    nearbyPlaces: ['kaup-beach-lighthouse', 'padukere-beach'],
+    isHiddenGem: false,
+    image: '/images/places/mattu-beach/mattu-1.jpg',
+    imageCredit: 'Ashwin Bhat Kemthuru',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/mattu-beach/mattu-1.jpg',
+        alt: 'Mattu Beach shoreline in Udupi, Karnataka',
+        credit: 'Ashwin Bhat Kemthuru',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mattu_Beach,_Udupi,_Karnataka,_India,_(2017).jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/mattu-beach/mattu-2.jpg',
+        alt: 'Quiet evening view at Mattu Beach, Udupi',
+        credit: 'Rakshitha b kulal',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mattu_beach_1.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://en.wikipedia.org/wiki/Mattu,_Udupi',
+      'https://commons.wikimedia.org/wiki/File:Mattu_Beach,_Udupi,_Karnataka,_India,_(2017).jpg',
+      'https://commons.wikimedia.org/wiki/File:Mattu_beach_1.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'hasta-shilpa-heritage-village',
+    name: 'Hasta Shilpa Heritage Village Museum',
+    kannadaName: 'ಹಸ್ತಶಿಲ್ಪ ಹೆರಿಟೇಜ್ ವಿಲೇಜ್',
+    category: 'heritage',
+    tagline: 'Open-air architectural museum showcasing restored historic South Indian homes',
+    description:
+      'Located in Manipal, Hasta Shilpa preserves and exhibits carefully reconstructed heritage structures, palaces, shrines, and craft traditions from across Karnataka and southern India.',
+    district: 'Udupi',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 13.3431,
+    lng: 74.7894,
+    bestTime: 'Year-round (closed Mondays)',
+    distanceFromCentre: 'Check locally (Manipal)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings:
+      'Tue–Sun 10:00 AM – 5:00 PM (last entry 3:45 PM; closed Mondays). Adults ₹300, Students ₹150 (ID required), Children 6–12 ₹50, Under 5 free; handheld camera extra (~₹250). Last checked 2026-12-29.',
+    timings: 'Tue–Sun 10:00 AM – 5:00 PM (ticket counter/last entry 3:45 PM; closed Mondays)',
+    entryFee:
+      'Adults ₹300 · Students ₹150 (valid ID up to UG) · Children 6–12 yrs ₹50 · Under 5 free · Camera extra (~₹250)',
+    safetyNotes: 'Guided/night tours have separate schedules & fees; confirm holidays on official website.',
+    nearbyPlaces: ['manipal-end-point', 'sri-krishna-matha'],
+    isHiddenGem: false,
+    image: '/images/places/hasta-shilpa-heritage-village/hasta-1.jpg',
+    imageCredit: 'Kavya.S.M',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/hasta-shilpa-heritage-village/hasta-1.jpg',
+        alt: 'Restored heritage building at Hasta Shilpa Heritage Village, Manipal',
+        credit: 'Kavya.S.M',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hasta_Shilpa_Heritage_Village,Manipal.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://www.heritagevillagemanipal.org/',
+      'https://en.wikipedia.org/wiki/Hasta_Shilpa_Heritage_Village',
+      'https://commons.wikimedia.org/wiki/File:Hasta_Shilpa_Heritage_Village,Manipal.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+
+  // --- BATCH 2: DAKSHINA KANNADA (6) & UTTARA KANNADA (4) ---
+  {
+    id: 'dharmasthala-temple',
+    name: 'Dharmasthala Sri Manjunatha Temple',
+    kannadaName: 'ಶ್ರೀ ಕ್ಷೇತ್ರ ಧರ್ಮಸ್ಥಳ',
+    category: 'temple',
+    tagline: 'Major pilgrimage centre on the Netravathi River famed for daily Annadana',
+    description:
+      'Located in Belthangady taluk in the Western Ghats foothills of Dakshina Kannada, Sri Kshetra Dharmasthala is a prominent spiritual centre dedicated to Lord Manjunatha and known for its tradition of free meals (Annadana) and hospitality.',
+    district: 'Dakshina Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 12.96,
+    lng: 75.3783,
+    bestTime: 'Year-round (festivals in Nov–Mar)',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Heavy pilgrimage crowds on weekends, Laksha Deepa, and Shivaratri; traditional dress norms apply.',
+    nearbyPlaces: ['jamalabad-fort', 'sowthadka-temple', 'kukke-subramanya-temple'],
+    isHiddenGem: false,
+    image: '/images/places/dharmasthala-temple/dharmasthala-1.jpg',
+    imageCredit: 'Venkatakrishna.K',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/dharmasthala-temple/dharmasthala-1.jpg',
+        alt: 'Dharmasthala Sri Manjunatha Temple in Dakshina Kannada',
+        credit: 'Venkatakrishna.K',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dharmasthala_temple,_karnataka.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/dharmasthala-temple/dharmasthala-2.jpg',
+        alt: 'View of Dharmasthala temple complex, Karnataka',
+        credit: 'Naveenbm',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dharmasthala_1.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Dharmasthala_Temple',
+      'https://commons.wikimedia.org/wiki/File:Dharmasthala_temple,_karnataka.jpg',
+      'https://commons.wikimedia.org/wiki/File:Dharmasthala_1.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'kukke-subramanya-temple',
+    name: 'Kukke Subramanya Temple',
+    kannadaName: 'ಕುಕ್ಕೆ ಸುಬ್ರಹ್ಮಣ್ಯ ದೇವಾಲಯ',
+    category: 'temple',
+    tagline: 'Foothill temple town dedicated to Lord Subramanya beneath Kumara Parvata',
+    description:
+      'Set amidst the Western Ghats forests of Dakshina Kannada near the Kumaradhara River, Kukke Subramanya is one of Karnataka’s most visited pilgrimage shrines.',
+    district: 'Dakshina Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 12.66,
+    lng: 75.61,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Heavy crowds during Subramanya Shashti and weekends; follow temple dress & seva guidelines.',
+    nearbyPlaces: ['dharmasthala-temple', 'sowthadka-temple'],
+    isHiddenGem: false,
+    image: '/images/places/kukke-subramanya-temple/kukke-1.jpg',
+    imageCredit: 'Lnvsagar',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/kukke-subramanya-temple/kukke-1.jpg',
+        alt: 'Kukke Subramanya Temple exterior in Dakshina Kannada',
+        credit: 'Lnvsagar',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kukke_subramanya_temple.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kukke-subramanya-temple/kukke-2.jpg',
+        alt: 'Kukke Shree Subrahmanya Temple architecture',
+        credit: 'Vinayaraj',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kukke_Shree_Subrahmanya_Temple_(4).jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Kukke_Subramanya_Temple',
+      'https://commons.wikimedia.org/wiki/File:Kukke_subramanya_temple.jpg',
+      'https://commons.wikimedia.org/wiki/File:Kukke_Shree_Subrahmanya_Temple_(4).jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'kadri-manjunatha-temple',
+    name: 'Kadri Manjunatha Temple',
+    kannadaName: 'ಕದ್ರಿ ಮಂಜುನಾಥ ದೇವಸ್ಥಾನ',
+    category: 'temple',
+    tagline: 'Ancient hillside Shiva shrine in Mangaluru featuring historic bronze statues',
+    description:
+      'Located at the foot of Kadri Hills in Mangaluru, this temple traces its origins to the 10th–11th centuries and is noted for natural spring ponds, ancient bronze sculptures, and annual festivals.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.8858,
+    lng: 74.8556,
+    bestTime: 'Year-round',
+    distanceFromCentre: 'Check locally (central Mangaluru)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Crowded during Shivaratri and temple festivals; observe local customs.',
+    nearbyPlaces: ['st-aloysius-chapel', 'mangaladevi-temple', 'pilikula-nisargadhama'],
+    isHiddenGem: false,
+    image: '/images/places/kadri-manjunatha-temple/kadri-1.jpg',
+    imageCredit: 'Ssriram mt',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/kadri-manjunatha-temple/kadri-1.jpg',
+        alt: 'Kadri Manjunatha Temple in Mangaluru',
+        credit: 'Ssriram mt',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kadri_Manjunatha_temple_Mangalore.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kadri-manjunatha-temple/kadri-2.jpg',
+        alt: 'Kadri Temple courtyard and shrine in Mangaluru',
+        credit: 'Vaikoovery',
+        license: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kadri_temple.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Kadri_Manjunath_Temple',
+      'https://commons.wikimedia.org/wiki/File:Kadri_Manjunatha_temple_Mangalore.jpg',
+      'https://commons.wikimedia.org/wiki/File:Kadri_temple.JPG'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'saavira-kambada-basadi',
+    name: 'Saavira Kambada Basadi (Moodbidri)',
+    kannadaName: 'ಸಾವಿರ ಕಂಬದ ಬಸದಿ',
+    category: 'heritage',
+    tagline: '15th-century Thousand Pillar Jain temple famed for unique carved stone columns',
+    description:
+      'Known historically as Tribhuvana Tilaka Cūḍāmaṇi in Moodbidri, this remarkable Vijayanagara-era Jain basadi features intricately carved stone pillars where no two columns share the exact same motif.',
+    district: 'Dakshina Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 13.0742,
+    lng: 74.9975,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Active place of worship; follow modest dress norms and keep voices low.',
+    nearbyPlaces: ['karkala-gomateshwara', 'chaturmukha-basadi-karkala', 'pilikula-nisargadhama'],
+    isHiddenGem: false,
+    image: '/images/places/saavira-kambada-basadi/moodbidri-1.jpg',
+    imageCredit: 'Vinayaraj',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/saavira-kambada-basadi/moodbidri-1.jpg',
+        alt: 'Saavira Kambada Basadi (Thousand Pillar Temple) in Moodbidri',
+        credit: 'Vinayaraj',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Saavira_Kambada_Basadi,_1000_pillar_temple_Moodabidri,_Mudbidri_2025_(151).jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/saavira-kambada-basadi/moodbidri-2.jpg',
+        alt: 'Decorated carved pillars inside Saavira Kambada Basadi, Moodbidri',
+        credit: 'Arya Joshi',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Saavira_Kambada_Basadi_decorated_pillars.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/Saavira_Kambada_Basadi',
+      'https://commons.wikimedia.org/wiki/File:Saavira_Kambada_Basadi,_1000_pillar_temple_Moodabidri,_Mudbidri_2025_(151).jpg',
+      'https://commons.wikimedia.org/wiki/File:Saavira_Kambada_Basadi_decorated_pillars.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'pilikula-nisargadhama',
+    name: 'Pilikula Nisargadhama',
+    kannadaName: 'ಪಿಲಿಕುಳ ನಿಸರ್ಗಧಾಮ',
+    category: 'nature',
+    tagline: 'Integrated eco-education park housing a biological park, science centre & lake',
+    description:
+      'Located near Vamanjoor on the outskirts of Mangaluru, Pilikula brings together a biological park, botanical garden, heritage village, science centre, and boating lake in a forested campus.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.9297,
+    lng: 74.8961,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally (separate tickets for individual attractions)',
+    safetyNotes: 'Large outdoor campus — carry water and verify weekly closure days and attraction timings locally.',
+    nearbyPlaces: ['kadri-manjunatha-temple', 'st-aloysius-chapel', 'panambur-beach'],
+    isHiddenGem: false,
+    image: '/images/places/pilikula-nisargadhama/pilikula-1.jpg',
+    imageCredit: 'Firozrahiman',
+    imageLicense: 'Public Domain',
+    images: [
+      {
+        src: '/images/places/pilikula-nisargadhama/pilikula-1.jpg',
+        alt: 'Pilikula Nisargadhama campus view in Mangaluru',
+        credit: 'Firozrahiman',
+        license: 'Public Domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pilikula_Nisargadhama.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/pilikula-nisargadhama/pilikula-2.jpg',
+        alt: 'Entrance path to Pilikula Biological Park in Mangaluru',
+        credit: 'Aviator423',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Near_the_entrance_of_the_Pilikula_Biological_Park_in_Mangalore.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://www.wikidata.org/wiki/Q7193973',
+      'https://commons.wikimedia.org/wiki/File:Pilikula_Nisargadhama.jpg',
+      'https://commons.wikimedia.org/wiki/File:Near_the_entrance_of_the_Pilikula_Biological_Park_in_Mangalore.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'st-aloysius-chapel',
+    name: 'St. Aloysius Chapel, Mangaluru',
+    kannadaName: 'ಸಂತ ಅಲೋಶಿಯಸ್ ಚಾಪೆಲ್',
+    category: 'heritage',
+    tagline: '19th-century chapel renowned for hand-painted interior frescoes and murals',
+    description:
+      'Built in 1880 on Lighthouse Hill in Mangaluru, St. Aloysius Chapel is celebrated for its ceiling and wall paintings created by Italian Jesuit artist Antonio Moscheni.',
+    district: 'Dakshina Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 12.8731,
+    lng: 74.8425,
+    bestTime: 'Year-round',
+    distanceFromCentre: 'Check locally (Lighthouse Hill, Mangaluru)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Active chapel inside a college campus; respect visiting hours and flash photography rules.',
+    nearbyPlaces: ['kadri-manjunatha-temple', 'mangaladevi-temple', 'sultan-battery'],
+    isHiddenGem: false,
+    image: '/images/places/st-aloysius-chapel/aloysius-1.jpg',
+    imageCredit: 'Vinay bhat',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/st-aloysius-chapel/aloysius-1.jpg',
+        alt: 'Interior view of St. Aloysius Chapel in Mangaluru',
+        credit: 'Vinay bhat',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:St.Aloysius_Chapel,Mangalore.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/st-aloysius-chapel/aloysius-2.jpg',
+        alt: 'Exterior view of St. Aloysius Chapel, Mangaluru',
+        credit: 'Haydn Blackey',
+        license: 'CC BY-SA 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:St._Aloysius_Church_Mangalore.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://dk.nic.in',
+      'https://en.wikipedia.org/wiki/St._Aloysius_Chapel',
+      'https://commons.wikimedia.org/wiki/File:St.Aloysius_Chapel,Mangalore.jpg',
+      'https://commons.wikimedia.org/wiki/File:St._Aloysius_Church_Mangalore.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'dandeli-kali-river',
+    name: 'Dandeli (Kali River)',
+    kannadaName: 'ದಾಂಡೇಲಿ',
+    category: 'nature',
+    tagline: 'Western Ghats forest town on the Kali River bordering Kali Tiger Reserve',
+    description:
+      'Located in the forested uplands of Uttara Kannada beside the Kali River, Dandeli serves as a gateway to Western Ghats woodlands, birdlife, and regulated riverfront activities.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 15.2669,
+    lng: 74.6169,
+    bestTime: 'October – February',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes:
+      'Activity availability, dam-release water levels, and forest permits vary by season — check locally with licensed operators and forest authorities before visiting.',
+    nearbyPlaces: ['syntheri-rocks', 'sathodi-falls'],
+    isHiddenGem: false,
+    image: '/images/places/dandeli-kali-river/dandeli-1.jpg',
+    imageCredit: 'PiolAtif',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/dandeli-kali-river/dandeli-1.jpg',
+        alt: 'Kali River flowing through forest near Dandeli, Uttara Kannada',
+        credit: 'PiolAtif',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kali_river_dandeli,_india.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/dandeli-kali-river/dandeli-2.jpg',
+        alt: 'White-water rafting on the Kali River near Dandeli (Ganeshgudi to Maulangi)',
+        credit: 'sarangib',
+        license: 'CC0 1.0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dandeli_river_rafting.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Dandeli',
+      'https://commons.wikimedia.org/wiki/File:Kali_river_dandeli,_india.jpg',
+      'https://commons.wikimedia.org/wiki/File:Dandeli_river_rafting.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'sirsi-marikamba-temple',
+    name: 'Sirsi Marikamba Temple',
+    kannadaName: 'ಶಿರಸಿ ಶ್ರೀ ಮಾರಿಕಾಂಬಾ ದೇವಸ್ಥಾನ',
+    category: 'temple',
+    tagline: '17th-century hilltop Goddess shrine famed for its biennial Marikamba Jatre',
+    description:
+      'Located in the Western Ghats town of Sirsi in Uttara Kannada, the Marikamba Temple is known for its traditional wooden architecture, vibrant murals, and the biennial Jatre (typically Feb–Mar; 2026 edition held Feb 24 – Mar 4, 2026; check dates locally).',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 14.6119,
+    lng: 74.8394,
+    bestTime: 'Year-round (biennial Jatre typically Feb–Mar; check dates locally)',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Very large crowds during the biennial Marikamba Jatre (next expected around March 2028; check dates locally).',
+    nearbyPlaces: ['sahasralinga-sirsi', 'unchalli-falls'],
+    isHiddenGem: false,
+    image: '/images/places/sirsi-marikamba-temple/sirsi-1.jpg',
+    imageCredit: 'Rajen.bhat',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/sirsi-marikamba-temple/sirsi-1.jpg',
+        alt: 'Sirsi Sri Marikamba Temple in Uttara Kannada',
+        credit: 'Rajen.bhat',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Marikamba_TempleinSirsi.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sirsi-marikamba-temple/sirsi-2.jpg',
+        alt: 'Sri Marikamba Temple facade in Sirsi, Karnataka',
+        credit: 'Amey777',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sri_Marikamba_Temple_SIRSI.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Marikamba_Temple,_Sirsi',
+      'https://commons.wikimedia.org/wiki/File:Marikamba_TempleinSirsi.jpg',
+      'https://commons.wikimedia.org/wiki/File:Sri_Marikamba_Temple_SIRSI.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'sahasralinga-sirsi',
+    name: 'Sahasralinga, Sirsi',
+    kannadaName: 'ಸಹಸ್ರ ಲಿಂಗ',
+    category: 'heritage',
+    tagline: 'Hundreds of historic stone Shiva Lingas carved into the Shalmala riverbed',
+    description:
+      'Set in the forested Shalmala River valley near Sirsi in Uttara Kannada, Sahasralinga features rock-cut Shiva Lingas and Nandi carvings visible along the river boulders when water levels recede after the monsoon.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 14.7197,
+    lng: 74.8069,
+    bestTime: 'October – February (carvings visible at low water)',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Riverbed carvings are submerged during heavy monsoon; boulders are slippery and currents can be strong.',
+    nearbyPlaces: ['sirsi-marikamba-temple', 'unchalli-falls'],
+    isHiddenGem: false,
+    image: '/images/places/sahasralinga-sirsi/sahasralinga-1.jpg',
+    imageCredit: 'Unique.creator',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/sahasralinga-sirsi/sahasralinga-1.jpg',
+        alt: 'Carved Shiva Lingas on boulders in the Shalmala River at Sahasralinga',
+        credit: 'Unique.creator',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Countless_-_Linga.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sahasralinga-sirsi/sahasralinga-2.jpg',
+        alt: 'Rock-cut Lingas along the riverbed at Sahasralinga, Sirsi',
+        credit: 'Rupeshsarkar',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sahasralinga_-_Rupesh_Sarkar_-_1.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Sahasralinga',
+      'https://commons.wikimedia.org/wiki/File:Countless_-_Linga.jpg',
+      'https://commons.wikimedia.org/wiki/File:Sahasralinga_-_Rupesh_Sarkar_-_1.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'unchalli-falls',
+    name: 'Unchalli Falls (Lushington Falls)',
+    kannadaName: 'ಉಂಚಳ್ಳಿ ಜಲಪಾತ',
+    category: 'nature',
+    tagline: 'Dramatic 116-metre plunge waterfall of the Aghanashini River in dense forest',
+    description:
+      'Located in the Western Ghats near Siddapur and Sirsi in Uttara Kannada, Unchalli Falls drops 116 metres (381 feet) into a misty forested gorge on the Aghanashini River.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 14.4094,
+    lng: 74.7475,
+    bestTime: 'September – January',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes:
+      'Steep, slippery forest steps and a sheer 116 m gorge drop; stay at designated viewpoints and check locally for monsoon restrictions.',
+    nearbyPlaces: ['sirsi-marikamba-temple', 'sahasralinga-sirsi', 'mirjan-fort'],
+    isHiddenGem: false,
+    image: '/images/places/unchalli-falls/unchalli-1.jpg',
+    imageCredit: 'Balaji Narayanan',
+    imageLicense: 'CC BY-SA 2.0',
+    images: [
+      {
+        src: '/images/places/unchalli-falls/unchalli-1.jpg',
+        alt: 'Unchalli Falls (Lushington Falls) dropping into the Western Ghats gorge',
+        credit: 'Balaji Narayanan',
+        license: 'CC BY-SA 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Unchallifalls.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/unchalli-falls/unchalli-2.jpg',
+        alt: 'Misty view of Unchalli Falls in Uttara Kannada',
+        credit: 'Sachin Bv',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Unchalli.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://karnatakatourism.org',
+      'https://en.wikipedia.org/wiki/Unchalli_Falls',
+      'https://commons.wikimedia.org/wiki/File:Unchallifalls.jpg',
+      'https://commons.wikimedia.org/wiki/File:Unchalli.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+
+  // --- BATCH 3: FINAL UTTARA KANNADA PLACES (5) ---
+  {
+    id: 'magod-falls',
+    name: 'Magod Falls',
+    kannadaName: 'ಮಾಗೋಡು ಜಲಪಾತ',
+    category: 'nature',
+    tagline: 'Two-tiered Bedti River waterfall plunging into a forested Western Ghats valley',
+    description:
+      'Located about 17 km from Yellapur in Uttara Kannada, Magod Falls drops in two tiers into a deep wooded ravine along the Bedti River.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 14.8614,
+    lng: 74.7032,
+    bestTime: 'September – January',
+    distanceFromCentre: 'Check locally (~17 km from Yellapur)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Steep gorge viewpoints and slippery steps during heavy rain; check locally for monsoon restrictions.',
+    nearbyPlaces: ['sathodi-falls', 'dandeli-kali-river'],
+    isHiddenGem: false,
+    image: '/images/places/magod-falls/magod-1.jpg',
+    imageCredit: 'Tiruka.yatrika',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/magod-falls/magod-1.jpg',
+        alt: 'Magod Falls two-tiered cascade in Uttara Kannada',
+        credit: 'Tiruka.yatrika',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Magod_Falls.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/magod-falls/magod-2.jpg',
+        alt: 'Magod Falls surrounded by Western Ghats forest',
+        credit: 'Prad.gk',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Magod_Falls_Karnataka.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/magod-falls/magod-3.jpg',
+        alt: 'Bedti River cascade at Magod Falls near Yellapur',
+        credit: 'Mr Sangamesh pallakki',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kuli_magod_falls.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Magod_Falls',
+      'https://commons.wikimedia.org/wiki/File:Magod_Falls.jpg',
+      'https://commons.wikimedia.org/wiki/File:Magod_Falls_Karnataka.JPG',
+      'https://commons.wikimedia.org/wiki/File:Kuli_magod_falls.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'devbagh-beach',
+    name: 'Devbagh Beach',
+    kannadaName: 'ದೇವಭಾಗ ಕಡಲತೀರ',
+    category: 'beach',
+    tagline: 'Quiet casuarina-lined shoreline near the Kali River estuary north of Karwar',
+    description:
+      'Situated at the northern tip of Uttara Kannada near Karwar, Devbagh offers calm estuary views, sunset walks, and sandy stretches opposite the Arabian Sea islands.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.8561,
+    lng: 74.1123,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Estuary currents and monsoon swells can be strong; check locally before swimming or boating.',
+    nearbyPlaces: ['karwar-coast'],
+    isHiddenGem: false,
+    image: '/images/places/devbagh-beach/devbagh-1.jpg',
+    imageCredit: 'Agnel3',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/devbagh-beach/devbagh-1.jpg',
+        alt: 'Devbagh Beach shoreline near Karwar, Uttara Kannada',
+        credit: 'Agnel3',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Devbagh.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://karnatakatourism.org',
+      'https://www.openstreetmap.org/node/2587877141',
+      'https://commons.wikimedia.org/wiki/File:Devbagh.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'netrani-island',
+    name: 'Netrani Island',
+    kannadaName: 'ನೇತ್ರಾಣಿ ದ್ವೀಪ',
+    category: 'nature',
+    tagline: 'Small offshore Arabian Sea island off Murdeshwar and Bhatkal',
+    description:
+      'Also known locally as Pigeon Island (Parivala Dweepa), Netrani is a rocky coral-fringed island lying off the coast of Uttara Kannada. Permission and weather restrictions apply — check locally.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.0164,
+    lng: 74.3258,
+    bestTime: 'Check locally (seasonal & weather dependent)',
+    distanceFromCentre: 'Check locally (offshore)',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Permission and weather restrictions apply — check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes:
+      'Permission and weather restrictions apply — check locally with coastal/district authorities before planning any offshore trip.',
+    nearbyPlaces: ['murdeshwar'],
+    isHiddenGem: false,
+    image: '/images/places/netrani-island/netrani-1.jpg',
+    imageCredit: 'Subhas nayak',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/netrani-island/netrani-1.jpg',
+        alt: 'Netrani Island in the Arabian Sea off Uttara Kannada',
+        credit: 'Subhas nayak',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:NETRANI_ISLAND(Arabian_sea).jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/netrani-island/netrani-2.jpg',
+        alt: 'Rocky coastline of Netrani Island, Karnataka',
+        credit: 'Chetansv',
+        license: 'Public Domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Netrani_Island,_India.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://en.wikipedia.org/wiki/Netrani_Island',
+      'https://commons.wikimedia.org/wiki/File:NETRANI_ISLAND(Arabian_sea).jpg',
+      'https://commons.wikimedia.org/wiki/File:Netrani_Island,_India.jpg'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'banavasi-madhukeshwara',
+    name: 'Banavasi (Madhukeshwara Temple)',
+    kannadaName: 'ಮಧುಕೇಶ್ವರ ದೇವಾಲಯ, ಬನವಾಸಿ',
+    category: 'heritage',
+    tagline: 'Ancient Kadamba dynasty capital anchored by the 9th-century Madhukeshwara shrine',
+    description:
+      'Located beside the Varada River in the Western Ghats belt of Uttara Kannada, Banavasi is celebrated as one of Karnataka’s oldest towns and home to the carved stone Madhukeshwara Temple.',
+    district: 'Uttara Kannada',
+    region: 'Western Ghats',
+    state: 'Karnataka',
+    lat: 14.5353,
+    lng: 75.0172,
+    bestTime: 'October – March',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Active heritage temple; observe local customs and check festival dates (Kadambotsava) locally.',
+    nearbyPlaces: ['sirsi-marikamba-temple', 'sahasralinga-sirsi'],
+    isHiddenGem: false,
+    image: '/images/places/banavasi-madhukeshwara/banavasi-1.jpg',
+    imageCredit: 'JR.ramya (Ramya R Joshi)',
+    imageLicense: 'CC BY-SA 4.0',
+    images: [
+      {
+        src: '/images/places/banavasi-madhukeshwara/banavasi-1.jpg',
+        alt: 'Madhukeshwara Temple in Banavasi, Uttara Kannada',
+        credit: 'JR.ramya (Ramya R Joshi)',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Madhukeshwara_Temple,_Banavasi.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/banavasi-madhukeshwara/banavasi-2.jpg',
+        alt: 'Historic stone architecture of Banavasi Madhukeshwara Temple',
+        credit: 'Shashidhara halady',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Banavasi_Madhukeshwara_temple.JPG',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://uttarakannada.nic.in',
+      'https://en.wikipedia.org/wiki/Banavasi',
+      'https://commons.wikimedia.org/wiki/File:Madhukeshwara_Temple,_Banavasi.jpg',
+      'https://commons.wikimedia.org/wiki/File:Banavasi_Madhukeshwara_temple.JPG'
+    ],
+    lastVerified: '2026-12-29'
+  },
+  {
+    id: 'idagunji-temple',
+    name: 'Idagunji Vinayaka Temple',
+    kannadaName: 'ಇಡಗುಂಜಿ ಮಹಾಗಣಪತಿ ದೇವಸ್ಥಾನ',
+    category: 'temple',
+    tagline: 'Revered coastal Ganesha pilgrimage shrine near Honnavar',
+    description:
+      'Located in Honnavar taluk of Uttara Kannada, Shri Idagunji Maha Ganapati Temple is an ancient coastal shrine attracting pilgrims year-round.',
+    district: 'Uttara Kannada',
+    region: 'Coastal Karnataka',
+    state: 'Karnataka',
+    lat: 14.2303,
+    lng: 74.4944,
+    bestTime: 'Year-round',
+    distanceFromCentre: 'Check locally',
+    howToReach: {
+      bus: 'Check locally',
+      rail: 'Check locally',
+      airport: 'Check locally'
+    },
+    entryAndTimings: 'Check locally',
+    timings: 'Check locally',
+    entryFee: 'Check locally',
+    safetyNotes: 'Can be busy on Chaturthi and festival days; observe temple dress norms.',
+    nearbyPlaces: ['apsarakonda', 'murdeshwar'],
+    isHiddenGem: false,
+    image: '/images/places/idagunji-temple/idagunji-1.jpg',
+    imageCredit: 'Deepak Patil',
+    imageLicense: 'CC BY-SA 3.0',
+    images: [
+      {
+        src: '/images/places/idagunji-temple/idagunji-1.jpg',
+        alt: 'Entrance of Idagunji Maha Ganapati Temple in Uttara Kannada',
+        credit: 'Deepak Patil',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Idagunji_Ganesh_Temple%27s_Entrance_-_panoramio.jpg',
+        lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
+    sources: [
+      'https://idagunji.org',
+      'https://en.wikipedia.org/wiki/Idagunji',
+      'https://commons.wikimedia.org/wiki/File:Idagunji_Ganesh_Temple%27s_Entrance_-_panoramio.jpg'
+    ],
+    lastVerified: '2026-12-29'
   }
 ];

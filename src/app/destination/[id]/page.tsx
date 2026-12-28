@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getBusinesses, getDestination } from '@/lib/api';
+import { getBusinesses, getDestination, getDestinations } from '@/lib/api';
 import PeekRating from '@/components/reactbits/PeekRating';
 import Reveal from '@/components/ui/Reveal';
 import RevealGroup from '@/components/ui/RevealGroup';
@@ -19,13 +19,30 @@ export default async function DestinationDetailPage({
   const { id } = await params;
   let destination;
   let allBusinesses;
+  let allDestinations;
   try {
-    [destination, allBusinesses] = await Promise.all([getDestination(id), getBusinesses()]);
+    [destination, allBusinesses, allDestinations] = await Promise.all([
+      getDestination(id),
+      getBusinesses(),
+      getDestinations()
+    ]);
   } catch (err) {
     return <SupabaseNotice error={err instanceof Error ? err.message : 'Unable to load destination.'} />;
   }
 
   if (!destination) notFound();
+
+  const isWaterfall = /falls|waterfall/i.test(destination.name);
+  const isBeach = destination.category === 'beach';
+  const showSeasonWarning = isWaterfall || isBeach;
+
+  const nearbyPlaceItems = (destination.nearbyPlaces ?? [])
+    .map(nid => allDestinations.find(d => d.id === nid))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    `${destination.lat},${destination.lng}`
+  )}`;
 
   const keyword = destination.name.split(' ')[0].toLowerCase();
   const nearby = allBusinesses.filter(
@@ -56,11 +73,28 @@ export default async function DestinationDetailPage({
           <div className="space-y-4 sm:col-span-2">
             <div>
               <h2 className="text-xl font-semibold text-white">About this destination</h2>
+              {destination.kannadaName && (
+                <p className="mt-1 font-[family-name:var(--font-kannada)] text-base text-[#ffb627]/90">
+                  {destination.kannadaName}
+                </p>
+              )}
               <p className="mt-2 text-sm leading-relaxed text-[#cbd5e1]">{destination.description}</p>
             </div>
-            <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#07090d]/60 p-4 text-xs sm:grid-cols-2">
+            <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#07090d]/60 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <span className="text-[#a1aab8]">Nearest railway station</span>
+                <span className="text-[#a1aab8]">From district centre</span>
+                <p className="mt-0.5 font-medium text-white">
+                  {destination.distanceFromCentre ?? 'Check locally'}
+                </p>
+              </div>
+              <div>
+                <span className="text-[#a1aab8]">Bus</span>
+                <p className="mt-0.5 font-medium text-white">
+                  {destination.howToReach.bus ?? 'Check locally'}
+                </p>
+              </div>
+              <div>
+                <span className="text-[#a1aab8]">Nearest railway</span>
                 <p className="mt-0.5 font-medium text-white">{destination.howToReach.rail}</p>
               </div>
               <div>
@@ -68,12 +102,36 @@ export default async function DestinationDetailPage({
                 <p className="mt-0.5 font-medium text-white">{destination.howToReach.airport}</p>
               </div>
             </div>
-            <div>
-              <span className="text-xs text-[#a1aab8]">Entry &amp; timings</span>
-              <p className="mt-0.5 text-sm text-white/90">
-                {destination.entryAndTimings ?? 'Not officially published — check local/district portal before visiting.'}
-              </p>
+            <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#07090d]/60 p-4 text-sm sm:grid-cols-2">
+              <div>
+                <span className="text-xs text-[#a1aab8]">
+                  Timings (last checked {destination.lastVerified})
+                </span>
+                <p className="mt-0.5 text-white/90">
+                  {destination.timings ?? destination.entryAndTimings ?? 'Check locally'}
+                </p>
+              </div>
+              <div>
+                <span className="text-xs text-[#a1aab8]">
+                  Entry fee (last checked {destination.lastVerified})
+                </span>
+                <p className="mt-0.5 text-white/90">{destination.entryFee ?? 'Check locally'}</p>
+              </div>
             </div>
+            {destination.safetyNotes && (
+              <div className="rounded-2xl border border-amber-400/25 bg-amber-500/10 p-4 text-xs text-amber-100">
+                <span className="font-semibold text-[#ffb627]">Safety &amp; seasonal note: </span>
+                {destination.safetyNotes}
+              </div>
+            )}
+            {showSeasonWarning && !destination.safetyNotes && (
+              <div className="rounded-2xl border border-blue-400/25 bg-blue-500/10 p-4 text-xs text-blue-100">
+                <span className="font-semibold text-[#7fb0ff]">Monsoon advisory: </span>
+                {isWaterfall
+                  ? 'Rocks and forest trails can be slippery during heavy rain (June–September); check local forest gate status before visiting.'
+                  : 'Strong currents and rough swells occur during the monsoon (June–September); obey local lifeguard warnings before entering the water.'}
+              </div>
+            )}
           </div>
           <div className="space-y-3 rounded-2xl border border-white/10 bg-[#07090d]/80 p-5 text-sm">
             <div>
@@ -102,6 +160,14 @@ export default async function DestinationDetailPage({
                 ))}
               </div>
             </div>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-2 block rounded-xl border border-[#7fb0ff]/40 bg-[#2f6bff]/15 px-4 py-2.5 text-center text-xs font-semibold text-[#b9d4ff] hover:bg-[#2f6bff]/25"
+            >
+              Get directions ↗
+            </a>
             <Link
               href="/listings"
               className="mt-2 block rounded-xl bg-[#ffb627] px-4 py-2.5 text-center text-xs font-semibold text-[#07090d] hover:bg-[#ffc64d]"
@@ -112,6 +178,45 @@ export default async function DestinationDetailPage({
         </div>
         </div>
       </Reveal>
+
+      {/* Nearby places */}
+      {nearbyPlaceItems.length > 0 && (
+        <section className="mt-12">
+          <Reveal>
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-semibold text-white">Nearby places</h2>
+              <Link href="/map" className="text-sm font-medium text-[#7fb0ff] hover:underline">
+                View on map →
+              </Link>
+            </div>
+          </Reveal>
+          <RevealGroup stagger={75} className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {nearbyPlaceItems.map(item => (
+              <Link
+                key={item.id}
+                href={`/destination/${item.id}`}
+                className="glass-surface group flex flex-1 flex-col overflow-hidden rounded-2xl transition-colors hover:border-[#ffb627]/40"
+              >
+                <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-[#101827] via-[#0d1522] to-[#07090d]">
+                  <SafeImage
+                    src={item.image}
+                    alt={item.name}
+                    placeholderLabel={`${item.district} · ${item.state}`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="text-lg font-semibold text-white transition-colors group-hover:text-[#ffb627]">
+                    {item.name}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs text-[#a1aab8]">{item.tagline}</p>
+                  <span className="mt-auto pt-3 text-xs font-medium text-[#ffb627]">Details →</span>
+                </div>
+              </Link>
+            ))}
+          </RevealGroup>
+        </section>
+      )}
 
       {/* Businesses near here */}
       <section className="mt-12">
