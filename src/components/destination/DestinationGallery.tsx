@@ -47,11 +47,11 @@ export default function DestinationGallery({ images, placeName }: DestinationGal
     const single = validImages[0];
     return (
       <div className="space-y-2">
-        <div className="h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]">
+        <div className="flex h-[500px] w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#07090d]">
           <img
             src={single.src}
             alt={single.alt || placeName}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
             onError={() => markBroken(single.src)}
           />
         </div>

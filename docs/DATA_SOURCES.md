@@ -78,6 +78,17 @@ All records in `src/data/` cover **coastal Karnataka only** (`Udupi`, `Dakshina 
     - `netrani-island`: `File:NETRANI_ISLAND(Arabian_sea).jpg` (Subhas nayak, CC BY-SA 4.0), `File:Netrani_Island,_India.jpg` (Chetansv, Public Domain)
     - `banavasi-madhukeshwara`: `File:Madhukeshwara_Temple,_Banavasi.jpg` (JR.ramya / Ramya R Joshi, CC BY-SA 4.0), `File:Banavasi_Madhukeshwara_temple.JPG` (Shashidhara halady, CC BY-SA 3.0)
     - `idagunji-temple`: `File:Idagunji_Ganesh_Temple's_Entrance_-_panoramio.jpg` (Deepak Patil, CC BY-SA 3.0) — coords cross-checked across Wikipedia (`14.23025, 74.49441`), `idagunji.org` Plus Code (`6FJV+4P7`), and Commons metadata (`14°13'49.77"N, 74°29'39.5"E`)
+  - **Gallery Photo Expansion — Batch 1 (2026-12-30, max 1600px wide):**
+    - `malpe-beach`: `File:Floating_bridge,_Malpe_beach.jpg` (Nativeplants garden, CC BY-SA 4.0), `File:Malpe_Sea_Walk.jpg` (KshitizBathwal, CC BY-SA 4.0), `File:Malpe_Sea_Walk_Aerial.jpg` (KshitizBathwal, CC BY-SA 4.0)
+    - `st-marys-island`: `File:St._Mary's_Island.jpg` (Rupak Sarkar, CC BY-SA 4.0), `File:St_Mary's_Island,_Udupi.jpg` (Ashwin06k, CC BY-SA 4.0)
+    - `sri-krishna-matha`: `File:MADHWA_SAROVARAM_OF_UDUPI_SRI_KRISHNA_MATHA.jpg` (Tikina7945, CC BY-SA 4.0), `File:KANAKANA_KINDI(_WINDOW).JPG` (Trimurthykulkarni, CC BY-SA 3.0), `File:Shri_Krishna_Matha_Udupi_(98953).jpg` (Shajinss, CC BY-SA 3.0)
+    - `kaup-beach-lighthouse`: `File:Kaup_beach,_Udupi,_Karnataka_16.jpg` (Subhashish Panigrahi, CC BY-SA 3.0), `File:Kapu_Beach_Lighthouse_.jpg` (KshitizBathwal, CC BY-SA 4.0)
+    - `padubidri-beach`: `File:ಬ್ಲೂ_ಫ಼್ಲಾಗ್_ಬೀಚ್,ಪಡುಬಿದ್ರಿ.jpg` (Pallaviv123, CC BY-SA 4.0)
+    - `panambur-beach`: `File:Sunset_of_panambur_beach.jpg` (Vankadariaditya69, CC BY-SA 4.0), `File:Kite_at_Panambur_beach_Mangalore.jpg` (Vaikoovery, CC BY 3.0)
+    - `mangaladevi-temple`: `File:Mangaladevi_Temple_entrance,_Mangaladevi,_Mangalore.jpg` (Nyk9z, CC BY-SA 4.0), `File:Mangaladevi_Temple_Mangalore_2.jpg` (Vinay bhat, CC BY-SA 4.0)
+    - `someshwara-beach-ullal`: `File:Mangaluru_Someshwara_Temple.jpg` (Prafulla Vishwanatha, CC BY-SA 4.0), `File:Shri_Somanatha_Swamy_Temple,_Someshwara.jpg` (Kiran Vati K, CC BY-SA 4.0)
+    - `gokarna-beaches`: `File:Kudle_Beach,_Gokarna.jpg` (Malavikanandan30, CC BY-SA 4.0), `File:Om_beach_Gokarna.JPG` (Axis of eran, CC0 1.0), `File:Dravidian_style_Gopura_of_Mahabaleshwar_temple_at_Gokaran.jpg` (Nvvchar, CC BY-SA 3.0)
+    - `karkala-gomateshwara`: `File:Gomateshwara_Statue,_Karkala.jpg` (Vaikoovery, CC BY-SA 3.0)
 
 ## Local Business Listings (Pending / Official Public Info)
 - **Diana Homes (Brahmagiri, Udupi):** Address verified on 2026-12-25 via https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html (`verified: false`, `priceFrom: null`, `phone: null`, `images: []` pending owner confirmation and `/admin` approval).

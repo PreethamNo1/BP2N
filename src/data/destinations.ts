@@ -31,6 +31,47 @@ export const DESTINATIONS: Destination[] = [
     image: VERIFIED_COMMONS_IMAGES.malpe.url,
     imageCredit: VERIFIED_COMMONS_IMAGES.malpe.credit,
     imageLicense: VERIFIED_COMMONS_IMAGES.malpe.license,
+    images: [
+      {
+        src: VERIFIED_COMMONS_IMAGES.malpe.url,
+        alt: 'Malpe Beach shoreline, Udupi',
+        credit: VERIFIED_COMMONS_IMAGES.malpe.credit,
+        license: VERIFIED_COMMONS_IMAGES.malpe.license,
+        licenseUrl: VERIFIED_COMMONS_IMAGES.malpe.licenseUrl,
+        sourceUrl: VERIFIED_COMMONS_IMAGES.malpe.commonsPage,
+        lastVerified: VERIFIED_DATE
+      },
+      {
+        src: '/images/places/malpe-beach/malpe-bridge.jpg',
+        alt: 'Floating bridge at Malpe Beach, Udupi',
+        credit: 'Nativeplants garden',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Floating_bridge,_Malpe_beach.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/malpe-beach/malpe-seawalk.jpg',
+        alt: 'Malpe Sea Walk promenade, Udupi',
+        credit: 'KshitizBathwal',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Malpe_Sea_Walk.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/malpe-beach/malpe-aerial.jpg',
+        alt: 'Aerial view of Malpe Sea Walk, Udupi',
+        credit: 'KshitizBathwal',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Malpe_Sea_Walk_Aerial.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
     sources: ['https://udupi.nic.in', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.malpe.commonsPage],
     lastVerified: VERIFIED_DATE
   },
@@ -56,6 +97,37 @@ export const DESTINATIONS: Destination[] = [
     image: VERIFIED_COMMONS_IMAGES.stMarys.url,
     imageCredit: VERIFIED_COMMONS_IMAGES.stMarys.credit,
     imageLicense: VERIFIED_COMMONS_IMAGES.stMarys.license,
+    images: [
+      {
+        src: VERIFIED_COMMONS_IMAGES.stMarys.url,
+        alt: "Columnar basalt formations at St. Mary's Islands, Udupi",
+        credit: VERIFIED_COMMONS_IMAGES.stMarys.credit,
+        license: VERIFIED_COMMONS_IMAGES.stMarys.license,
+        licenseUrl: VERIFIED_COMMONS_IMAGES.stMarys.licenseUrl,
+        sourceUrl: VERIFIED_COMMONS_IMAGES.stMarys.commonsPage,
+        lastVerified: VERIFIED_DATE
+      },
+      {
+        src: '/images/places/st-marys-island/stmarys-2.jpg',
+        alt: "Columnar basaltic rocks on the beach at St. Mary's Island, Malpe",
+        credit: 'Rupak Sarkar',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:St._Mary's_Island.jpg",
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/st-marys-island/stmarys-3.jpg',
+        alt: "Basaltic lava formations at St. Mary's Island, Udupi",
+        credit: 'Ashwin06k',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:St_Mary's_Island,_Udupi.jpg",
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
     sources: ['https://udupi.nic.in', 'https://en.wikipedia.org/wiki/St._Mary%27s_Islands', VERIFIED_COMMONS_IMAGES.stMarys.commonsPage],
     lastVerified: VERIFIED_DATE
   },
@@ -81,6 +153,47 @@ export const DESTINATIONS: Destination[] = [
     image: VERIFIED_COMMONS_IMAGES.krishnaMatha.url,
     imageCredit: VERIFIED_COMMONS_IMAGES.krishnaMatha.credit,
     imageLicense: VERIFIED_COMMONS_IMAGES.krishnaMatha.license,
+    images: [
+      {
+        src: VERIFIED_COMMONS_IMAGES.krishnaMatha.url,
+        alt: 'Sri Krishna Matha Temple, Udupi',
+        credit: VERIFIED_COMMONS_IMAGES.krishnaMatha.credit,
+        license: VERIFIED_COMMONS_IMAGES.krishnaMatha.license,
+        licenseUrl: VERIFIED_COMMONS_IMAGES.krishnaMatha.licenseUrl,
+        sourceUrl: VERIFIED_COMMONS_IMAGES.krishnaMatha.commonsPage,
+        lastVerified: VERIFIED_DATE
+      },
+      {
+        src: '/images/places/sri-krishna-matha/krishna-sarovara.jpg',
+        alt: 'Madhwa Sarovara tank at Udupi Sri Krishna Matha',
+        credit: 'Tikina7945',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:MADHWA_SAROVARAM_OF_UDUPI_SRI_KRISHNA_MATHA.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sri-krishna-matha/krishna-kindi.jpg',
+        alt: 'Kanakana Kindi window at Udupi Sri Krishna Matha',
+        credit: 'Trimurthykulkarni',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:KANAKANA_KINDI(_WINDOW).JPG',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/sri-krishna-matha/krishna-complex.jpg',
+        alt: 'Outer view of Shri Krishna Matha, Udupi',
+        credit: 'Shajinss',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Shri_Krishna_Matha_Udupi_(98953).jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
     sources: ['https://shrikrishnamatha.org', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.krishnaMatha.commonsPage],
     lastVerified: VERIFIED_DATE
   },
@@ -106,6 +219,37 @@ export const DESTINATIONS: Destination[] = [
     image: VERIFIED_COMMONS_IMAGES.kaup.url,
     imageCredit: VERIFIED_COMMONS_IMAGES.kaup.credit,
     imageLicense: VERIFIED_COMMONS_IMAGES.kaup.license,
+    images: [
+      {
+        src: VERIFIED_COMMONS_IMAGES.kaup.url,
+        alt: 'Kaup Beach & Lighthouse, Udupi',
+        credit: VERIFIED_COMMONS_IMAGES.kaup.credit,
+        license: VERIFIED_COMMONS_IMAGES.kaup.license,
+        licenseUrl: VERIFIED_COMMONS_IMAGES.kaup.licenseUrl,
+        sourceUrl: VERIFIED_COMMONS_IMAGES.kaup.commonsPage,
+        lastVerified: VERIFIED_DATE
+      },
+      {
+        src: '/images/places/kaup-beach-lighthouse/kaup-2.jpg',
+        alt: 'Kaup Beach shoreline view, Udupi',
+        credit: 'Subhashish Panigrahi',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kaup_beach,_Udupi,_Karnataka_16.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/kaup-beach-lighthouse/kaup-aerial.jpg',
+        alt: 'Aerial view of Kapu Beach Lighthouse, Udupi',
+        credit: 'KshitizBathwal',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kapu_Beach_Lighthouse_.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      }
+    ],
     sources: ['https://udupi.nic.in', 'https://karnatakatourism.org', VERIFIED_COMMONS_IMAGES.kaup.commonsPage],
     lastVerified: VERIFIED_DATE
   },
@@ -193,6 +337,16 @@ export const DESTINATIONS: Destination[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Blue_Flag_Beach_Padubidri1.jpg',
         lastVerified: VERIFIED_DATE,
         note: 'Resized to max 960px wide'
+      },
+      {
+        src: '/images/places/padubidri-beach/padubidri-2.jpg',
+        alt: 'Blue Flag Beach shoreline at Padubidri, Udupi',
+        credit: 'Pallaviv123',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:ಬ್ಲೂ_ಫ಼್ಲಾಗ್_ಬೀಚ್,ಪಡುಬಿದ್ರಿ.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
       }
     ],
     sources: [
@@ -639,6 +793,26 @@ export const DESTINATIONS: Destination[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Panambur_Beach,_Mangalore_-_24792281798.jpg',
         lastVerified: VERIFIED_DATE,
         note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/panambur-beach/panambur-sunset.jpg',
+        alt: 'Sunset over Panambur Beach, Mangaluru',
+        credit: 'Vankadariaditya69',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sunset_of_panambur_beach.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/panambur-beach/panambur-kite.jpg',
+        alt: 'Kite flying at Panambur Beach, Mangaluru',
+        credit: 'Vaikoovery',
+        license: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kite_at_Panambur_beach_Mangalore.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
       }
     ],
     sources: [
@@ -785,6 +959,26 @@ export const DESTINATIONS: Destination[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mangaladevi_Temple_Mangalore_1.jpg',
         lastVerified: VERIFIED_DATE,
         note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/mangaladevi-temple/mangaladevi-entrance.jpg',
+        alt: 'Entrance of Mangaladevi Temple, Mangaluru',
+        credit: 'Nyk9z',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mangaladevi_Temple_entrance,_Mangaladevi,_Mangalore.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/mangaladevi-temple/mangaladevi-2.jpg',
+        alt: 'Exterior view of Mangaladevi Temple, Mangaluru',
+        credit: 'Vinay bhat',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mangaladevi_Temple_Mangalore_2.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
       }
     ],
     sources: [
@@ -825,6 +1019,26 @@ export const DESTINATIONS: Destination[] = [
         sourceUrl:
           'https://commons.wikimedia.org/wiki/File:Rudra_Padhe_at_Someshwara_Beach,_Ullal,_Mangalore.jpg',
         lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/someshwara-beach-ullal/ullal-temple-night.jpg',
+        alt: 'Someshwara Temple illuminated at night, Ullal, Mangaluru',
+        credit: 'Prafulla Vishwanatha',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mangaluru_Someshwara_Temple.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/someshwara-beach-ullal/ullal-temple-day.jpg',
+        alt: 'Shri Somanatha Swamy Temple at Someshwara, Ullal',
+        credit: 'Kiran Vati K',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Shri_Somanatha_Swamy_Temple,_Someshwara.jpg',
+        lastVerified: '2026-12-30',
         note: 'Resized to max 1600px wide'
       }
     ],
@@ -920,6 +1134,36 @@ export const DESTINATIONS: Destination[] = [
         licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:1-Halfmoon_beach_Gokarna_Karnatak_India.jpg',
         lastVerified: VERIFIED_DATE,
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/gokarna-beaches/gokarna-kudle.jpg',
+        alt: 'Kudle Beach coastline, Gokarna',
+        credit: 'Malavikanandan30',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kudle_Beach,_Gokarna.jpg',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/gokarna-beaches/gokarna-om.jpg',
+        alt: 'Om Beach boating view, Gokarna',
+        credit: 'Axis of eran',
+        license: 'CC0 1.0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Om_beach_Gokarna.JPG',
+        lastVerified: '2026-12-30',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/gokarna-beaches/gokarna-temple.jpg',
+        alt: 'Dravidian-style Gopura of Mahabaleshwar Temple, Gokarna',
+        credit: 'Nvvchar',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dravidian_style_Gopura_of_Mahabaleshwar_temple_at_Gokaran.jpg',
+        lastVerified: '2026-12-30',
         note: 'Resized to max 1600px wide'
       }
     ],
@@ -1536,6 +1780,16 @@ export const DESTINATIONS: Destination[] = [
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gomateswara_Bahubali_Karkala_Karnataka_03.jpg',
         lastVerified: '2026-12-29',
+        note: 'Resized to max 1600px wide'
+      },
+      {
+        src: '/images/places/karkala-gomateshwara/karkala-2.jpg',
+        alt: 'Gomateshwara statue alternate view in Karkala, Udupi',
+        credit: 'Vaikoovery',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gomateshwara_Statue,_Karkala.jpg',
+        lastVerified: '2026-12-30',
         note: 'Resized to max 1600px wide'
       }
     ],
