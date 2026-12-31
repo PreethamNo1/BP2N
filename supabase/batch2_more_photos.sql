@@ -1,0 +1,10 @@
+-- Batch 2 Photo Expansion: sets the 4-photo `images` JSONB gallery for Hasta Shilpa Heritage Village
+-- Run in Supabase SQL Editor AFTER downloading the photos locally into public/images/places/hasta-shilpa-heritage-village/.
+-- Safe to re-run (idempotent UPDATE statement).
+
+update public.destinations set images = '[
+  {"src":"/images/places/hasta-shilpa-heritage-village/hasta-1.jpg","alt":"Restored heritage building at Hasta Shilpa Heritage Village, Manipal","credit":"Kavya.S.M","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","sourceUrl":"https://commons.wikimedia.org/wiki/File:Hasta_Shilpa_Heritage_Village,Manipal.jpg","lastVerified":"2026-12-29","note":"Resized to max 1600px wide"},
+  {"src":"/images/places/hasta-shilpa-heritage-village/hasta-2.jpg","alt":"Heritage architecture courtyard at Hasta Shilpa, Manipal","credit":"Chaitra. B. H.","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","sourceUrl":"https://commons.wikimedia.org/wiki/File:Hastashilpa_in_Manipal.jpg","lastVerified":"2026-12-31","note":"Resized to max 1600px wide"},
+  {"src":"/images/places/hasta-shilpa-heritage-village/hasta-3.jpg","alt":"Reconstructed heritage house at Hasta Shilpa Heritage Village Museum, Manipal","credit":"Vijayganesh.s1996","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","sourceUrl":"https://commons.wikimedia.org/wiki/File:Reconstructed_heritage_house,_Hasta_Shilpa_Heritage_Village_Museum,_Manipal.jpg","lastVerified":"2026-12-31","note":"Resized to max 1600px wide"},
+  {"src":"/images/places/hasta-shilpa-heritage-village/hasta-4.jpg","alt":"Traditional interior and exhibits at Hasta Shilpa, Manipal","credit":"Pavanaja","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","sourceUrl":"https://commons.wikimedia.org/wiki/File:Hasthashilpa_Manipal_50.jpg","lastVerified":"2026-12-31","note":"Resized to max 1600px wide"}
+]'::jsonb where id = 'hasta-shilpa-heritage-village';

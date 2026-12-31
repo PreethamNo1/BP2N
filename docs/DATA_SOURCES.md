@@ -89,6 +89,8 @@ All records in `src/data/` cover **coastal Karnataka only** (`Udupi`, `Dakshina 
     - `someshwara-beach-ullal`: `File:Mangaluru_Someshwara_Temple.jpg` (Prafulla Vishwanatha, CC BY-SA 4.0), `File:Shri_Somanatha_Swamy_Temple,_Someshwara.jpg` (Kiran Vati K, CC BY-SA 4.0)
     - `gokarna-beaches`: `File:Kudle_Beach,_Gokarna.jpg` (Malavikanandan30, CC BY-SA 4.0), `File:Om_beach_Gokarna.JPG` (Axis of eran, CC0 1.0), `File:Dravidian_style_Gopura_of_Mahabaleshwar_temple_at_Gokaran.jpg` (Nvvchar, CC BY-SA 3.0)
     - `karkala-gomateshwara`: `File:Gomateshwara_Statue,_Karkala.jpg` (Vaikoovery, CC BY-SA 3.0)
+  - **Gallery Photo Expansion — Batch 2 (2026-12-31, max 1600px wide):**
+    - `hasta-shilpa-heritage-village`: `File:Hastashilpa_in_Manipal.jpg` (Chaitra. B. H., CC BY-SA 4.0), `File:Reconstructed_heritage_house,_Hasta_Shilpa_Heritage_Village_Museum,_Manipal.jpg` (Vijayganesh.s1996, CC BY-SA 4.0), `File:Hasthashilpa_Manipal_50.jpg` (Pavanaja, CC BY-SA 4.0)
 
 ## Local Business Listings (Pending / Official Public Info)
 - **Diana Homes (Brahmagiri, Udupi):** Address verified on 2026-12-25 via https://www.makemytrip.com/hotels/poi-homestays-near-shree_krishna_temple-udupi.html (`verified: false`, `priceFrom: null`, `phone: null`, `images: []` pending owner confirmation and `/admin` approval).
